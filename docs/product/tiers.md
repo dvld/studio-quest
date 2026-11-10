@@ -44,6 +44,7 @@ Rules for all levels:
 | Analytics | Last 30 days, basic totals | Full history and trends | Full (team roll-ups deferred) |
 | Time history retention | 90 days | Unlimited | Unlimited |
 | Task timers and time tracking | Yes | Yes | Yes |
+| Time corrections (adjustment events, never gated) | Yes | Yes | Yes |
 | Interrupted-session recovery | Yes | Yes | Yes |
 | Offline use of active sessions (never gated) | Yes | Yes | Yes |
 | Data export (never gated) | Yes | Yes | Yes |
@@ -59,7 +60,7 @@ Studio collaboration, seats, team permissions and shared templates are **planned
 - **Over-limit:** existing data stays readable. Only creation of new items is blocked (BR-ENT-003).
 - **Downgrade:** the same rule applies. Existing custom templates, projects and clients remain readable and usable (BR-CTP-005).
 - **Offline grace:** entitlement is decided by the backend at sync time. A device that was offline after a downgrade may finish active work, and the backend decides when it synchronizes. Timer events are never rejected for entitlement reasons (BR-ENT-005, BR-ENT-006).
-- **Never gated:** offline use of active sessions and data export (BR-ENT-006).
+- **Never gated:** offline use of active sessions, time corrections and data export (BR-ENT-006, BR-TMR-013).
 - **MVP tier assignment:** an admin-set backend entitlement in development and staging only. No payment provider and no checkout (BR-ENT-007).
 
 ## Backend enforcement points
@@ -77,7 +78,7 @@ Every gated capability names its backend enforcement point. The UI mirrors entit
 | EP-TMR | Single active timer check | Rejects a second active timer for one user. |
 | EP-EST | Estimate delivery filter | Delivers per-step estimate detail and the full ruleset only to entitled tiers. |
 | EP-KNW | Knowledge delivery filter | Delivers only the core library to Free. |
-| EP-ANA | Analytics query range limit | Limits roll-up queries and time history views to the tier's window. |
+| EP-ANA | Analytics query range limit | Limits analytics queries and time history views to the tier's window. |
 
 ### Gated capability to enforcement point
 
@@ -103,6 +104,7 @@ Ungated by design, with the enforcement that keeps them reliable:
 |---|---|---|
 | Offline use of active sessions | Timer events are never rejected for entitlement reasons (EP-ENT) | BR-ENT-006 |
 | Data export | EP-AUTH only | BR-DAT-001 |
+| Time corrections | Adjustment events are never rejected for entitlement reasons (EP-ENT) | BR-TMR-013 |
 | One active timer per user (not tier-dependent) | EP-TMR | BR-TMR-001 |
 
 ## Entitlement configuration

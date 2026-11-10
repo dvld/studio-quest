@@ -69,6 +69,10 @@ Custom templates are not part of the MVP experience (see [mvp.md](mvp.md)). The 
 | BR-TMR-010 | A timer survives browser restarts and offline periods. An active timer session is never silently reset or lost. | `time-tracking` | integration, e2e | |
 | BR-TMR-011 | A timer is always started against exactly one task. | `time-tracking` | unit | |
 | BR-TMR-012 | Starting a second timer while one is active requires the engineer to stop or pause the first. The system never runs two timers for one user on the same device. | `time-tracking` | unit, e2e | EP-TMR |
+| BR-TMR-013 | An engineer can correct recorded time. A correction is a separate, immutable, append-only adjustment event that states a replacement effective duration for one time entry, not an additive change. Each adjustment identifies its target event, the prior version it builds on, the proposed duration, a reason, the actor, a timestamp and an idempotency identifier. Adjustments are idempotent, work offline and are never rejected because of subscription entitlement limits. Original timer events are never modified or deleted. | `time-tracking` | unit, integration | EP-IDM, EP-ENT |
+| BR-TMR-014 | The effective duration of a time entry is the proposed duration of its latest resolved adjustment, or the duration derived from its original events when it has none. Every adjustment, with its prior version, reason, actor and timestamp, stays in a complete audit history together with the original values, and no adjustment is removed. Restoring an earlier value is a new adjustment. An adjustment that has not been synchronized is shown as pending and is distinguishable from one confirmed by the server. | `time-tracking` | unit, integration, e2e | |
+| BR-TMR-015 | An adjustment must not give an entry a negative duration or place its time in the future. An adjustment that would make the entry overlap another time entry of the same engineer, including an overlap that only becomes apparent after synchronization, requires explicit confirmation after the interface shows the overlap and its effect on totals. Overlap is never accepted silently, so time is not double-counted without the engineer's confirmation. | `time-tracking` | unit, integration, e2e | |
+| BR-TMR-016 | Adjustments to the same entry that are based on the same prior version are a conflict. Both proposals are preserved, the entry's effective duration is held at its last server-confirmed value, and the engineer resolves the conflict explicitly by choosing one proposal or entering a new duration. Latest-write-wins is never used. | `time-tracking` | unit, integration, e2e | EP-IDM |
 
 ## BR-REC: Interrupted-session recovery
 
@@ -96,10 +100,10 @@ Custom templates are not part of the MVP experience (see [mvp.md](mvp.md)). The 
 | BR-SYN-004 | Failed operations are retried and are never dropped. They remain in the outbox with a visible failed status until they succeed or the engineer resolves them. | `sync` | unit, integration | |
 | BR-SYN-005 | The engineer can always see an explicit sync status: `synced`, `pending`, `syncing`, `failed` or `conflict`. | `sync` | e2e | |
 | BR-SYN-006 | Local data has a schema version. Migrations never drop unsynchronized outbox entries. | `sync` | unit, integration | |
-| BR-SYN-007 | Offline-capable operations in the MVP are: starting, pausing, resuming and stopping timers; recovering interrupted sessions; completing, skipping, reopening and flagging tasks; creating and editing notes; editing workflows. | `sync` | integration, e2e | |
+| BR-SYN-007 | Offline-capable operations in the MVP are: starting, pausing, resuming and stopping timers; recovering interrupted sessions; correcting recorded time; completing, skipping, reopening and flagging tasks; creating and editing notes; editing workflows. | `sync` | integration, e2e |  |
 | BR-SYN-008 | When connectivity returns, the outbox synchronizes automatically, in order per entity. | `sync` | integration, e2e | |
 | BR-SYN-009 | The sync domain is testable on its own behind clear interfaces. Amplify DataStore is not used. | `sync` | unit | |
-| BR-SYN-010 | In the MVP, creating clients and projects requires connectivity. | `sync` | e2e | |
+| BR-SYN-010 | In the MVP, creating clients, projects and songs, and creating or composing a workflow from templates, requires connectivity. The interface states that connectivity is required and never presents an offline creation attempt as having succeeded. Existing synchronized projects and workflows remain usable offline, including task completion, notes and time tracking. This limitation is not extended to other creation operations without identifying the affected requirements and obtaining approval. | `sync` | e2e |  |
 
 ## BR-CNF: Conflicts
 
@@ -107,12 +111,12 @@ Custom templates are not part of the MVP experience (see [mvp.md](mvp.md)). The 
 |---|---|---|---|---|
 | BR-CNF-001 | Updates to mutable entities carry the version they were based on. The server rejects a stale update, and the conflict is detected. | `sync` | unit, integration | EP-VER |
 | BR-CNF-002 | Conflicting project notes preserve both versions. | `sync` | unit, integration | EP-VER |
-| BR-CNF-003 | Conflicting workflow edits preserve both versions. | `sync` | unit, integration | EP-VER |
+| BR-CNF-003 | Concurrent changes to the same workflow configuration, or to the same task's state, are conflicts that require explicit resolution. A conflict preserves both versions. Concurrent changes are never merged automatically unless the class of change has been demonstrated safe, is covered by tests and has been explicitly approved. No class is approved for the MVP. | `sync` | unit, integration | EP-VER |
 | BR-CNF-004 | For a conflict, the engineer can compare the versions, choose one, or manually merge them. | `sync` | e2e | |
 | BR-CNF-005 | There are no silent overwrites and no universal last-writer-wins behavior. | `sync` | unit, integration | EP-VER |
-| BR-CNF-006 | Non-overlapping changes to other mutable fields merge automatically. | `sync` | unit | EP-VER |
-| BR-CNF-007 | Overlapping changes to other mutable fields create a conflict record that preserves both values. | `sync` | unit, integration | EP-VER |
-| BR-CNF-008 | Timer events are append-only and merge without conflict. The only timer conflict is two running timers (BR-REC-010). | `sync` | unit | EP-IDM |
+| BR-CNF-006 | Non-overlapping changes to different fields of client, project, song and profile records merge automatically only when the changes are independent and cannot violate relationships, ownership or business invariants. This does not apply to notes, workflow configuration or task state. A combination of fields merges automatically only if it is in the record type's mergeable set and is covered by tests. | `sync` | unit, integration | EP-VER |
+| BR-CNF-007 | Overlapping changes to the same field of a client, project, song or profile record, and concurrent changes to fields that are not in the record type's mergeable set, create a conflict record that preserves both values. | `sync` | unit, integration | EP-VER |
+| BR-CNF-008 | Timer events, including adjustment events, are append-only and idempotent and merge without conflict. The only timer conflicts are two running timers (BR-REC-010) and adjustments based on the same prior version (BR-TMR-016). | `sync` | unit | EP-IDM |
 | BR-CNF-009 | Unresolved conflicts do not block other work. They stay visible in the sync status until resolved. | `sync` | e2e | |
 | BR-CNF-010 | A resolution is itself a versioned update and is applied through the normal sync path. | `sync` | integration | EP-VER |
 
@@ -150,9 +154,10 @@ Custom templates are not part of the MVP experience (see [mvp.md](mvp.md)). The 
 | BR-ANA-001 | Analytics provide three distinct measures: time efficiency, workflow consistency and repeated task revisions. | `analytics` | unit | |
 | BR-ANA-002 | Exceeding a budget or estimate is never classified as a failure. Wording is neutral ("over estimate"). | `analytics` | unit, e2e | |
 | BR-ANA-003 | Output is observations and recommendations, not penalizing scores. | `analytics` | unit | |
-| BR-ANA-004 | Analytics read pre-aggregated roll-ups. Analytics queries never scan raw time entries. | `analytics` | integration | |
+| BR-ANA-004 | Analytics are derived from authoritative source records (timer events, task state and workflow configuration). Analytics queries are scoped to the authenticated owner, have a defined date window and use pagination, and never perform unbounded table scans. The analytics contract does not depend on how source records are read, so pre-aggregated roll-ups can be introduced later without changing it. Roll-ups are not part of the MVP and are introduced only when measured performance or usage justifies them, recorded in an ADR. Any roll-up is a cache that can be rebuilt from source records. | `analytics` | unit, integration | EP-AUTH, EP-ANA |
 | BR-ANA-005 | History depth by tier: Free last 30 days with basic totals; Pro full history and trends; Studio full (team roll-ups deferred). | `analytics` | integration | EP-ANA |
 | BR-ANA-006 | Data captured offline is included in analytics after it synchronizes. | `analytics` | integration | |
+| BR-ANA-007 | Analytics calculate time from effective durations, using original events and applicable adjustments. An entry in adjustment conflict counts at its held duration. Pending adjustments are included only where the screen says so, and confirmed overlaps are identified rather than hidden. | `analytics` | unit, integration | |
 
 ## BR-KNW: Engineering knowledge
 

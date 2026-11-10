@@ -26,6 +26,10 @@ Detail lives in `docs/product/`. Use these documents as the source of truth and 
 
 ## Time and offline rules
 
+- In the MVP, creating clients, projects, songs and workflows requires connectivity. The interface says so and never shows an offline creation as succeeded. Existing synchronized projects and workflows stay usable offline, including task completion, notes and time tracking (BR-SYN-010).
+- Automatic merging applies only to independent fields of client, project, song and profile records in a tested mergeable set. Notes, workflow configuration and task state conflicts need explicit resolution (BR-CNF-003, BR-CNF-006).
+- Original timer events are immutable. Time corrections are separate, immutable adjustment events with replacement durations, a complete audit history, pending versus confirmed status and explicit overlap confirmation. Concurrent adjustments from the same prior version are preserved and held at the last confirmed duration until the engineer resolves them. Adjustments are never rejected for entitlement reasons (BR-TMR-013 to BR-TMR-016).
+
 - One active timer per user. Timer events (`start`, `pause`, `resume`, `stop`) are append-only with client-generated IDs.
 - Each event has a UTC wall-clock timestamp, a monotonic reading, a device ID and a runtime ID. The server receipt timestamp is stored separately.
 - A local heartbeat is written to IndexedDB while a timer runs. An interrupted session always shows the recovery prompt. The preselected option is always "keep time up to the last heartbeat". The recovery trigger is configurable (default 12 hours) and changes through an ADR.
@@ -36,7 +40,7 @@ Detail lives in `docs/product/`. Use these documents as the source of truth and 
 
 - Estimates are explainable, deterministic, produced from rules stored as data, and tagged with the ruleset version.
 - Knowledge content is structured (objective, techniques, step-by-step guidance, explanation, listening criteria, completion criteria, common mistakes, advanced techniques), versioned, level-adaptive and stored separately from workflows.
-- Analytics have three measures: time efficiency, workflow consistency, repeated task revisions. Exceeding a budget is "over estimate", never a failure. Analytics read roll-ups and never scan raw time entries.
+- Analytics have three measures: time efficiency, workflow consistency, repeated task revisions. Exceeding a budget is "over estimate", never a failure. Analytics are derived from source records with owner-scoped, window-bounded, paginated queries and no unbounded scans. Roll-ups are deferred.
 
 ## Module ownership
 

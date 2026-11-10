@@ -71,7 +71,33 @@ Every engineering rule carries at least one tag, and every tag other than `revie
 | `lint` | Enforced by ESLint (including angular-eslint and typescript-eslint) or Prettier configuration |
 | `ci` | Enforced by a command or script in the CI workflow, or by repository settings |
 | `test` | Enforced by an automated test that must exist |
-| `review` | Enforced by code review and the pull request checklists only |
+| `review` | Checked by code review and the pull request checklists. A rule tagged only `review` is enforced by review alone. A rule tagged `review` together with `lint`, `ci` or `test` is enforced by the automated check, with review as a backstop for what the check cannot see. |
+
+### Rule counts
+
+The counts are generated from the rule tables. Regenerate them with `node tools/docs-check/check-docs.mjs --write`.
+
+<!-- BEGIN GENERATED:rule-counts -->
+Categories overlap, because a rule can carry several tags. The three exclusive groups add up to the total.
+
+| Measure | Rules |
+|---|---|
+| Engineering rules in total | 217 |
+| **Exclusive groups** | |
+| Enforced by review only (tag `review` and nothing else) | 109 |
+| Automated only (at least one of `lint`, `ci`, `test`, no `review`) | 80 |
+| Automated and also reviewed (overlap) | 28 |
+| **Overlapping views** | |
+| Carrying a `review` tag, alone or with others (review only + overlap) | 137 |
+| Carrying at least one automated tag, alone or with `review` (automated only + overlap) | 108 |
+| **Per tag (a rule counts once for each tag it carries)** | |
+| `lint` | 31 |
+| `ci` | 24 |
+| `test` | 54 |
+| `review` | 137 |
+
+Automated enforcement is a commitment to build a check. Until the check exists, every rule is enforced in review.
+<!-- END GENERATED:rule-counts -->
 
 A rule marked `lint`, `ci` or `test` is a commitment to build that check in roadmap phase 04 or in the roadmap phase that creates the code. The enforcement backlog at the end of this document lists them. Until a check exists, the rule is enforced in review.
 
@@ -97,6 +123,7 @@ Tier limits and entitlement values are product decisions recorded in [tiers.md](
 | [documentation-standards.md](documentation-standards.md) | Where documents live, documentation rules, spec template summary |
 | [git-workflow.md](git-workflow.md) | Branches, merge policy, commits, pull requests, GitHub Actions |
 | [../adr/README.md](../adr/README.md) | ADR process, template and index |
+| [../../tools/docs-check/README.md](../../tools/docs-check/README.md) | The documentation checker: what it verifies and how to rerun it |
 | [../../.kiro/specs/README.md](../../.kiro/specs/README.md) | How feature specs are written |
 
 ## General definition of done
@@ -117,6 +144,7 @@ A change is done when:
 
 - Kiro reads the steering files in `.kiro/steering/`. They summarize this constitution and link to the full documents.
 - Specs live in `.kiro/specs/<feature>/` and follow the template in `.kiro/specs/README.md`.
+- After changing product or development documents, Kiro runs `node tools/docs-check/check-docs.mjs --write` and fixes any failure before finishing.
 - Kiro does not scaffold, provision or commit unless the user approves that roadmap phase or asks for it.
 - Kiro stages files by name, never with a blanket add, and flags files that may contain secrets before any commit.
 
@@ -127,23 +155,27 @@ These are recorded here, and each is decided in the roadmap phase named.
 | # | Item | Decided in |
 |---|---|---|
 | 1 | Required approving review on `master`: removed (ADR-0015). Revisit if a second maintainer joins. | Closed |
-| 2 | Allowed-dependency matrix between libraries (owner will confirm when needed) | Roadmap phase 03 |
-| 3 | Whether the IndexedDB adapter stays in `apps/web` or becomes its own package | Roadmap phase 03 |
-| 4 | Input validation approach (hand-written guards or a schema library) | Roadmap phase 03 |
-| 5 | Local data policy on sign-out, and whether local data is encrypted (owner will confirm when needed) | Roadmap phase 03 |
-| 6 | Authentication settings: password policy, MFA, account recovery | Roadmap phase 03 |
-| 7 | Test support packages: DOM environment, coverage provider, IndexedDB test strategy, accessibility engine for Playwright (deferred to phase 04 by the owner) | Roadmap phase 04 |
+| 2 | Allowed-dependency matrix between libraries: approved (ADR-0016) | Closed |
+| 3 | IndexedDB adapter placement: `apps/web` core adapters (ADR-0017), revisit after Spike 1 | Spike 1 |
+| 4 | Input validation approach: schemas as the single source of truth (ADR-0018), package chosen in roadmap phase 04 | Roadmap phase 04 |
+| 5 | Local data policy on sign-out and encryption: decided (ADR-0020, ADR-0021). Retention limits per browser profile are Proposed, and encryption is reassessed before public launch | Roadmap phase 15 |
+| 6 | Authentication settings: provisional (ADR-0019), Cognito capabilities and costs to be validated | Spike 2 |
+| 7 | Test support packages: DOM environment, coverage provider, IndexedDB test strategy, accessibility engine for Playwright (deferred to roadmap phase 04 by the owner) | Roadmap phase 04 |
 | 8 | Optional lint plugin for boundaries and file naming suffix convention | Roadmap phase 04 |
 | 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22, PrimeNG zoneless and accessibility verification, CSP compatibility | Roadmap phase 04 |
 | 10 | Amplify Hosting Node 24 build image, and a deployed Node 24 Lambda in us-east-2 | Roadmap phases 04 and 15 |
 | 11 | Dependency update automation (Dependabot or Renovate) | Deferred |
-| 12 | Revisiting single-account isolation before production launch | Roadmap phase 15 |
+| 12 | Revisiting single-account isolation before production launch (ADR-0025) | Roadmap phase 15 |
+| 13 | Changes to approved rules PC-01 to PC-04: approved and applied (ADR-0027 for time corrections) | Closed |
+
+The full register of risks and carried-forward items is [docs/architecture/risk-register.md](../architecture/risk-register.md).
 
 ## Enforcement backlog
 
-This table lists every rule tagged `lint`, `ci` or `test`, with the tool or check that must be built. Roadmap phase 04 implements the cross-cutting checks. Checks tied to code that does not exist yet are built in the roadmap phase that creates that code. It is generated from the rule tables when this document is updated.
+This table lists every rule tagged `lint`, `ci` or `test`, with the tool or check that must be built. Roadmap phase 04 implements the cross-cutting checks. Checks tied to code that does not exist yet are built in the roadmap phase that creates that code. The table is generated. Regenerate it with `node tools/docs-check/check-docs.mjs --write`.
 
-Rules in total: 215. Rules with at least one automated tag: 105. Tag counts (a rule can have several): lint 31, ci 23, test 52, review 136.
+<!-- BEGIN GENERATED:enforcement-backlog -->
+Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
 
 | Rule | Tags | Tool / verification |
 |---|---|---|
@@ -163,6 +195,7 @@ Rules in total: 215. Rules with at least one automated tag: 105. Tag counts (a r
 | ENG-A11Y-017 | review, test | Code review; component tests |
 | ENG-A11Y-019 | test | Playwright |
 | ENG-A11Y-020 | test | Playwright offline tests |
+| ENG-A11Y-021 | test, review | Component and Playwright tests (US-TMR-012, US-TMR-013); manual check |
 | ENG-NG-001 | lint | angular-eslint `prefer-standalone` |
 | ENG-NG-002 | ci | Build check that fails if zone.js is imported, plus a zoneless smoke test |
 | ENG-NG-003 | lint | angular-eslint `prefer-on-push-component-change-detection` |
@@ -196,16 +229,18 @@ Rules in total: 215. Rules with at least one automated tag: 105. Tag counts (a r
 | ENG-BE-006 | test | Stale-write integration tests (US-CNF-010) |
 | ENG-BE-007 | test, review | Schema tests; code review |
 | ENG-BE-008 | test | Unit test |
-| ENG-BE-022 | test | Integration test that counts reads (US-ANA-007) |
+| ENG-BE-022 | test | Integration test that asserts owner scope, window, pagination and read counts (US-ANA-007) |
 | ENG-BE-023 | test | Concurrency integration tests (US-TIER-002) |
 | ENG-BE-024 | test | Integration test (US-TMR-004) |
 | ENG-BE-010 | test | Contract tests |
 | ENG-BE-011 | test | Contract tests (US-WFC-003, US-TIER-002) |
+| ENG-BE-012 | test | Integration tests (US-TMR-011, US-TMR-014) |
 | ENG-BE-050 | review, ci | Code review; GitHub secret scanning with push protection |
 | ENG-BE-052 | review, test | Code review; log redaction unit test |
-| ENG-DOC-006 | ci | Traceability script in CI (written in roadmap phase 04) |
+| ENG-DOC-001 | review, ci | Terminology check in the documentation checker (`tools/docs-check`); code review |
+| ENG-DOC-006 | ci | `node tools/docs-check/check-docs.mjs` (run locally now, wired into `ci.yml` in roadmap phase 04) |
 | ENG-DOC-009 | ci, review | Secret scanning; code review |
-| ENG-DOC-010 | ci | Link check in the documentation script (roadmap phase 04) |
+| ENG-DOC-010 | ci | Link check in the documentation checker (`tools/docs-check`) |
 | ENG-GIT-001 | review, ci | Branch protection on `master`; convention on `staging` |
 | ENG-GIT-010 | ci | PR title check in the CI workflow |
 | ENG-GIT-011 | ci | PR title check |
@@ -252,3 +287,4 @@ Rules in total: 215. Rules with at least one automated tag: 105. Tag counts (a r
 | ENG-TS-050 | ci | `prettier --check` |
 | ENG-TS-051 | ci | `.npmrc` with `save-exact=true`, `npm ci`, lockfile diff check |
 | ENG-TS-054 | ci | `npm ci` fails on the wrong Node version |
+<!-- END GENERATED:enforcement-backlog -->
