@@ -1,0 +1,89 @@
+# Architectural Decision Records
+
+Status: Phase 02 (roadmap phase), draft for approval. Part of the [engineering constitution](../development/constitution.md). Terms are defined in the [glossary](../product/glossary.md).
+
+An architectural decision record (ADR) captures one significant decision, why it was made, what else was considered, and what follows from it. ADRs are the memory of the project. They stop old debates from being reopened by accident, and they show when a decision should be revisited.
+
+## When an ADR is required
+
+- Adding or changing an approved technology, framework or major dependency.
+- Changing an engineering rule in the [constitution](../development/constitution.md).
+- Changing a configurable default that the rules fix, such as the interrupted-session recovery trigger (default 12 hours) or the heartbeat interval.
+- Changes that are hard to reverse: DynamoDB key structures, local storage schema strategy, authentication model, AWS account structure.
+- Enabling something that costs money continuously (provisioned capacity, always-on resources, real-time subscriptions).
+- Deviating from a rule for a stated reason.
+
+Tier limits and entitlement values are product decisions recorded in [tiers.md](../product/tiers.md), not ADRs, unless they change an architectural rule.
+
+## Process
+
+1. Copy the template below into `docs/adr/NNNN-short-title.md`, using the next four-digit number. Numbers are never reused.
+2. Set the status to **Proposed**, fill in the sections and open a pull request.
+3. Discuss in the pull request. When the project owner approves, set the status to **Accepted** and merge.
+4. An accepted ADR is not edited, except to change its status or add a link to the ADR that supersedes it. To change a decision, write a new ADR that supersedes it, and mark the old one **Superseded by ADR-NNNN**.
+5. Add the ADR to the index below.
+
+## Status lifecycle
+
+| Status | Meaning |
+|---|---|
+| Proposed | Under discussion |
+| Accepted | Decided and in force. A narrow change to one clause can be recorded by a later ADR that amends it, and the original notes the amendment in its status line. |
+| Rejected | Considered and not adopted (kept for the record) |
+| Deprecated | No longer applies, with no replacement |
+| Superseded by ADR-NNNN | Replaced by a later decision |
+
+## Template
+
+```markdown
+# ADR-NNNN: Short title in the imperative
+
+- Status: Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-NNNN
+- Date: YYYY-MM-DD
+- Deciders: names or roles
+- Source: where the decision was made or approved
+
+## Context
+
+The situation and the forces at play. What problem needs a decision?
+
+## Decision
+
+What we decided, in full sentences.
+
+## Consequences
+
+What becomes easier, what becomes harder, what we must now do, and the risks we accept.
+
+## Alternatives considered
+
+Each option with the reason it was not chosen.
+
+## Related
+
+Rules (BR-*, ENG-*), stories (US-*), other ADRs, documents.
+
+## Review trigger
+
+The event or date that should make us revisit this decision.
+```
+
+## Index
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
+| [0002](0002-monorepo-with-npm-workspaces.md) | Use a monorepo with npm workspaces and pure domain libraries | Accepted |
+| [0003](0003-offline-first-idb-outbox.md) | Build offline support on IndexedDB (idb) with a custom outbox | Accepted |
+| [0004](0004-zoneless-angular-with-signals.md) | Use zoneless Angular with signals | Accepted |
+| [0005](0005-node-24-baseline.md) | Use Node.js 24 LTS as the runtime baseline | Accepted |
+| [0006](0006-single-aws-account.md) | Use one AWS account with three environment types | Accepted |
+| [0007](0007-aws-region-us-east-2.md) | Deploy to AWS region us-east-2 | Accepted |
+| [0008](0008-branching-and-merge-policy.md) | Adopt the staging and master branching model | Accepted (review clause amended by 0015) |
+| [0009](0009-configurable-recovery-trigger.md) | Make the interrupted-session recovery trigger configurable | Accepted |
+| [0010](0010-append-only-timer-events.md) | Record time as append-only events with two clocks and a local heartbeat | Accepted |
+| [0011](0011-github-actions-for-ci.md) | Use GitHub Actions for continuous integration | Accepted |
+| [0012](0012-private-proprietary-repository.md) | Keep the repository private and proprietary | Accepted |
+| [0013](0013-backend-enforced-entitlements.md) | Enforce entitlements on the backend | Accepted |
+| [0014](0014-conflict-policy-preserve-both-versions.md) | Detect conflicts with optimistic concurrency and preserve both versions | Accepted |
+| [0015](0015-no-required-review-on-master.md) | Do not require an approving review on master | Accepted |
