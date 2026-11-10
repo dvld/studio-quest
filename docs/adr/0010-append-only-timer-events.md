@@ -1,6 +1,6 @@
 # ADR-0010: Record time as append-only events with two clocks and a local heartbeat
 
-- Status: Accepted
+- Status: Accepted (the consequence about corrections is amended by ADR-0027)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 00 and Phase 01 decisions

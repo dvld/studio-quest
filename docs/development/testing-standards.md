@@ -84,6 +84,11 @@ Each area lists the rules and stories it covers, the required test types and the
   - Each of the four recovery options yields the expected time entry, and the safe option is always preselected (US-REC-002).
   - Closing the browser mid-session, reopening and recovering, in a real browser (Playwright).
   - A second `start` is rejected locally and by the backend (US-TMR-004).
+  - Adjustments replace the effective duration and are never additive (US-TMR-011).
+  - Original events stay byte-for-byte unchanged after any number of adjustments, and the history lists every adjustment (US-TMR-012).
+  - Pending versus confirmed adjustments are distinguishable, and the status changes when the server acknowledges (US-TMR-012).
+  - Negative duration, future time, overlap confirmation, and the offered non-overlapping duration (US-TMR-013).
+  - Duplicate delivery of an adjustment has no effect, and adjustments are accepted for Free and after an offline downgrade (US-TMR-011).
 
 ### 4. Offline synchronization
 
@@ -115,6 +120,7 @@ Each area lists the rules and stories it covers, the required test types and the
   - Two devices running a timer for one user raise a conflict and no timer event is deleted (US-CNF-008).
   - Unresolved conflicts do not block timers or tasks (US-CNF-009).
   - A stale write is rejected by the backend with `STALE_VERSION` and nothing changes (US-CNF-010).
+  - Adjustments based on the same prior version are both preserved, the entry is held at its last confirmed duration, the result is identical in either synchronization order, and a resolving adjustment closes the conflict. An adjustment that builds on another does not conflict (US-TMR-014).
 
 ### 6. Authorization and entitlements
 

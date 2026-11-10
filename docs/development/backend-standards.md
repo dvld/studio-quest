@@ -26,7 +26,7 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 |---|---|---|---|
 | ENG-BE-020 | Data modeling is access-pattern-first. Each model lists the queries it must serve before its keys and secondary indexes are chosen. The list is kept in the data model document. | review | Code review of the data model |
 | ENG-BE-021 | Queries use keys and secondary indexes. Table scans, and list operations with filters on non-key attributes, are not used in application paths. Filters on a key query are allowed only to refine a small result. | review | Code review; a query review checklist |
-| ENG-BE-022 | Analytics read pre-aggregated roll-ups, never raw time entries (BR-ANA-004). | test | Integration test that counts reads (US-ANA-007) |
+| ENG-BE-022 | Analytics are derived from authoritative source records. Queries are scoped to the authenticated owner, have a defined date window and use pagination, and never perform unbounded table scans. The analytics contract does not depend on how records are read, so roll-ups can be added later by ADR as rebuildable caches (BR-ANA-004). | test | Integration test that asserts owner scope, window, pagination and read counts (US-ANA-007) |
 | ENG-BE-023 | Quantity limits use a conditional update on a per-user counter (EP-CNT). Counter behavior for archived and deleted items is decided in the data modeling roadmap phase. | test | Concurrency integration tests (US-TIER-002) |
 | ENG-BE-024 | The single-active-timer rule uses a conditional write (EP-TMR). | test | Integration test (US-TMR-004) |
 | ENG-BE-025 | DynamoDB uses on-demand capacity. Provisioned capacity needs an ADR. | review | Code review of infrastructure |
@@ -37,6 +37,7 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 |---|---|---|---|
 | ENG-BE-010 | The backend returns typed error codes, not free text, for expected failures. The initial set includes `ENTITLEMENT_EXCEEDED`, `CAPABILITY_NOT_ALLOWED`, `STALE_VERSION`, `DUPLICATE_OPERATION`, `ACTIVE_TIMER_EXISTS`, `VALIDATION_FAILED`, `NOT_FOUND` and `FORBIDDEN`. The UI maps each code to a message (BR-WFC-006). Internal details are never returned. | test | Contract tests |
 | ENG-BE-011 | Errors for entitlement rejection state which entitlement was exceeded so the UI can explain it without guessing. | test | Contract tests (US-WFC-003, US-TIER-002) |
+| ENG-BE-012 | Adjustment events are stored by a conditional put on the adjustment ID (EP-IDM). Adjustments that share a target and a prior version are all stored, the entry is derived as in conflict, and none is rejected as stale. Adjustments are never rejected because of entitlement limits (BR-TMR-013, BR-TMR-016). | test | Integration tests (US-TMR-011, US-TMR-014) |
 
 ## Enforcement points
 
@@ -53,7 +54,7 @@ Every enforcement point from the product tier document has an implementation rul
 | EP-TMR | A conditional write that fails if an active timer exists for the user. | US-TMR-004, US-CNF-008 |
 | EP-EST | Delivery of per-step estimate detail and the full ruleset only to entitled tiers. The offline-estimation mechanism is decided in the data modeling roadmap phase. | US-EST-004 |
 | EP-KNW | Delivery of only the core library to Free. | US-KNW-005 |
-| EP-ANA | Roll-up queries limited to the tier's window. | US-ANA-006 |
+| EP-ANA | Analytics queries and history views limited to the tier's window. | US-ANA-006, US-ANA-007 |
 
 ## Environments, region and deployment
 

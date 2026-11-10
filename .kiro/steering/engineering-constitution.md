@@ -20,6 +20,7 @@ Security and data protection, then correctness and data integrity, then accessib
 - Accessibility is part of done. Target WCAG 2.2 AA. Full conformance needs manual testing with assistive technologies and expert review.
 - No new framework, component library or dependency without approval. Pin exact versions.
 - Record significant decisions as ADRs.
+- After changing anything in `docs/product`, `docs/development` or `docs/adr`, run `node tools/docs-check/check-docs.mjs --write` and fix failures. It checks requirements, stories, rules, feature ownership, dependencies, terminology, links, ADRs, and rewrites generated tables.
 
 ## Do not, without approval from the user
 

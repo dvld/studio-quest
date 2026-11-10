@@ -16,7 +16,7 @@ Every feature has exactly one owning module. Other modules use a feature only th
 | `time-tracking` | Timer events, time entries, interrupted-session recovery logic. |
 | `knowledge` | Structured educational content. |
 | `projects` | Clients, projects, songs, collections. |
-| `analytics` | Productivity measures and roll-ups. |
+| `analytics` | Productivity measures and observations. |
 | `sync` | Local persistence, outbox, sync status, conflict detection and conflict records. |
 | `entitlements` | Tier limits and capability checks. |
 
@@ -78,8 +78,8 @@ FEAT-01 to FEAT-10 are the ten original capabilities. FEAT-11 to FEAT-14 make co
 - **Owner:** `knowledge`. **Depends on:** FEAT-01, FEAT-02. Stored separately from workflows so content can grow without workflow engine changes.
 
 ### FEAT-06 Task timers and time tracking
-- **Definition:** Append-only timer events on a task, with one active timer per user, two clocks, a local heartbeat, and time entries derived from events.
-- **In scope:** Start, pause, resume, stop, persistence in IndexedDB, reconciliation with the server.
+- **Definition:** Append-only timer events on a task, with one active timer per user, two clocks, a local heartbeat, and time entries derived from events. Recorded time can be corrected through separate, immutable adjustment events that replace an entry's effective duration and keep a complete audit history.
+- **In scope:** Start, pause, resume, stop, persistence in IndexedDB, reconciliation with the server, time corrections with audit history, pending and confirmed status, and overlap confirmation.
 - **Out of scope:** Automatic activity detection, DAW-based tracking (deferred).
 - **Owner:** `time-tracking`. **Depends on:** FEAT-13, FEAT-09.
 
@@ -91,7 +91,7 @@ FEAT-01 to FEAT-10 are the ten original capabilities. FEAT-11 to FEAT-14 make co
 - **Extension points (not implemented):** optional `organizationId`, optional `externalRefs`.
 
 ### FEAT-08 Productivity analytics
-- **Definition:** Three distinct measures (time efficiency, workflow consistency, repeated task revisions), delivered as neutral observations and recommendations from pre-aggregated roll-ups.
+- **Definition:** Three distinct measures (time efficiency, workflow consistency, repeated task revisions), delivered as neutral observations and recommendations, derived from authoritative source records through owner-scoped, window-bounded, paginated queries. Roll-ups are not part of the MVP, and the analytics contract allows them to be added later.
 - **In scope:** Per-measure views, observations, recommendations, tier-based history depth.
 - **Out of scope:** Scores that penalize, team roll-ups (deferred), advanced analytics infrastructure (deferred).
 - **Owner:** `analytics`. **Depends on:** FEAT-04, FEAT-06, FEAT-13.
@@ -99,7 +99,7 @@ FEAT-01 to FEAT-10 are the ten original capabilities. FEAT-11 to FEAT-14 make co
 ### FEAT-09 Offline functionality and synchronization
 - **Definition:** Durable local persistence in IndexedDB (via `idb`), an outbox, idempotent synchronization, retry handling, explicit sync status and local schema versioning, over AppSync / Amplify Data. Amplify DataStore is not used.
 - **In scope:** Offline timers, task completion, notes and workflow edits for active engineering sessions; sync on reconnect.
-- **Out of scope:** Offline creation of clients and projects in the MVP (see [mvp.md](mvp.md)).
+- **Out of scope:** Offline creation of clients, projects, songs and workflows in the MVP (see [mvp.md](mvp.md)). Existing synchronized projects and workflows remain usable offline.
 - **Owner:** `sync`. **Depends on:** FEAT-01 (authentication).
 
 ### FEAT-10 Subscription tiers and entitlements
@@ -110,8 +110,8 @@ FEAT-01 to FEAT-10 are the ten original capabilities. FEAT-11 to FEAT-14 make co
 - **Extension point (not implemented):** subscription state read through an interface.
 
 ### FEAT-11 Conflict detection and resolution
-- **Definition:** Conflicts are detected by optimistic concurrency. Conflicting notes and workflow edits preserve both versions, and the engineer can compare, choose or manually merge. Non-overlapping field changes merge automatically. Overlapping changes create a conflict record.
-- **In scope:** Conflict records, compare, choose, manual merge, the two-running-timers conflict.
+- **Definition:** Conflicts are detected by optimistic concurrency. Conflicting notes and workflow edits preserve both versions, and the engineer can compare, choose or manually merge. Workflow configuration and task-state conflicts require explicit resolution. Independent changes to fields of client, project, song and profile records merge automatically only where they are safe, cannot violate relationships, ownership or business invariants, and are covered by tests. Other overlapping or unsafe changes create a conflict record. Adjustments to the same time entry based on the same prior version are preserved and held for explicit resolution.
+- **In scope:** Conflict records, compare, choose, manual merge, the two-running-timers conflict, concurrent time adjustments.
 - **Out of scope:** Real-time collaborative editing.
 - **Owner:** `sync` (detection and records). The resolution screens are an application feature that uses each owning module's compare and merge semantics.
 - **Depends on:** FEAT-09.

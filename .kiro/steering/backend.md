@@ -12,7 +12,7 @@ Full rules: `docs/development/backend-standards.md` and `docs/development/securi
 - Handlers and resolvers are thin. Business rules live in `libs/*`.
 - Validate all input and reject unknown fields. Every client mutation carries an idempotency key (EP-IDM). Updates to mutable entities are conditional on a version (EP-VER). Quantity limits use a conditional counter (EP-CNT). One active timer per user (EP-TMR).
 - Typed error codes: `ENTITLEMENT_EXCEEDED`, `CAPABILITY_NOT_ALLOWED`, `STALE_VERSION`, `DUPLICATE_OPERATION`, `ACTIVE_TIMER_EXISTS`, `VALIDATION_FAILED`, `NOT_FOUND`, `FORBIDDEN`.
-- Access-pattern-first DynamoDB design. No table scans and no filtered list operations on hot paths. Every record carries the owner user ID. Analytics read roll-ups.
+- Access-pattern-first DynamoDB design. No table scans and no filtered list operations on hot paths. Every record carries the owner user ID. Analytics are derived from source records with owner-scoped, window-bounded, paginated queries and no unbounded scans. Roll-ups are deferred.
 - Server receipt timestamps come from the server clock through the `Clock` port.
 - Every `defineFunction` sets `runtime: 24` explicitly, and sets memory, timeout and log retention. Fallback is Node 22 through an ADR.
 - Secrets use Amplify `secret()`. Never commit secrets, `.env*` or `amplify_outputs.json`. Logs contain no PII, tokens or note content.
