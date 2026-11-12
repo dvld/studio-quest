@@ -79,7 +79,7 @@ The event or date that should make us revisit this decision.
 | [0005](0005-node-24-baseline.md) | Use Node.js 24 LTS as the runtime baseline | Accepted |
 | [0006](0006-single-aws-account.md) | Use one AWS account with three environment types | Accepted |
 | [0007](0007-aws-region-us-east-2.md) | Deploy to AWS region us-east-2 | Accepted |
-| [0008](0008-branching-and-merge-policy.md) | Adopt the staging and master branching model | Accepted (review clause amended by 0015) |
+| [0008](0008-branching-and-merge-policy.md) | Adopt the staging and master branching model | Accepted (review clause amended by 0015, branch prefixes by 0028) |
 | [0009](0009-configurable-recovery-trigger.md) | Make the interrupted-session recovery trigger configurable | Accepted |
 | [0010](0010-append-only-timer-events.md) | Record time as append-only events with two clocks and a local heartbeat | Accepted (corrections amended by 0027) |
 | [0011](0011-github-actions-for-ci.md) | Use GitHub Actions for continuous integration | Accepted |
@@ -99,3 +99,4 @@ The event or date that should make us revisit this decision.
 | [0025](0025-aws-account-and-environments.md) | Operate one initial AWS account with three environment types and reassess accounts before public launch | Accepted |
 | [0026](0026-pwa-service-worker.md) | Use the Angular service worker provisionally for application-shell and static-asset caching only | Accepted (provisional) |
 | [0027](0027-time-corrections-in-the-mvp.md) | Include time corrections as immutable adjustment events in the MVP | Accepted |
+| [0028](0028-work-branch-prefixes.md) | Use feature/, fix/ and chore/ as the work branch prefixes | Accepted |
