@@ -10,18 +10,23 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 |---|---|---|---|
 | `master` | Production | Production | Protected |
 | `staging` | Integration | Staging | Not protected |
-| `feat/...`, `fix/...`, `docs/...`, `chore/...`, `refactor/...`, `test/...` | Short-lived work branches, created from `staging` | None | None |
+| `feature/...` | New capability, and any change that is not a fix or a chore, including documentation | None | None |
+| `fix/...` | Bug fixes | None | None |
+| `chore/...` | Tooling, dependencies, CI, refactoring and tests with no behavior change | None | None |
+| `spike/...` | Throwaway investigation code. Never merged (see the spike program) | None | None |
 | `hotfix/...` | Urgent production fixes, created from `master` | None | None |
+
+`feature/`, `fix/` and `chore/` branches are short-lived work branches, created from `staging` (ADR-0028). The earlier prefixes `feat/`, `docs/`, `refactor/` and `test/` are retired. Branches that already existed under an old prefix are left as they are.
 
 Work branches do not get their own cloud environments (ENG-BE-031). Developers use a personal sandbox when they need a backend.
 
-Branch names are lowercase and kebab-case, and include a story ID when the work implements a story, for example `feat/time-tracking-us-tmr-001-start-timer`.
+Branch names are lowercase and kebab-case, and include a story ID when the work implements a story, for example `feature/time-tracking-us-tmr-001-start-timer`. There is no `main` branch.
 
 ## Flow
 
 ```mermaid
 graph LR
-  F[feat/... branch] -->|PR, squash merge| S[staging]
+  F["feature, fix or chore branch"] -->|PR, squash merge| S[staging]
   S -->|PR, merge commit, CI checks| M[master]
   H[hotfix/... branch] -->|PR, CI checks| M
   M -->|PR, merge commit| S
@@ -58,6 +63,7 @@ An approving review is not required on `master`, because GitHub does not let an 
 | ENG-GIT-014 | Pull requests are small and focused on one purpose. | review | Code review |
 | ENG-GIT-015 | Hooks are never skipped (`--no-verify`) and `git config` is not changed to bypass checks. | review | Convention |
 | ENG-GIT-016 | Kiro sessions do not commit or push unless the user asks. When asked, they stage files by name, never with a blanket add, and they flag files that may contain secrets. | review | Steering rule |
+| ENG-GIT-018 | Pull request head branches are named `feature/<name>`, `fix/<name>`, `chore/<name>`, `hotfix/<name>` or `spike/<name>` in lowercase kebab-case. The only other allowed heads are `staging` (promotion into `master`) and `master` (back-merge into `staging`). Spike branches are never merged. | ci | Branch name check in the `ci.yml` workflow (roadmap phase 04) |
 | ENG-GIT-017 | Generated and sensitive files are not committed: build output, coverage output, `node_modules`, `amplify_outputs.json`, `.env*` (ENG-SEC-011). | review | `.gitignore`; secret scanning |
 
 Local pre-commit hooks are not part of the baseline. Adding a hook manager is a new dependency, and CI is the enforcement. Local hooks can be proposed later.

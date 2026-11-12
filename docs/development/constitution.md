@@ -82,17 +82,17 @@ Categories overlap, because a rule can carry several tags. The three exclusive g
 
 | Measure | Rules |
 |---|---|
-| Engineering rules in total | 217 |
+| Engineering rules in total | 218 |
 | **Exclusive groups** | |
 | Enforced by review only (tag `review` and nothing else) | 109 |
-| Automated only (at least one of `lint`, `ci`, `test`, no `review`) | 80 |
+| Automated only (at least one of `lint`, `ci`, `test`, no `review`) | 81 |
 | Automated and also reviewed (overlap) | 28 |
 | **Overlapping views** | |
 | Carrying a `review` tag, alone or with others (review only + overlap) | 137 |
-| Carrying at least one automated tag, alone or with `review` (automated only + overlap) | 108 |
+| Carrying at least one automated tag, alone or with `review` (automated only + overlap) | 109 |
 | **Per tag (a rule counts once for each tag it carries)** | |
 | `lint` | 31 |
-| `ci` | 24 |
+| `ci` | 25 |
 | `test` | 54 |
 | `review` | 137 |
 
@@ -175,7 +175,7 @@ The full register of risks and carried-forward items is [docs/architecture/risk-
 This table lists every rule tagged `lint`, `ci` or `test`, with the tool or check that must be built. Roadmap phase 04 implements the cross-cutting checks. Checks tied to code that does not exist yet are built in the roadmap phase that creates that code. The table is generated. Regenerate it with `node tools/docs-check/check-docs.mjs --write`.
 
 <!-- BEGIN GENERATED:enforcement-backlog -->
-Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
+Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 
 | Rule | Tags | Tool / verification |
 |---|---|---|
@@ -244,6 +244,7 @@ Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-GIT-001 | review, ci | Branch protection on `master`; convention on `staging` |
 | ENG-GIT-010 | ci | PR title check in the CI workflow |
 | ENG-GIT-011 | ci | PR title check |
+| ENG-GIT-018 | ci | Branch name check in the `ci.yml` workflow (roadmap phase 04) |
 | ENG-GIT-021 | ci | Workflow configuration |
 | ENG-SEC-001 | test | Backend integration tests that bypass the UI (US-TIER-005) |
 | ENG-SEC-002 | test | Authorization matrix tests |
