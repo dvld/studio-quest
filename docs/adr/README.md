@@ -81,9 +81,21 @@ The event or date that should make us revisit this decision.
 | [0007](0007-aws-region-us-east-2.md) | Deploy to AWS region us-east-2 | Accepted |
 | [0008](0008-branching-and-merge-policy.md) | Adopt the staging and master branching model | Accepted (review clause amended by 0015) |
 | [0009](0009-configurable-recovery-trigger.md) | Make the interrupted-session recovery trigger configurable | Accepted |
-| [0010](0010-append-only-timer-events.md) | Record time as append-only events with two clocks and a local heartbeat | Accepted |
+| [0010](0010-append-only-timer-events.md) | Record time as append-only events with two clocks and a local heartbeat | Accepted (corrections amended by 0027) |
 | [0011](0011-github-actions-for-ci.md) | Use GitHub Actions for continuous integration | Accepted |
 | [0012](0012-private-proprietary-repository.md) | Keep the repository private and proprietary | Accepted |
 | [0013](0013-backend-enforced-entitlements.md) | Enforce entitlements on the backend | Accepted |
 | [0014](0014-conflict-policy-preserve-both-versions.md) | Detect conflicts with optimistic concurrency and preserve both versions | Accepted |
 | [0015](0015-no-required-review-on-master.md) | Do not require an approving review on master | Accepted |
+| [0016](0016-library-dependency-matrix.md) | Adopt a strict library dependency matrix and prohibited-dependency table | Accepted |
+| [0017](0017-indexeddb-adapter-placement.md) | Place the IndexedDB adapters in apps/web core adapters | Accepted (revisit after Spike 1) |
+| [0018](0018-boundary-validation-with-schemas.md) | Use schemas as the single source of truth at system boundaries | Accepted (principle only) |
+| [0019](0019-authentication-settings.md) | Adopt provisional Cognito authentication settings | Accepted (provisional) |
+| [0020](0020-local-data-handling.md) | Handle local data with explicit user choice and isolated namespaces | Accepted |
+| [0021](0021-local-data-encryption.md) | No application-level IndexedDB encryption for the MVP, with an extension point and mandatory reassessment | Accepted |
+| [0022](0022-sync-protocol-and-conflict-resolution.md) | Synchronize with command-style operations, per-entity versions and explicit conflict resolution | Accepted (safe-merge classes Proposed) |
+| [0023](0023-appsync-mutations-and-derived-analytics.md) | Synchronize through AppSync GraphQL mutations and derive analytics from source records | Accepted (mutation shape Proposed) |
+| [0024](0024-ownership-model.md) | Individual ownership for the MVP with an extension point for Studio organizations | Accepted |
+| [0025](0025-aws-account-and-environments.md) | Operate one initial AWS account with three environment types and reassess accounts before public launch | Accepted |
+| [0026](0026-pwa-service-worker.md) | Use the Angular service worker provisionally for application-shell and static-asset caching only | Accepted (provisional) |
+| [0027](0027-time-corrections-in-the-mvp.md) | Include time corrections as immutable adjustment events in the MVP | Accepted |

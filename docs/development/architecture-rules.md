@@ -23,6 +23,7 @@ studio-quest/
     sync/                  outbox, sync status, conflict detection, conflict records
     analytics/             measures, roll-up definitions, observations
   amplify/                 Amplify Gen 2 backend (auth, data, functions)
+  tools/                   repository tooling, for example docs-check (not application code)
   docs/                    product, development, architecture and ADRs
   .kiro/                   steering and specs
 ```
@@ -47,7 +48,7 @@ graph TD
 
 ### Allowed library dependencies
 
-A library may import only what its row lists, plus `shared-kernel`. This matrix is proposed here and finalized in roadmap phase 03.
+A library may import only what its row lists, plus `shared-kernel`. This matrix was approved in roadmap phase 03 ([ADR-0016](../adr/0016-library-dependency-matrix.md)). The prohibited dependencies are listed in [domain-modules.md](../architecture/domain-modules.md).
 
 | Library | May import |
 |---|---|
@@ -106,8 +107,8 @@ Boundaries are enforced by two independent mechanisms so that one failing silent
 
 A third check runs in CI: a small script (written in roadmap phase 04) that reads each library's `package.json` and fails if a forbidden package appears in `dependencies` or `peerDependencies`.
 
-## Decisions left for roadmap phase 03
+## Decisions made in roadmap phase 03
 
-- Confirm the allowed-dependency matrix above.
-- Decide whether the IndexedDB adapter stays inside `apps/web` or becomes its own package such as `libs/sync-idb`. The rule that libraries do not import `idb` holds either way.
-- Choose the input validation approach (see the TypeScript standards).
+- The allowed-dependency matrix above is approved ([ADR-0016](../adr/0016-library-dependency-matrix.md)).
+- The IndexedDB adapters stay in `apps/web/src/app/core/adapters`, written without Angular imports, and the placement is revisited after Spike 1 ([ADR-0017](../adr/0017-indexeddb-adapter-placement.md)). The rule that libraries do not import `idb` holds either way.
+- Schemas are the single source of truth at boundaries. The validation package is selected in roadmap phase 04 ([ADR-0018](../adr/0018-boundary-validation-with-schemas.md)).

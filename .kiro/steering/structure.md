@@ -6,6 +6,7 @@ Full rules: `docs/development/architecture-rules.md`.
 apps/web/             Angular application: core/ (services, adapters), shared/, features/<feature>/
 libs/<module>/        Pure TypeScript domain libraries, package name @studioquest/<module>
 amplify/              Amplify Gen 2 backend
+tools/docs-check/     Dependency-free documentation checker (run with node, no install needed)
 docs/product/         Product definition (glossary, vision, personas, features, rules, stories, tiers, MVP, traceability)
 docs/development/     Engineering constitution and standards
 docs/architecture/    System and data model documents (later roadmap phases)
@@ -27,7 +28,7 @@ docs/adr/             Architectural decision records
 - Libraries never import `@angular/*`, `aws-amplify`, `@aws-amplify/*`, `aws-cdk-lib`, `@aws-sdk/*` or `idb`. Browser and AWS adapters live in `apps/web/src/app/core/adapters` and `amplify`.
 - The composition root is the only place that binds ports to adapters.
 
-This matrix is proposed and is finalized in roadmap phase 03.
+This matrix is approved (ADR-0016). Prohibited dependencies are listed in `docs/architecture/domain-modules.md`. Architecture documents are in `docs/architecture/` (start at its README).
 
 ## Conventions
 

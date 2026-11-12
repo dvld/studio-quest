@@ -28,16 +28,17 @@ The MVP demonstrates the complete StudioQuest experience from a first sign-in to
 - Offline operation for active engineering sessions: timers, interrupted-session recovery, task completion, notes and workflow edits. See "Offline acceptance areas".
 - Conflict detection and resolution that preserves both versions of conflicting notes and workflow edits.
 - Productivity results: time efficiency, workflow consistency and repeated task revisions, as neutral observations.
+- Time corrections as immutable adjustment events with replacement durations, a complete audit history, pending and server-confirmed status, explicit overlap confirmation and conflict resolution for concurrent corrections (US-TMR-011 to US-TMR-014, US-ANA-009).
 
 ## What the MVP excludes (explicit postponements)
 
 | Postponed | Why | Extension point |
 |---|---|---|
-| Reusable custom templates (level 3, US-CTP-001 to US-CTP-005) | Not among the eleven steps. Limits and enforcement are fixed so the data model is ready. **Assumption to confirm.** | Template versioning and entitlement keys |
+| Reusable custom templates (level 3, US-CTP-001 to US-CTP-005) | Not among the eleven steps. Limits and enforcement are fixed so the data model is ready. **Confirmed by the project owner.** All built-in templates are available in Free. | Template versioning and entitlement keys |
 | Data export and deletion flows (US-DAT-001 to US-DAT-004) | Future capability. The MVP must be designed so they are possible. | Owner ID on every record, per-module export and deletion interfaces |
 | Time history retention window (US-TIER-007) | Needs the data model decision on hidden versus purged data. | `history.retentionDays` entitlement key |
-| Offline creation of clients and projects | Offline scope is active engineering sessions (BR-SYN-010). | Outbox supports more operation types later |
-| Editing or deleting recorded timer events | Time record is append-only (BR-TMR-002). | Correction events in a later roadmap phase |
+| Offline creation of clients, projects, songs and workflows | Offline scope is active engineering sessions. Creation needs the backend to validate limits, tier and templates (BR-SYN-010, approved PC-03). Existing synchronized projects and workflows remain usable offline. | Outbox supports more operation types later |
+| Editing or deleting original timer events | Never allowed. Original events are immutable (BR-TMR-002). Corrections are separate adjustment events and are in the MVP (BR-TMR-013, approved PC-04) | Not applicable |
 | Payment provider and subscription checkout | Deferred | Subscription state interface |
 | Studio collaboration, seats, team permissions, shared templates | Deferred | `organizationId` and membership concept |
 | AI integrations | Deferred | Provider-agnostic interfaces |
@@ -63,8 +64,9 @@ Supporting stories: US-SYN-010 (local schema upgrades), US-SYN-011 (workflow edi
 
 ## Step-to-story mapping
 
-Generated from the **MVP** field of each story.
+Generated from the **MVP** field of each story. Do not edit the table by hand. Regenerate it with `node tools/docs-check/check-docs.mjs --write`.
 
+<!-- BEGIN GENERATED:step-table -->
 | Step | Description | Stories | IDs |
 |---|---|---|---|
 | 1 | Create an engineer profile | 2 | US-PRF-001, US-PRF-002 |
@@ -73,13 +75,14 @@ Generated from the **MVP** field of each story.
 | 4 | Receive recommended time estimates | 7 | US-EST-001, US-EST-002, US-EST-003, US-EST-004, US-EST-005, US-EST-006, US-EST-007 |
 | 5 | Access engineering guidance | 6 | US-KNW-001, US-KNW-002, US-KNW-003, US-KNW-004, US-KNW-005, US-KNW-007 |
 | 6 | Complete tasks using checklists and completion criteria | 4 | US-TSK-001, US-TSK-002, US-TSK-003, US-TSK-004 |
-| 7 | Track actual time | 6 | US-TMR-001, US-TMR-003, US-TMR-004, US-TMR-005, US-TMR-006, US-TMR-009 |
+| 7 | Track actual time | 9 | US-TMR-001, US-TMR-003, US-TMR-004, US-TMR-005, US-TMR-006, US-TMR-009, US-TMR-011, US-TMR-012, US-TMR-013 |
 | 8 | Pause, resume and recover interrupted sessions | 12 | US-TMR-002, US-TMR-007, US-TMR-008, US-REC-001, US-REC-002, US-REC-003, US-REC-004, US-REC-005, US-REC-006, US-REC-007, US-REC-009, US-REC-011 |
 | 9 | Flag tasks for later review | 2 | US-TSK-005, US-TSK-006 |
-| 10 | Work offline with synchronization | 28 | US-TIER-006, US-KNW-006, US-TMR-010, US-REC-008, US-REC-010, US-SYN-001, US-SYN-002, US-SYN-003, US-SYN-004, US-SYN-005, US-SYN-006, US-SYN-007, US-SYN-008, US-SYN-009, US-SYN-010, US-SYN-011, US-SYN-012, US-SYN-013, US-CNF-001, US-CNF-002, US-CNF-003, US-CNF-004, US-CNF-005, US-CNF-006, US-CNF-007, US-CNF-008, US-CNF-009, US-CNF-010 |
-| 11 | Review productivity results | 8 | US-ANA-001, US-ANA-002, US-ANA-003, US-ANA-004, US-ANA-005, US-ANA-006, US-ANA-007, US-ANA-008 |
+| 10 | Work offline with synchronization | 29 | US-TIER-006, US-KNW-006, US-TMR-010, US-TMR-014, US-REC-008, US-REC-010, US-SYN-001, US-SYN-002, US-SYN-003, US-SYN-004, US-SYN-005, US-SYN-006, US-SYN-007, US-SYN-008, US-SYN-009, US-SYN-010, US-SYN-011, US-SYN-012, US-SYN-013, US-CNF-001, US-CNF-002, US-CNF-003, US-CNF-004, US-CNF-005, US-CNF-006, US-CNF-007, US-CNF-008, US-CNF-009, US-CNF-010 |
+| 11 | Review productivity results | 9 | US-ANA-001, US-ANA-002, US-ANA-003, US-ANA-004, US-ANA-005, US-ANA-006, US-ANA-007, US-ANA-008, US-ANA-009 |
 
-Total MVP stories: 96. Stories outside the MVP: 10.
+Total MVP stories: 101. Stories outside the MVP: 10.
+<!-- END GENERATED:step-table -->
 
 ## Dependency map
 
@@ -113,10 +116,11 @@ graph TD
 
 - Every MVP story depends only on MVP stories.
 - The dependency set is closed (no dependency points outside the story set) and acyclic.
-- Both properties were verified by a script when this document was generated, and must be re-verified when a story changes.
+- Both properties are checked by `node tools/docs-check/check-docs.mjs`. Run it whenever a story, rule or dependency changes. The tables in this document that are marked as generated are rewritten by `--write`.
 
 ### MVP story dependencies
 
+<!-- BEGIN GENERATED:dependency-table -->
 | Story | Depends on |
 |---|---|
 | US-PRF-001 | none |
@@ -173,6 +177,10 @@ graph TD
 | US-TMR-008 | US-TMR-001 |
 | US-TMR-009 | US-TMR-001 |
 | US-TMR-010 | US-TMR-005, US-SYN-005 |
+| US-TMR-011 | US-TMR-003 |
+| US-TMR-012 | US-TMR-011, US-SYN-005 |
+| US-TMR-013 | US-TMR-011 |
+| US-TMR-014 | US-TMR-011, US-SYN-005 |
 | US-REC-001 | US-TMR-007, US-TMR-008 |
 | US-REC-002 | US-REC-001 |
 | US-REC-003 | US-REC-001 |
@@ -215,6 +223,8 @@ graph TD
 | US-ANA-006 | US-ANA-001, US-TIER-004 |
 | US-ANA-007 | US-ANA-001 |
 | US-ANA-008 | US-ANA-001, US-SYN-005 |
+| US-ANA-009 | US-ANA-001, US-TMR-011 |
+<!-- END GENERATED:dependency-table -->
 
 ## Development entitlement assignment
 
@@ -237,6 +247,7 @@ The MVP is complete when:
 5. No business rule marked `unit` or `integration` in [business-rules.md](business-rules.md) lacks a passing test.
 6. The recording, editing, mixing and mastering built-in templates each have knowledge content for every task.
 7. The accessibility standard defined in the engineering constitution roadmap phase is met for the MVP user interface. Full validation also needs manual testing with assistive technologies and expert review.
+8. Time corrections work as specified: replacement durations, complete audit history, pending versus confirmed status, explicit overlap confirmation, held conflicts, and acceptance by the backend regardless of tier (US-TMR-011 to US-TMR-014).
 
 ## Open items
 
@@ -246,12 +257,12 @@ These need your decision, or are deliberately left for later roadmap phases.
 
 | # | Item | Where it appears |
 |---|---|---|
-| 1 | Reusable custom templates (level 3) are outside the MVP experience, because they are not among the eleven steps. | This document, US-CTP-001 to US-CTP-005 |
+| 1 | Reusable custom templates (level 3) are outside the MVP experience, because they are not among the eleven steps. **Confirmed.** All built-in templates are available in Free. | This document, US-CTP-001 to US-CTP-005 |
 | 2 | A project may exist before its first workflow is added. | BR-PRJ-001 |
 | 3 | Starting a timer on a `not started` task moves it to `in progress`. | BR-TSK-007, US-TMR-001 |
 | 4 | Timer events are never rejected for entitlement reasons, so offline work is never discarded. | BR-ENT-006, US-TIER-006 |
 | 5 | Knowledge level fallback uses the nearest level, preferring the less advanced. | BR-KNW-002, US-KNW-003 |
-| 6 | Time entries cannot be edited or deleted in the MVP. Corrections are a later capability. | US-TMR-003 |
+| 6 | Closed: time corrections are included in the MVP as separate, immutable adjustment events (approved PC-04, ADR-0027). | US-TMR-011 to US-TMR-014 |
 | 7 | Rejected offline workflow changes are shown with a reason and are not lost silently. | US-SYN-011 |
 
 ### Decisions for later roadmap phases
@@ -261,7 +272,7 @@ These need your decision, or are deliberately left for later roadmap phases.
 | 8 | Exact heartbeat interval (default between 15 and 30 seconds) | Data modeling |
 | 9 | Value of the timestamp discrepancy limit used in reconciliation | Data modeling |
 | 10 | Whether history older than the retention window is hidden or purged, and how archived or deleted items count toward quantity limits | Data modeling |
-| 11 | Which knowledge content forms the Free "core library" | Engineering knowledge |
+| 11 | The minimum Free core knowledge library must be defined before launch. A minimum is Proposed: for every task of the four built-in templates, the objective, the completion criteria (the checklist depends on them, BR-KNW-005), the common mistakes and beginner-level step-by-step guidance | Engineering knowledge |
 | 12 | How per-step estimate detail is withheld from Free when estimation runs locally for offline use (EP-EST) | Data modeling |
 | 13 | What happens to a running timer when its task is completed | Time management |
 | 14 | Final tier limits (all values are provisional) | Subscription infrastructure |

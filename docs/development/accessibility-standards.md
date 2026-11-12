@@ -34,6 +34,7 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 | ENG-A11Y-018 | Each PrimeNG component is checked for keyboard support, labels, roles and focus handling before first use. Known gaps and workarounds are recorded in the design system documentation. A component with an unfixable gap is not used. | review | Design system review |
 | ENG-A11Y-019 | Page titles, language (`lang`), heading structure and landmarks are correct. Route changes move focus to the main content or announce the new page. | test | Playwright |
 | ENG-A11Y-020 | Install and offline (PWA) states, such as "offline" and "update available", are announced and operable by keyboard. | test | Playwright offline tests |
+| ENG-A11Y-021 | The time correction flow shows an overlap and its effect on totals in text and requires an explicit, keyboard-operable confirmation. Pending, confirmed and conflict states of an adjustment have text labels and are not shown by color alone. The adjustment history is readable by a screen reader in order. | test, review | Component and Playwright tests (US-TMR-012, US-TMR-013); manual check |
 
 ## Automated checks
 

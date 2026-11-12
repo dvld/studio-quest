@@ -21,16 +21,16 @@ Documentation is part of the work, not a follow-up. The goal is a small set of a
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-DOC-001 | Documents are written in English, in clear and professional language, and use the terms in the glossary. Bare "phase" is not used (see the glossary). | review | Code review; terminology check script (roadmap phase 04) |
+| ENG-DOC-001 | Documents are written in English, in clear and professional language, and use the terms in the glossary. Bare "phase" is not used (see the glossary). | review, ci | Terminology check in the documentation checker (`tools/docs-check`); code review |
 | ENG-DOC-002 | Every library has a `README.md` with its purpose, the module it implements, its public API, its ports, how to run its tests, and the business rules it implements. | review | Code review |
 | ENG-DOC-003 | Public APIs of libraries have TSDoc (ENG-TS-040). | review | Code review |
 | ENG-DOC-004 | Every feature has a spec in `.kiro/specs/<feature>/` before implementation starts. The spec cites the stories, business rules and enforcement points it implements. | review | Code review; spec template |
 | ENG-DOC-005 | A change to a product behavior updates the product documents in the same pull request: the story, the business rule, `tiers.md` if a limit or capability changes, and `traceability.md`. IDs are never reused or renumbered. | review | Code review |
-| ENG-DOC-006 | The traceability checks (every requirement has a story, every story cites a rule, every rule has an owner and a test category and is cited, MVP stories depend only on MVP stories, no dependency cycles) are re-verified whenever stories or rules change. The check becomes a script in `tools/` in roadmap phase 04. | ci | Traceability script in CI (written in roadmap phase 04) |
+| ENG-DOC-006 | The traceability checks (every requirement has a story, every story cites a rule, every rule has an owner and a test category and is cited, MVP stories depend only on MVP stories, no dependency cycles) are re-verified whenever stories, rules, features or dependencies change, by running `node tools/docs-check/check-docs.mjs`. The checker is dependency-free, exists from roadmap phase 03, and is added to the CI workflow in roadmap phase 04. It also checks feature ownership, the engineering rule tables, the ADR log and the generated sections. See `tools/docs-check/README.md`. | ci | `node tools/docs-check/check-docs.mjs` (run locally now, wired into `ci.yml` in roadmap phase 04) |
 | ENG-DOC-007 | Architectural decisions are recorded as ADRs (see `docs/adr/README.md`). A decision that changes an engineering rule, a configurable default or an approved technology needs an ADR. | review | Code review |
 | ENG-DOC-008 | Diagrams are written as Mermaid in Markdown so they are reviewable as text. | review | Code review |
 | ENG-DOC-009 | Documents do not contain secrets, real user data or real client data. | ci, review | Secret scanning; code review |
-| ENG-DOC-010 | Links between documents are relative and must resolve. | ci | Link check in the documentation script (roadmap phase 04) |
+| ENG-DOC-010 | Links between documents are relative and must resolve. | ci | Link check in the documentation checker (`tools/docs-check`) |
 | ENG-DOC-011 | A document has a status line (draft, approved, superseded) and links to its parent or index. Approved documents change through a pull request. | review | Code review |
 | ENG-DOC-012 | Steering files are short and link to the full documents. They do not copy detail from them (ENG-DOC-013). | review | Code review |
 | ENG-DOC-013 | There is one source of truth for each fact. Other documents link to it. | review | Code review |
@@ -44,6 +44,7 @@ Documentation is part of the work, not a follow-up. The goal is a small set of a
 - [ ] Library README updated if the public API or ports changed.
 - [ ] ADR added if a rule, default or technology changed.
 - [ ] Links resolve and terms match the glossary.
+- [ ] `node tools/docs-check/check-docs.mjs --write` has been run when product or development documents changed, and it passes.
 
 ## Spec template (summary)
 

@@ -126,7 +126,7 @@ A running or paused measurement of time spent on one task. Each user has at most
 A timer that is running or paused and has not been stopped.
 
 **Timer event**
-An append-only record of `start`, `pause`, `resume` or `stop`, plus recovery decisions. Each event has a client-generated ID.
+An append-only record of `start`, `pause`, `resume` or `stop`, plus recovery decisions and adjustment events. Each event has a client-generated ID.
 
 **Time entry**
 A period of tracked work on a task, derived from timer events. Owned by `time-tracking`.
@@ -234,10 +234,10 @@ A stored description of a conflict, preserving both versions until the engineer 
 The engineer's decision on a conflict: choose one version, or manually merge. Compare is always available.
 
 **Non-overlapping change**
-Changes to different fields of the same entity. These merge automatically.
+Changes to different fields of the same flat record. They merge automatically only when the combination of fields is in the record type's mergeable set and is covered by tests. The term does not apply to notes, workflow configuration or task state.
 
 **Overlapping change**
-Changes to the same field of the same entity. These create a conflict record.
+Changes to the same field of the same flat record, or concurrent changes to fields that are not in the mergeable set. These create a conflict record.
 
 ### Analytics
 
@@ -260,7 +260,7 @@ A suggestion attached to an observation.
 A task or workflow whose actual time exceeds its estimate or time budget. This is a neutral description, not a failure.
 
 **Roll-up**
-A pre-aggregated analytics record that avoids scanning raw time entries.
+A pre-aggregated analytics record. Roll-ups are not part of the MVP. If one is introduced, by ADR, it is a cache that can be rebuilt from source records and does not change the analytics contract.
 
 ### Data and platform
 
@@ -380,3 +380,124 @@ Merging `staging` into `master` by pull request with a merge commit, which deplo
 
 **Hotfix**
 An urgent production fix branched from `master`, merged into `master`, and merged back into `staging`.
+
+**Documentation checker**
+The dependency-free script `tools/docs-check/check-docs.mjs`. It verifies requirements, stories, business rules, feature ownership, dependencies, terminology, engineering rules, ADRs and links, and regenerates the generated tables.
+
+**Generated section**
+A block of a document between `BEGIN GENERATED` and `END GENERATED` markers (or a whole generated file such as `traceability.md`) that the documentation checker rewrites. It is never edited by hand.
+
+### Architecture terms (roadmap phase 03)
+
+**Account namespace**
+The isolated local database (`sq-<accountId>`) that holds one account's local data on a browser profile. One account's namespace is never opened by another account.
+
+**Registry database**
+A small local database that lists the account namespaces on a browser profile. It holds no credentials, tokens or note content.
+
+**Operation envelope**
+The fixed set of fields every outbox operation carries: operation ID, account and device, entity type and ID, operation type, base version, payload and schema version, sequence, and delivery state.
+
+**Operation state**
+The delivery state of one outbox operation: `queued`, `sending`, `retry_wait`, `applied`, `conflicted`, `rejected`, `failed` or `closed`.
+
+**Base version**
+The entity version an operation was made on. The backend applies the operation only if the entity is still at that version.
+
+**Rebase (operations)**
+Updating the base version of a later operation on the same entity to the version returned by an earlier operation that was applied.
+
+**Tombstone**
+A delivered marker that a record was deleted, used by delta reads.
+
+**Delta pull**
+Reading the records changed since a cursor, by query, instead of subscriptions.
+
+**Sync cursor**
+The position, per entity type, up to which changes have been received.
+
+**Lease**
+A record in IndexedDB that designates which tab holds a role (sync leader or timer owner), with an expiry and an epoch.
+
+**Epoch (fencing token)**
+A number that increases each time a lease changes hands. A write checks the epoch inside its transaction, so a tab that lost its lease cannot write.
+
+**Sync leader**
+The one tab per browser profile that delivers the outbox and runs the delta pull.
+
+**Timer owner**
+The one tab that writes heartbeats for the running session.
+
+**Adopt event**
+A timer event recorded when another runtime takes over a running session, with the measured gap.
+
+**Workflow configuration**
+The structure and adjustments of one workflow instance: source template references, order of workflow phases and tasks, added or removed items, and time budget overrides. One version unit. It is separate from task state.
+
+**Task state record**
+The per-task record holding task state, checklist, review flag with note, and revision count. One version unit per task.
+
+**Flat record**
+A client, project, song or profile record whose fields are changed independently and can be merged field by field when changes do not overlap.
+
+**Workflow edits**
+Changes to workflow configuration and to task state.
+
+**Safe-merge class**
+A class of concurrent workflow changes that has been demonstrated safe to merge automatically and has been approved. None is approved in the MVP.
+
+**Idempotency record**
+A server-side record of an applied operation ID and its result, used to return the same result for a repeated operation.
+
+**Record codec**
+The layer in the storage adapter through which stored records are encoded and decoded. It is the extension point for later encryption.
+
+**Encryption extension point**
+The record codec, designed so selected fields can be encrypted later without changing callers.
+
+**Source record**
+Data from which analytics are calculated: timer events, task state records and workflow configuration.
+
+**Proposed rule change (PC)**
+A numbered proposal in `docs/architecture/proposed-rule-changes.md` to change an approved rule. It is not applied until the project owner approves it.
+
+**Spike**
+A time-boxed investigation that answers technical questions with throwaway code. The offline architecture spikes are proposed and not started.
+
+**Write gateway**
+A proposed Lambda function that applies operations by calling the domain libraries, needed if generated mutations cannot enforce the required conditions.
+
+**Mergeable field set**
+For a flat record type (client, project, song, profile), the combinations of independent fields that may be merged automatically because they cannot violate relationships, ownership or business invariants and are covered by tests. Any combination not in the set is a conflict. The sets are defined in the data modeling roadmap phase and start empty until each combination has a passing test.
+
+**Measure source**
+The port through which the `analytics` library obtains the data for a measure. The MVP implementation reads authoritative source records through owner-scoped, window-bounded, paginated queries. A future roll-up implementation could replace it without changing the analytics contract.
+
+### Time correction terms
+
+**Adjustment event**
+A separate, immutable, append-only timer event that corrects one time entry by stating a replacement effective duration. It identifies its target event, the prior version it builds on, the proposed duration, a reason, the actor, a timestamp and an idempotency identifier. Original timer events are never changed.
+
+**Effective duration**
+The duration of a time entry that counts: the proposed duration of its latest resolved adjustment, or the duration derived from its original events when it has no adjustment.
+
+**Prior version (adjustment)**
+The version of the entry's adjustment chain that an adjustment was based on. Zero means the original events. Two adjustments with the same prior version are concurrent.
+
+**Pending adjustment**
+An adjustment recorded on this device that the server has not yet acknowledged. It is shown as pending.
+
+**Confirmed adjustment**
+An adjustment that the server has acknowledged. It is shown as confirmed with the confirmation time.
+
+**Adjustment conflict**
+Two or more adjustments to the same entry that are based on the same prior version. All proposals are preserved and the entry is held until the engineer resolves it.
+
+**Held duration**
+The last server-confirmed effective duration of an entry in adjustment conflict. The entry counts at this duration until the conflict is resolved.
+
+**Resolving adjustment**
+An adjustment that closes an adjustment conflict. It states the chosen or newly entered duration and lists the adjustments it resolves.
+
+**Overlap confirmation**
+The engineer's explicit acceptance of a correction that makes a time entry overlap another one, given after the interface has shown the overlap and its effect on totals.

@@ -27,11 +27,11 @@ Status: Phase 01 (roadmap phase), draft for approval. Terms are defined in [glos
 | REQ-EST | US-EST-001 to US-EST-007 |
 | REQ-KNW | US-KNW-001 to US-KNW-007 |
 | REQ-TSK | US-TSK-001 to US-TSK-006 |
-| REQ-TMR | US-TMR-001 to US-TMR-010 |
+| REQ-TMR | US-TMR-001 to US-TMR-014 |
 | REQ-REC | US-REC-001 to US-REC-011 |
 | REQ-SYN | US-SYN-001 to US-SYN-013 |
 | REQ-CNF | US-CNF-001 to US-CNF-010 |
-| REQ-ANA | US-ANA-001 to US-ANA-008 |
+| REQ-ANA | US-ANA-001 to US-ANA-009 |
 | REQ-DAT | US-DAT-001 to US-DAT-004 |
 
 ---
@@ -851,7 +851,7 @@ Custom templates are not part of the MVP experience. These stories fix the behav
 - **Criteria:**
   1. Given a running timer, When I stop it, Then a `stop` event is recorded and a time entry exists for the task.
   2. Given the time entry exists, When I inspect it, Then its duration equals the elapsed time derived from the events.
-  3. Given I want to correct the entry, When I look for a way to edit or delete events, Then none exists in the MVP.
+  3. Given an entry exists, When I look for a way to edit or delete its original events, Then none exists, and corrections are made with adjustments (US-TMR-011).
 
 ### US-TMR-004 Only one active timer per user
 - **Persona:** Pro
@@ -953,6 +953,82 @@ Custom templates are not part of the MVP experience. These stories fix the behav
   1. Given an event synchronizes, When I inspect it, Then it has a device timestamp and a separate receipt timestamp.
   2. Given the device and receipt timestamps differ by more than the configured discrepancy limit, When the event synchronizes, Then the entry is flagged for review.
   3. Given an entry is flagged, When I view it, Then its device timestamps are unchanged.
+
+### US-TMR-011 Correct recorded time
+- **Persona:** Pro
+- **Requirement:** REQ-TMR
+- **Priority:** Must
+- **MVP:** Yes (step 7)
+- **Rules:** BR-TMR-013, BR-TMR-014, BR-SYN-007
+- **Owner:** time-tracking
+- **Depends on:** US-TMR-003
+- **Test:** unit, integration, e2e
+- **Story:** As a pro engineer, I want to correct inaccurate recorded time, so that my records are accurate for billing while the original record stays intact.
+- **Criteria:**
+  1. Given a time entry whose derived duration is 90 minutes, When I correct it to 60 minutes and give a reason, Then a separate adjustment event is recorded that states a replacement duration of 60 minutes, and the entry's effective duration is 60 minutes.
+  2. Given I corrected an entry, When I inspect its original events, Then they are unchanged, and no control edits or deletes them.
+  3. Given an adjustment is recorded, When I inspect it, Then it identifies its target event, the prior version it builds on, the proposed duration, the reason, the actor, a timestamp and an idempotency identifier.
+  4. Given I correct an entry from 60 minutes to 75 minutes, When the adjustment is recorded, Then it states 75 minutes as the replacement duration, not an addition of 15 minutes.
+  5. Given I try to save a correction without a reason, When I save, Then it is not saved and I am asked for a reason.
+  6. Given I am offline, When I correct an entry, Then the adjustment is stored locally and shown as pending, and it synchronizes exactly once when I reconnect.
+  7. Given I am on the Free tier, or my tier was downgraded while I was offline, When my correction synchronizes, Then the backend accepts it, because adjustments are never rejected because of subscription entitlement limits.
+
+### US-TMR-012 See the history and status of a time entry
+- **Persona:** Pro
+- **Requirement:** REQ-TMR
+- **Priority:** Should
+- **MVP:** Yes (step 7)
+- **Rules:** BR-TMR-014
+- **Owner:** time-tracking
+- **Depends on:** US-TMR-011, US-SYN-005
+- **Test:** unit, e2e
+- **Story:** As a pro engineer, I want to see every correction to an entry and whether it is confirmed, so that I can trust and audit my time record.
+- **Criteria:**
+  1. Given an entry with corrections, When I open its history, Then I see the original values, each adjustment with its prior version, proposed duration, reason, actor and timestamp, and the effective duration.
+  2. Given I made two successive corrections, When I open the history, Then both are listed in order, the effective duration is that of the latest one, and the first is still visible.
+  3. Given an adjustment has not been synchronized, When I view the entry, Then it is labelled pending in text, it is distinguishable from server-confirmed adjustments, and the last server-confirmed duration is also shown.
+  4. Given a pending adjustment, When the server acknowledges it, Then its label changes to confirmed with the confirmation time.
+  5. Given I want to return to the original value, When I correct the entry to the original duration, Then a new adjustment is recorded and all earlier adjustments remain in the history, and no control removes an adjustment.
+
+### US-TMR-013 Validate corrections and confirm overlaps
+- **Persona:** Pro
+- **Requirement:** REQ-TMR
+- **Priority:** Must
+- **MVP:** Yes (step 7)
+- **Rules:** BR-TMR-015
+- **Owner:** time-tracking
+- **Depends on:** US-TMR-011
+- **Test:** unit, integration, e2e
+- **Story:** As a pro engineer, I want to be shown any overlap a correction would create and confirm it explicitly, so that my time is never double-counted without my knowledge.
+- **Criteria:**
+  1. Given I enter a negative duration, When I try to save, Then the correction is rejected with a message.
+  2. Given a duration that would place the entry's time in the future, When I try to save, Then the correction is rejected with a message.
+  3. Given a correction would make the entry overlap another of my time entries, When I try to save, Then the interface shows the overlapping entry, the overlapping time and the effect on my totals before I can accept it.
+  4. Given the overlap is shown, When I do not confirm, Then no adjustment is recorded and my totals are unchanged.
+  5. Given the overlap is shown, When I explicitly confirm, Then the adjustment is recorded with my confirmation and the overlapped entry, and both entries are marked as overlapping in their history.
+  6. Given the overlap is shown, When I choose the offered duration that avoids the overlap, Then the adjustment records that duration with no overlap.
+  7. Given two devices each corrected a different entry offline and together the corrections make the entries overlap, When both synchronize, Then the later-synchronized correction is held at the last confirmed duration, I am shown the overlap and its effect, and it takes effect only after I confirm.
+  8. Given an invalid adjustment is sent directly to the backend, When it processes the request, Then the backend rejects an invalid duration, and records an overlapping adjustment only when it carries the engineer's confirmation.
+
+### US-TMR-014 Concurrent corrections are preserved and resolved
+- **Persona:** Pro
+- **Requirement:** REQ-TMR
+- **Priority:** Must
+- **MVP:** Yes (step 10)
+- **Rules:** BR-TMR-016, BR-CNF-008
+- **Owner:** time-tracking
+- **Depends on:** US-TMR-011, US-SYN-005
+- **Test:** unit, integration, e2e
+- **Story:** As a pro engineer using two devices, I want conflicting corrections to be kept and put to me, so that no correction is lost and none wins silently.
+- **Criteria:**
+  1. Given two devices corrected the same entry from the same prior version while offline, When both synchronize, Then both adjustments are preserved and the entry is marked as in adjustment conflict.
+  2. Given the entry is in conflict, When I view it, Then its effective duration is held at its last server-confirmed value, and both proposals are shown with their reasons, actors and timestamps.
+  3. Given the entry is in conflict, When analytics are calculated, Then the entry counts at the held duration, and the screen says so.
+  4. Given the conflict, When I choose one of the proposals, Then a resolving adjustment is recorded, the effective duration becomes that proposal's duration, and both proposals remain in the history.
+  5. Given the conflict, When I enter a different duration with a reason, Then a resolving adjustment with that duration is recorded, and both proposals remain in the history.
+  6. Given the two adjustments are synchronized in either order, When the entry is evaluated, Then the held duration and the two preserved proposals are identical, so latest-write-wins is never applied.
+  7. Given a second adjustment was made on top of the first (its prior version is the first adjustment), When both synchronize, Then no conflict is raised.
+  8. Given an unresolved adjustment conflict, When I look at the sync status, Then it shows conflict, and I can still start timers and complete tasks.
 
 ---
 
@@ -1294,19 +1370,21 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
   2. Given the browser closes immediately after the change, When I reopen it, Then the change is present.
   3. Given the sync module, When it is tested with in-memory ports, Then it works without the browser or the network.
 
-### US-SYN-013 Creating projects needs a connection in the MVP
+### US-SYN-013 Creating projects, songs and workflows needs a connection in the MVP
 - **Persona:** Beginner
 - **Requirement:** REQ-SYN
 - **Priority:** Should
 - **MVP:** Yes (step 10)
-- **Rules:** BR-SYN-010
+- **Rules:** BR-SYN-010, BR-SYN-007
 - **Owner:** sync
 - **Depends on:** US-PRJ-001
 - **Test:** e2e
-- **Story:** As a beginner engineer, I want a clear message when something needs a connection, so that I am not confused.
+- **Story:** As a beginner engineer, I want a clear message when something needs a connection, so that I am never led to believe an item was created when it was not.
 - **Criteria:**
-  1. Given I am offline, When I try to create a client or a project, Then I see a message that it needs a connection.
-  2. Given I am offline, When I open an existing project, Then I can work in it.
+  1. Given I am offline, When I try to create a client, a project, a song, or a workflow (including composing templates), Then I see a message that it needs a connection.
+  2. Given I tried to create one of those items offline, When I look at my data and the sync status, Then no item appears as created and no pending creation is shown.
+  3. Given I am offline, When I open an existing synchronized project and its workflows, Then I can work in them, including completing tasks, writing notes and tracking time.
+  4. Given I am offline, When I look at a control that needs a connection, Then its accessible description says that a connection is required.
 
 ---
 
@@ -1377,24 +1455,29 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
 - **Owner:** sync
 - **Depends on:** US-TPL-003, US-SYN-005
 - **Test:** integration, e2e
-- **Story:** As a pro engineer, I want two clashing workflow edits to be preserved, so that no customization disappears.
+- **Story:** As a pro engineer, I want two clashing workflow edits to be preserved and shown to me, so that no customization or task progress disappears.
 - **Criteria:**
   1. Given two devices reordered the same workflow phase differently while offline, When both synchronize, Then a conflict record holds both orderings.
   2. Given the conflict record, When I compare, choose or merge, Then the workflow takes the result and the template is unchanged.
+  3. Given two devices changed the state of different tasks while offline, When both synchronize, Then both changes are applied and no conflict is raised, because each task's state is a separate record.
+  4. Given two devices changed the state of the same task while offline, When both synchronize, Then a conflict record holds both states and I must resolve it explicitly.
+  5. Given no class of automatic workflow merge has been approved, When two devices change different parts of the same workflow configuration, Then a conflict record is created and nothing is merged automatically.
 
-### US-CNF-006 Non-overlapping changes merge automatically
+### US-CNF-006 Independent changes merge automatically
 - **Persona:** Intermediate / home-studio
 - **Requirement:** REQ-CNF
 - **Priority:** Must
 - **MVP:** Yes (step 10)
-- **Rules:** BR-CNF-006
+- **Rules:** BR-CNF-006, BR-CNF-005
 - **Owner:** sync
 - **Depends on:** US-PRJ-002, US-SYN-005
-- **Test:** unit
-- **Story:** As an intermediate / home-studio engineer, I want edits to different fields to combine, so that I am not asked about clashes that are not clashes.
+- **Test:** unit, integration
+- **Story:** As an intermediate / home-studio engineer, I want safe, independent edits to different fields to combine, so that I am not asked about clashes that are not clashes.
 - **Criteria:**
-  1. Given one device changed a project's name and another changed its collection label, When both synchronize, Then both changes are applied with no conflict.
+  1. Given one device changed a project's name and another changed its collection label, and both fields are in the project's mergeable set, When both synchronize, Then both changes are applied with no conflict.
   2. Given the merge happened, When I view the project, Then it shows both changes.
+  3. Given two devices changed different fields of a record and at least one of the fields is not in the record type's mergeable set (for example a field that links the record to a client or an owner), When both synchronize, Then a conflict record is created and nothing is merged automatically.
+  4. Given a combination of fields has no passing automatic-merge test, When changes to those fields synchronize, Then they are treated as a conflict.
 
 ### US-CNF-007 Overlapping changes create a conflict record
 - **Persona:** Intermediate / home-studio
@@ -1543,7 +1626,7 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
   2. Given I am on the Pro tier, When I open analytics, Then I see full history and trends.
   3. Given I am on the Free tier, When I request older analytics from the backend, Then the backend does not return it.
 
-### US-ANA-007 Analytics use roll-ups, not scans
+### US-ANA-007 Analytics queries are bounded and scoped
 - **Persona:** Pro
 - **Requirement:** REQ-ANA
 - **Priority:** Should
@@ -1551,11 +1634,13 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
 - **Rules:** BR-ANA-004
 - **Owner:** analytics
 - **Depends on:** US-ANA-001
-- **Test:** integration
-- **Story:** As the product owner, I want analytics served from pre-aggregated data, so that cost and speed stay predictable.
+- **Test:** unit, integration
+- **Story:** As the product owner, I want analytics derived from authoritative source records with scoped and bounded queries, so that cost and speed stay predictable and aggregation can be added later without changing the analytics contract.
 - **Criteria:**
-  1. Given a user with many time entries, When analytics load, Then they read roll-up records and no query reads all of the user's raw time entries.
-  2. Given a new time entry synchronizes, When the roll-up is updated, Then the next analytics view reflects it.
+  1. Given a user with many time entries, When analytics load, Then every query is scoped to the authenticated owner, has a defined date window and uses pagination, and no operation performs an unbounded table scan.
+  2. Given a new time entry synchronizes, When the next analytics calculation runs, Then it includes the new entry.
+  3. Given a synthetic dataset representing a typical year of use, When analytics are calculated on the reference device profile, Then the calculation completes within the threshold set in the data model.
+  4. Given the analytics library and a measure source that returns the same measures from a different implementation (a test double standing in for a future roll-up), When the measures are requested, Then the results are identical and the analytics contract is unchanged.
 
 ### US-ANA-008 Offline data appears in analytics after sync
 - **Persona:** Pro
@@ -1570,6 +1655,24 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
 - **Criteria:**
   1. Given I tracked a task offline, When the data synchronizes, Then analytics include that time.
   2. Given the data has not synchronized, When I open analytics, Then it shows that some data is pending.
+
+### US-ANA-009 Analytics use effective durations
+- **Persona:** Intermediate / home-studio
+- **Requirement:** REQ-ANA
+- **Priority:** Should
+- **MVP:** Yes (step 11)
+- **Rules:** BR-ANA-007, BR-ANA-004
+- **Owner:** analytics
+- **Depends on:** US-ANA-001, US-TMR-011
+- **Test:** unit, integration
+- **Story:** As an intermediate / home-studio engineer, I want my analytics to reflect my corrected time, so that results match my accurate records.
+- **Criteria:**
+  1. Given an entry corrected from 90 minutes to 60 minutes, When time efficiency is calculated, Then it uses 60 minutes.
+  2. Given a corrected entry, When I inspect the source records, Then the original events are unchanged and the adjustment is a separate record.
+  3. Given an adjustment from another device synchronizes later, When the next calculation runs, Then the results change to include it.
+  4. Given an entry has a pending adjustment, When analytics are shown, Then the screen says the results include pending corrections.
+  5. Given an entry is in adjustment conflict, When analytics are shown, Then the entry counts at its held duration and the screen says so.
+  6. Given two entries overlap because I confirmed it, When totals are shown, Then the overlapping time is identified and is not hidden.
 
 ---
 
