@@ -6,7 +6,7 @@ This repository is private and proprietary (see `LICENSE`).
 
 ## Status
 
-The product, engineering and architecture documentation is complete and approved. The repository scaffold is being built in small milestones (roadmap phase 04, see `.kiro/specs/phase-04-scaffold/`). There is no application yet.
+The product, engineering and architecture documentation is complete and approved. The repository scaffold is being built in small milestones (roadmap phase 04, see `.kiro/specs/phase-04-scaffold/`). The Angular application is a placeholder page; the shell and the product features come later.
 
 ## Requirements
 
@@ -31,6 +31,9 @@ npm run format:check   check formatting with Prettier
 npm run format         fix formatting
 npm run docs           verify the documentation (requirements, stories, rules, ADRs, links)
 npm run docs:write     verify and regenerate generated tables
+npm start              serve the application at http://localhost:4200
+npm run build          production build
+npm test               unit tests
 npm run verify         run every check that exists so far
 ```
 
@@ -40,6 +43,7 @@ More commands arrive with each milestone.
 
 | Path                 | Contents                                                      |
 | -------------------- | ------------------------------------------------------------- |
+| `apps/web/`          | Angular application                                           |
 | `docs/product/`      | Vision, personas, features, rules, stories, tiers, MVP        |
 | `docs/development/`  | Engineering constitution and standards                        |
 | `docs/architecture/` | System architecture, offline design, risk and decision logs   |
