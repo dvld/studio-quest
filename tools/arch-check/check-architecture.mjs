@@ -8,7 +8,7 @@
 // Usage: node tools/arch-check/check-architecture.mjs [repo-root]
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SCOPE = '@studioquest/';
@@ -289,10 +289,23 @@ function checkLibraryManifest(root, library, allowedLibs, violations) {
   return declared;
 }
 
+/** ENG-TS-033: kebab-case file names. Dots separate the role, as in app.config.ts. */
+const KEBAB_FILE_NAME = /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*\.ts$/;
+
+function checkFileName(file, rel, violations) {
+  const name = basename(file);
+  if (!KEBAB_FILE_NAME.test(name)) {
+    violations.push(
+      violation('FILE_NAME', rel, `File name "${name}" must be kebab-case (ENG-TS-033).`),
+    );
+  }
+}
+
 function checkLibrarySources(root, library, allowedLibs, violations) {
   const srcDir = join(root, 'libs', library, 'src');
   for (const file of listFiles(srcDir, (f) => f.endsWith('.ts'))) {
     const rel = relative(root, file).split(sep).join('/');
+    checkFileName(file, rel, violations);
     const isSpec = file.endsWith('.spec.ts');
     const sanitized = sanitize(readFileSync(file, 'utf8'));
     const { withoutStrings } = sanitized;
@@ -365,6 +378,7 @@ function checkApp(root, libraries, violations) {
   if (!existsSync(appDir)) return;
   for (const file of listFiles(join(appDir, 'src'), (f) => f.endsWith('.ts'))) {
     const rel = relative(root, file).split(sep).join('/');
+    checkFileName(file, rel, violations);
     const sanitized = sanitize(readFileSync(file, 'utf8'));
     for (const specifier of extractSpecifiers(sanitized)) {
       if (specifier === 'zone.js' || specifier.startsWith('zone.js/')) {

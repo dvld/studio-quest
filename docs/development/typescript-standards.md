@@ -54,7 +54,7 @@ Each rule has an ID, an enforcement tag and the tool or check that enforces it. 
 |---|---|---|---|
 | ENG-TS-040 | Public APIs of libraries have TSDoc. Comments explain why, not what. | review | Code review |
 | ENG-TS-041 | Code that implements a business rule cites its ID in a short comment or in the test name, for example `BR-REC-006`. | review | Code review, and the rule coverage check in tests |
-| ENG-TS-042 | No commented-out code. No `TODO` without an issue reference. | lint | ESLint `no-warning-comments` configured for `TODO` without a reference |
+| ENG-TS-042 | No commented-out code. No `TODO` without an issue reference. | lint | ESLint `no-warning-comments` rejects `TODO` and `FIXME` comments. A referenced TODO needs an `eslint-disable-next-line no-warning-comments -- <issue>` comment, because the rule cannot read a reference |
 
 ## Formatting and dependencies
 

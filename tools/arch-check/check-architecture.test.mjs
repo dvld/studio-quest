@@ -292,6 +292,23 @@ describe('ENG-ARC-001: violations are detected', () => {
     assert.ok(codes(root).includes('CYCLE'));
   });
 
+  it('ENG-TS-033: flags file names that are not kebab-case (FILE_NAME)', () => {
+    for (const path of [
+      'libs/alpha/src/MyFile.ts',
+      'libs/alpha/src/my_file.ts',
+      'apps/web/src/SomeThing.ts',
+    ]) {
+      const root = build((r) => put(r, path, 'export const a = 1;\n'));
+      assert.ok(codes(root).includes('FILE_NAME'), path);
+    }
+    const ok = build((r) => {
+      put(r, 'libs/alpha/src/my-file.ts', 'export const a = 1;\n');
+      put(r, 'libs/alpha/src/my-file.spec.ts', 'export const b = 1;\n');
+      put(r, 'apps/web/src/app.config.ts', 'export const c = 1;\n');
+    });
+    assert.deepEqual(checkRepository(ok), []);
+  });
+
   it('flags zone.js in the application (ZONEJS)', () => {
     const imported = build((r) => put(r, 'apps/web/src/polyfills.ts', "import 'zone.js';\n"));
     assert.ok(codes(imported).includes('ZONEJS'));

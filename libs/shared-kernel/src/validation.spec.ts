@@ -2,7 +2,7 @@ import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
 import { parseUnknown } from './validation';
 
-const Payload = v.object({
+const payloadSchema = v.object({
   eventId: v.pipe(v.string(), v.minLength(1)),
   sequence: v.pipe(v.number(), v.integer(), v.minValue(0)),
   tags: v.array(v.string()),
@@ -10,12 +10,12 @@ const Payload = v.object({
 
 describe('ENG-TS-012: boundary validation', () => {
   it('returns the typed value for valid input', () => {
-    const result = parseUnknown(Payload, { eventId: 'e1', sequence: 3, tags: ['a'] });
+    const result = parseUnknown(payloadSchema, { eventId: 'e1', sequence: 3, tags: ['a'] });
     expect(result).toEqual({ ok: true, value: { eventId: 'e1', sequence: 3, tags: ['a'] } });
   });
 
   it('returns issues with their paths for invalid input', () => {
-    const result = parseUnknown(Payload, { eventId: '', sequence: -1, tags: [1] });
+    const result = parseUnknown(payloadSchema, { eventId: '', sequence: -1, tags: [1] });
     expect(result.ok).toBe(false);
     if (!result.ok) {
       const paths = result.error.map((issue) => issue.path).sort();
@@ -25,7 +25,7 @@ describe('ENG-TS-012: boundary validation', () => {
   });
 
   it('rejects input that is not an object at the root', () => {
-    const result = parseUnknown(Payload, 'not an object');
+    const result = parseUnknown(payloadSchema, 'not an object');
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.error[0]?.path).toBe('');
@@ -33,6 +33,6 @@ describe('ENG-TS-012: boundary validation', () => {
   });
 
   it('rejects a missing value instead of passing undefined through', () => {
-    expect(parseUnknown(Payload, undefined).ok).toBe(false);
+    expect(parseUnknown(payloadSchema, undefined).ok).toBe(false);
   });
 });
