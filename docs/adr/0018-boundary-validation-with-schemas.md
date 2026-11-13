@@ -1,6 +1,6 @@
 # ADR-0018: Use schemas as the single source of truth at system boundaries
 
-- Status: Accepted (principle only; the package is chosen in roadmap phase 04)
+- Status: Accepted (principle only; the package was chosen in [ADR-0030](0030-valibot-for-boundary-validation.md))
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 03 plan approval, decision D3

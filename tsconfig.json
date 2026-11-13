@@ -1,0 +1,35 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./libs/shared-kernel"
+    },
+    {
+      "path": "./libs/identity"
+    },
+    {
+      "path": "./libs/entitlements"
+    },
+    {
+      "path": "./libs/projects"
+    },
+    {
+      "path": "./libs/knowledge"
+    },
+    {
+      "path": "./libs/sync"
+    },
+    {
+      "path": "./libs/time-tracking"
+    },
+    {
+      "path": "./libs/workflow-engine"
+    },
+    {
+      "path": "./libs/estimation-engine"
+    },
+    {
+      "path": "./libs/analytics"
+    }
+  ]
+}

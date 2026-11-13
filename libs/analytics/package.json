@@ -1,0 +1,17 @@
+{
+  "name": "@studioquest/analytics",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@studioquest/shared-kernel": "0.0.0",
+    "@studioquest/workflow-engine": "0.0.0",
+    "@studioquest/time-tracking": "0.0.0",
+    "@studioquest/estimation-engine": "0.0.0"
+  }
+}
