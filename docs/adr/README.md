@@ -100,3 +100,4 @@ The event or date that should make us revisit this decision.
 | [0026](0026-pwa-service-worker.md) | Use the Angular service worker provisionally for application-shell and static-asset caching only | Accepted (provisional) |
 | [0027](0027-time-corrections-in-the-mvp.md) | Include time corrections as immutable adjustment events in the MVP | Accepted |
 | [0028](0028-work-branch-prefixes.md) | Use feature/, fix/ and chore/ as the work branch prefixes | Accepted |
+| [0029](0029-angular-project-conventions.md) | Adopt the Angular 22 CLI defaults for naming and project setup | Accepted |
