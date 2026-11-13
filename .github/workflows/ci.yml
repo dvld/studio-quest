@@ -215,3 +215,8 @@ jobs:
         run: npm ci
       - name: Build the application
         run: npm run build
+        env:
+          # Repository variable, optional. Without it the build runs and PrimeNG shows its notice.
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Check the built stylesheet (layer order, size)
+        run: npm run check:css -- --require-build

@@ -24,10 +24,12 @@
     "arch": "node tools/arch-check/check-architecture.mjs",
     "test:libs": "vitest run --coverage",
     "test:web": "npm run test -w @studioquest/web",
-    "test:tools": "node --test \"tools/*/*.test.mjs\"",
+    "test:tools": "node --test \"tools/*.test.mjs\" \"tools/*/*.test.mjs\"",
     "test": "npm run test:libs && npm run test:web && npm run test:tools",
-    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build",
-    "rules": "node tools/rule-coverage/check-rule-coverage.mjs"
+    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run check:css -- --require-build",
+    "rules": "node tools/rule-coverage/check-rule-coverage.mjs",
+    "prelint": "node tools/write-runtime-config.mjs",
+    "check:css": "node tools/css-check/check-built-css.mjs"
   },
   "overrides": {
     "minimatch": "11.0.8"

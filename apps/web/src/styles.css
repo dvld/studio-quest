@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Global stylesheet.
+ *
+ * Cascade layer order (ENG-NG-054). This is the only place the order is defined for the app.
+ * It must come first, because a layer's position is fixed where its name is first declared.
+ * The same string is LAYER_ORDER in src/app/core/theme/theme-preset.ts, and
+ * tools/css-check compares the two against the production build.
+ *
+ *   theme, base      Tailwind design tokens and its reset
+ *   primeui          PrimeNG component styles and theme tokens
+ *   components       Tailwind component layer
+ *   utilities        Tailwind utilities, so a utility class overrides a PrimeNG default
+ *                    without !important (ENG-NG-052)
+ */
+@layer theme, base, primeui, components, utilities;
+
+/* Scan only the application sources, so unrelated files never add utilities. */
+@import 'tailwindcss' source(none);
+@source './app';
+
+@import 'tailwindcss-primeui';
+
+/* Dark mode follows the class set by ThemeService, shared with the PrimeNG dark selector. */
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+/*
+ * Tailwind theme tokens. Colors come from the PrimeNG design tokens so both libraries share one
+ * palette (ENG-NG-052, ENG-NG-053). No arbitrary values in templates.
+ */
+@theme {
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.app-dark {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--p-surface-0);
+    color: var(--p-text-color);
+  }
+  html.app-dark body {
+    background-color: var(--p-surface-950);
+  }
+}

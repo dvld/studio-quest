@@ -15,3 +15,5 @@ amplify_outputs*.json
 
 # Steering and specs are documentation
 .kiro/
+# Generated, gitignored
+*.generated.ts
