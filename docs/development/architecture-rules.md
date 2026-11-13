@@ -111,4 +111,4 @@ A third check runs in CI: a small script (written in roadmap phase 04) that read
 
 - The allowed-dependency matrix above is approved ([ADR-0016](../adr/0016-library-dependency-matrix.md)).
 - The IndexedDB adapters stay in `apps/web/src/app/core/adapters`, written without Angular imports, and the placement is revisited after Spike 1 ([ADR-0017](../adr/0017-indexeddb-adapter-placement.md)). The rule that libraries do not import `idb` holds either way.
-- Schemas are the single source of truth at boundaries. The validation package is selected in roadmap phase 04 ([ADR-0018](../adr/0018-boundary-validation-with-schemas.md)).
+- Schemas are the single source of truth at boundaries. The validation package is Valibot ([ADR-0030](../adr/0030-valibot-for-boundary-validation.md), principle in [ADR-0018](../adr/0018-boundary-validation-with-schemas.md)).

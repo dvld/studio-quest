@@ -19,15 +19,21 @@
     "docs:write": "node tools/docs-check/check-docs.mjs --write",
     "start": "npm run start -w @studioquest/web",
     "build": "npm run build -w @studioquest/web",
+    "typecheck": "tsc -b && tsc -p tsconfig.node.json",
+    "arch": "node tools/arch-check/check-architecture.mjs",
+    "test:libs": "vitest run --coverage",
     "test:web": "npm run test -w @studioquest/web",
-    "test": "npm run test:web",
-    "verify": "npm run format:check && npm run docs && npm run test && npm run build"
+    "test:tools": "node --test \"tools/arch-check/*.test.mjs\"",
+    "test": "npm run test:libs && npm run test:web && npm run test:tools",
+    "verify": "npm run format:check && npm run docs && npm run typecheck && npm run arch && npm run test && npm run build"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.1.0",
     "jsdom": "31.0.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
+    "vite": "8.3.5",
     "vitest": "5.1.0"
   }
 }

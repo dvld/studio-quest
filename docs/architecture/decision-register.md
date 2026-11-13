@@ -32,7 +32,7 @@ Changes to approved rules that follow from these decisions are in [proposed-rule
 
 | Decision | Roadmap phase |
 |---|---|
-| Validation package | 04 |
+| Validation package (decided: Valibot, ADR-0030) | 04 |
 | Test support packages | 04 |
 | Angular service worker compatibility | 04 |
 | DynamoDB keys, Amplify Data schema, heartbeat interval, discrepancy limit, retention behavior | 06 |

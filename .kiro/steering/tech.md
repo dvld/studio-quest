@@ -16,9 +16,9 @@ Approved stack. Do not introduce alternatives without approval. Details: `docs/d
 
 Versions at the Phase 00 check: Angular 22.2.x, PrimeNG 22.1.x, Tailwind CSS 4.3.x, Vitest 5.1.x, `@aws-amplify/backend` 1.25.x, `aws-amplify` 6.22.x, angular-eslint 22.6.x, typescript-eslint 8.72.x. Verify real compatibility at scaffold time and pin exact versions with a committed `package-lock.json`.
 
-Approved provisionally: the Angular service worker (`@angular/service-worker`) for the application shell and static assets only, validated in roadmap phase 04 (ADR-0026). Schemas are the single source of truth at boundaries, and the package is chosen in roadmap phase 04 (ADR-0018). Cognito settings are provisional (ADR-0019).
+Approved provisionally: the Angular service worker (`@angular/service-worker`) for the application shell and static assets only, validated in roadmap phase 04 (ADR-0026). Schemas are the single source of truth at boundaries (ADR-0018), using Valibot 1.5.0 (ADR-0030). Domain libraries are consumed as source through workspace packages and path mappings, tested with Vitest and `@vitest/coverage-v8` (ADR-0031). Cognito settings are provisional (ADR-0019).
 
-Packages not yet approved (decide in roadmap phase 04): DOM test environment, coverage provider, IndexedDB test strategy, accessibility engine for Playwright, lint plugins for boundaries, input validation library, dependency update automation.
+Packages not yet approved (decide in roadmap phase 04): IndexedDB test strategy, accessibility engine for Playwright, lint plugins for boundaries, dependency update automation.
 
 Synchronization uses AppSync GraphQL mutations with a custom outbox. No Amplify DataStore, no real-time subscriptions, no DynamoDB Streams or roll-up infrastructure in the MVP (ADR-0023). Tabs coordinate with BroadcastChannel and IndexedDB leases, and the Web Locks API is optional (ADR-0022).
 

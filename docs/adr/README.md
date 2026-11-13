@@ -89,7 +89,7 @@ The event or date that should make us revisit this decision.
 | [0015](0015-no-required-review-on-master.md) | Do not require an approving review on master | Accepted |
 | [0016](0016-library-dependency-matrix.md) | Adopt a strict library dependency matrix and prohibited-dependency table | Accepted |
 | [0017](0017-indexeddb-adapter-placement.md) | Place the IndexedDB adapters in apps/web core adapters | Accepted (revisit after Spike 1) |
-| [0018](0018-boundary-validation-with-schemas.md) | Use schemas as the single source of truth at system boundaries | Accepted (principle only) |
+| [0018](0018-boundary-validation-with-schemas.md) | Use schemas as the single source of truth at system boundaries | Accepted (principle only; package chosen by 0030) |
 | [0019](0019-authentication-settings.md) | Adopt provisional Cognito authentication settings | Accepted (provisional) |
 | [0020](0020-local-data-handling.md) | Handle local data with explicit user choice and isolated namespaces | Accepted |
 | [0021](0021-local-data-encryption.md) | No application-level IndexedDB encryption for the MVP, with an extension point and mandatory reassessment | Accepted |
@@ -101,3 +101,5 @@ The event or date that should make us revisit this decision.
 | [0027](0027-time-corrections-in-the-mvp.md) | Include time corrections as immutable adjustment events in the MVP | Accepted |
 | [0028](0028-work-branch-prefixes.md) | Use feature/, fix/ and chore/ as the work branch prefixes | Accepted |
 | [0029](0029-angular-project-conventions.md) | Adopt the Angular 22 CLI defaults for naming and project setup | Accepted |
+| [0030](0030-valibot-for-boundary-validation.md) | Use Valibot for boundary validation | Accepted |
+| [0031](0031-source-only-workspace-libraries.md) | Consume domain libraries as source through workspace packages and path mappings | Accepted |

@@ -17,6 +17,18 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@studioquest/shared-kernel": ["./libs/shared-kernel/src/index.ts"],
+      "@studioquest/identity": ["./libs/identity/src/index.ts"],
+      "@studioquest/entitlements": ["./libs/entitlements/src/index.ts"],
+      "@studioquest/projects": ["./libs/projects/src/index.ts"],
+      "@studioquest/knowledge": ["./libs/knowledge/src/index.ts"],
+      "@studioquest/sync": ["./libs/sync/src/index.ts"],
+      "@studioquest/time-tracking": ["./libs/time-tracking/src/index.ts"],
+      "@studioquest/workflow-engine": ["./libs/workflow-engine/src/index.ts"],
+      "@studioquest/estimation-engine": ["./libs/estimation-engine/src/index.ts"],
+      "@studioquest/analytics": ["./libs/analytics/src/index.ts"]
+    }
   }
 }
