@@ -1,0 +1,123 @@
+name: CI
+
+# Pull request validation. No job reads an AWS credential (ENG-GIT-021, ENG-SEC-013).
+# Only official GitHub-maintained actions are used, pinned to full commit SHAs.
+
+on:
+  pull_request:
+    branches: [staging, master]
+  push:
+    branches: [staging, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # The documentation checker has no dependencies, so no install step is needed.
+      - name: Verify documentation, traceability, ADRs and links
+        run: node tools/docs-check/check-docs.mjs
+
+  format:
+    name: format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Check formatting
+        run: npm run format:check
+
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the pull request title is a Conventional Commit
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|test|refactor|perf|build|ci|chore|revert'
+          scopes='identity|entitlements|projects|knowledge|sync|time-tracking|workflow-engine|estimation-engine|analytics|shared-kernel|web|amplify|docs|ci|deps|repo'
+          pattern="^(${types})(\((${scopes})\))?!?: .+"
+          if [[ "$PR_TITLE" =~ $pattern ]]; then
+            echo "OK: $PR_TITLE"
+          else
+            echo "Pull request title is not a Conventional Commit with an allowed scope."
+            echo "Title:  $PR_TITLE"
+            echo "Format: type(scope): summary"
+            echo "Types:  ${types//|/, }"
+            echo "Scopes: ${scopes//|/, } (scope is optional)"
+            exit 1
+          fi
+
+  branch-name:
+    name: branch-name
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the head branch name
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [[ "$HEAD_REF" == "staging" && "$BASE_REF" == "master" ]]; then
+            echo "OK: promotion from staging to master"
+            exit 0
+          fi
+          if [[ "$HEAD_REF" == "master" && "$BASE_REF" == "staging" ]]; then
+            echo "OK: back-merge from master to staging"
+            exit 0
+          fi
+          if [[ "$HEAD_REF" == spike/* ]]; then
+            echo "Spike branches are throwaway and are never merged (ENG-GIT-018)."
+            exit 1
+          fi
+          pattern='^(feature|fix|chore|hotfix)/[a-z0-9]+(-[a-z0-9]+)*$'
+          if [[ "$HEAD_REF" =~ $pattern ]]; then
+            echo "OK: $HEAD_REF"
+          else
+            echo "Branch name '$HEAD_REF' is not allowed (ENG-GIT-018)."
+            echo "Use feature/<name>, fix/<name>, chore/<name> or hotfix/<name> in lowercase kebab-case."
+            exit 1
+          fi
