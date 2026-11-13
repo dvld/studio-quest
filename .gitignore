@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build, test and tool output
+dist/
+.angular/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+npm-debug.log*
+
+# AWS Amplify (never commit generated outputs or local state)
+amplify_outputs.json
+amplify_outputs.*.json
+.amplify/
+
+# Secrets and local configuration (ENG-SEC-011)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating system
+.idea/
+.DS_Store
