@@ -319,7 +319,11 @@ function checkTerminology() {
   for (const t of REQUIRED_TERMS) if (!glossary.includes(t)) err('terminology', `glossary is missing '${t}'`);
   for (const rel of allMd) {
     read(rel).split('\n').forEach((line, i) => {
-      const cleaned = line.replace(/(workflow|roadmap) phases?/gi, '').replace(/Phase \d\d/g, '');
+      // Kebab-case identifiers such as `phase-04-scaffold` are paths and branch names, not prose.
+      const cleaned = line
+        .replace(/(workflow|roadmap) phases?/gi, '')
+        .replace(/Phase \d\d/g, '')
+        .replace(/\bphase-\d\d[\w-]*/gi, '');
       if (/\bphases?\b/i.test(cleaned) && !/bare/i.test(line) && !line.includes('"phase"')) err('terminology', `${rel}:${i + 1} bare "phase": ${line.trim().slice(0, 90)}`);
     });
   }
