@@ -122,6 +122,30 @@ jobs:
             exit 1
           fi
 
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Lint fixtures prove each rule fires
+        run: node --test "tools/lint-fixtures/*.test.mjs"
+      # Warning mode until the MVP exit criteria (ENG-TST-003). It lists uncovered rules and exits 0.
+      - name: Business rule coverage (warning mode)
+        run: npm run rules
+      - name: Test the rule coverage tool
+        run: node --test "tools/rule-coverage/*.test.mjs"
+
   typecheck:
     name: typecheck
     runs-on: ubuntu-latest

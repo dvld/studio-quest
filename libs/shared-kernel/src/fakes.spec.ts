@@ -30,8 +30,12 @@ describe('ENG-ARC-007: in-memory ports', () => {
 
   it('FakeClock rejects negative or non-finite input', () => {
     expect(() => new FakeClock(0, -1)).toThrow(RangeError);
-    expect(() => new FakeClock().advance(-1)).toThrow(RangeError);
-    expect(() => new FakeClock().advance(Number.NaN)).toThrow(RangeError);
+    expect(() => {
+      new FakeClock().advance(-1);
+    }).toThrow(RangeError);
+    expect(() => {
+      new FakeClock().advance(Number.NaN);
+    }).toThrow(RangeError);
   });
 
   it('SequentialIdGenerator returns predictable identifiers', () => {

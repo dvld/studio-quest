@@ -198,14 +198,14 @@ Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-A11Y-021 | test, review | Component and Playwright tests (US-TMR-012, US-TMR-013); manual check |
 | ENG-NG-001 | lint | angular-eslint `prefer-standalone` |
 | ENG-NG-002 | ci | Build check that fails if zone.js is imported, plus a zoneless smoke test |
-| ENG-NG-003 | lint | angular-eslint `prefer-on-push-component-change-detection` |
+| ENG-NG-003 | lint | angular-eslint `prefer-on-push-component-change-detection` (reports opting out) |
 | ENG-NG-004 | lint | angular-eslint `prefer-inject` |
 | ENG-NG-005 | lint | angular-eslint `prefer-signals` |
 | ENG-NG-006 | lint | angular-eslint template `prefer-control-flow` |
 | ENG-NG-022 | lint | ESLint `no-restricted-imports` path patterns |
 | ENG-NG-024 | review, lint | Code review, plus ESLint `no-restricted-imports` that blocks adapter and persistence internals in components |
 | ENG-NG-025 | lint | ESLint `no-restricted-imports` scoped to `features/**` and `shared/**` |
-| ENG-NG-030 | lint | angular-eslint template `no-call-expression` (signal reads allowed), `no-complex-expressions` equivalents where available |
+| ENG-NG-030 | lint | Local rule `studioquest/template-signal-reads-only` (allows zero-argument calls on component members, rejects calls with arguments and calls on other objects, allows output handlers); angular-eslint `conditional-complexity` |
 | ENG-NG-031 | lint | angular-eslint template accessibility rules |
 | ENG-NG-032 | lint | angular-eslint template `click-events-have-key-events`, `interactive-supports-focus` |
 | ENG-NG-051 | test, review | Zoneless component test and Playwright check; review |
@@ -284,7 +284,7 @@ Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-TS-031 | lint | ESLint `no-restricted-exports` (`restrictDefaultExports`) |
 | ENG-TS-032 | lint | ESLint `@typescript-eslint/consistent-type-imports` |
 | ENG-TS-033 | lint | ESLint `@typescript-eslint/naming-convention` |
-| ENG-TS-042 | lint | ESLint `no-warning-comments` configured for `TODO` without a reference |
+| ENG-TS-042 | lint | ESLint `no-warning-comments` rejects `TODO` and `FIXME` comments. A referenced TODO needs an `eslint-disable-next-line no-warning-comments -- <issue>` comment, because the rule cannot read a reference |
 | ENG-TS-050 | ci | `prettier --check` |
 | ENG-TS-051 | ci | `.npmrc` with `save-exact=true`, `npm ci`, lockfile diff check |
 | ENG-TS-054 | ci | `npm ci` fails on the wrong Node version |
