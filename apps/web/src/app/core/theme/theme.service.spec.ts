@@ -1,8 +1,16 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 
+import { createTestPorts } from '../testing/provide-test-ports';
 import { DARK_MODE_CLASS, LAYER_ORDER, createThemeOptions } from './theme-preset';
 import { ThemeService } from './theme.service';
+import type { ThemeMode } from './theme-mode';
+
+function configure(stored?: ThemeMode) {
+  const ports = createTestPorts(stored);
+  TestBed.configureTestingModule({ providers: ports.providers });
+  return ports;
+}
 
 describe('ENG-NG-055: theme service', () => {
   beforeEach(() => {
@@ -10,22 +18,38 @@ describe('ENG-NG-055: theme service', () => {
     document.documentElement.classList.remove(DARK_MODE_CLASS);
   });
 
-  it('starts in dark mode and marks the document (decision D-09)', () => {
+  it('D-09: starts in dark mode when nothing is stored, and marks the document', () => {
+    configure();
     const theme = TestBed.inject(ThemeService);
     expect(theme.mode()).toBe('dark');
     expect(theme.isDark()).toBe(true);
     expect(TestBed.inject(DOCUMENT).documentElement.classList.contains(DARK_MODE_CLASS)).toBe(true);
   });
 
-  it('switches to light and back without a reload', () => {
+  it('D-09: restores a stored light preference before the first render', () => {
+    configure('light');
     const theme = TestBed.inject(ThemeService);
-    const root = TestBed.inject(DOCUMENT).documentElement;
-    theme.setMode('light');
     expect(theme.mode()).toBe('light');
-    expect(root.classList.contains(DARK_MODE_CLASS)).toBe(false);
+    expect(document.documentElement.classList.contains(DARK_MODE_CLASS)).toBe(false);
+  });
+
+  it('D-09: switches theme and remembers the choice on this device', () => {
+    const ports = configure();
+    const theme = TestBed.inject(ThemeService);
+    theme.setMode('light');
+    expect(ports.themeStore.stored).toBe('light');
+    expect(document.documentElement.classList.contains(DARK_MODE_CLASS)).toBe(false);
     theme.toggle();
     expect(theme.mode()).toBe('dark');
-    expect(root.classList.contains(DARK_MODE_CLASS)).toBe(true);
+    expect(ports.themeStore.stored).toBe('dark');
+    expect(ports.themeStore.writes).toBe(2);
+    expect(document.documentElement.classList.contains(DARK_MODE_CLASS)).toBe(true);
+  });
+
+  it('does not write to storage just by starting', () => {
+    const ports = configure();
+    TestBed.inject(ThemeService);
+    expect(ports.themeStore.writes).toBe(0);
   });
 });
 

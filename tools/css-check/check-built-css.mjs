@@ -32,10 +32,18 @@ function stripCssComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
-/** The first `@layer a, b, c;` statement in a stylesheet, as an array of layer names. */
+/**
+ * The first `@layer a, b, c;` order statement in a stylesheet, as an array of layer names.
+ * A statement that names a single layer is skipped: Tailwind CSS 4 prepends `@layer properties;`
+ * to its output for its `@property` fallbacks. That layer sorts below everything that follows,
+ * so it does not change the relative order of the layers that matter here.
+ */
 export function firstLayerStatement(css) {
-  const match = /@layer\s+([^{};]+);/.exec(stripCssComments(css));
-  return match?.[1] === undefined ? undefined : normalizeOrder(match[1]);
+  for (const match of stripCssComments(css).matchAll(/@layer\s+([^{};]+);/g)) {
+    const names = normalizeOrder(match[1] ?? '');
+    if (names.length > 1) return names;
+  }
+  return undefined;
 }
 
 export function layerOrderFromPreset(typescript) {

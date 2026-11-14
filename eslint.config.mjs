@@ -392,6 +392,8 @@ export function createConfig({
     ],
     '@typescript-eslint/naming-convention': naming,
     '@typescript-eslint/no-explicit-any': 'error',
+    // Angular components, directives and services are often decorated classes with no members.
+    '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
     '@typescript-eslint/no-floating-promises': 'error',
     '@typescript-eslint/no-misused-promises': 'error',
     '@typescript-eslint/no-non-null-assertion': 'error',

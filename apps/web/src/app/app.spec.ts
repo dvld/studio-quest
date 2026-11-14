@@ -1,10 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
+import { routes } from './app.routes';
+import { createTestPorts } from './core/testing/provide-test-ports';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes), ...createTestPorts().providers],
     }).compileComponents();
   });
 
@@ -13,14 +18,14 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders the application name', async () => {
+  it('renders the application shell with the product name', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('h1')?.textContent).toContain('StudioQuest');
+    expect(element.querySelector('app-shell header')?.textContent).toContain('StudioQuest');
   });
 
-  it('runs without zone.js', () => {
+  it('ENG-NG-002: runs without zone.js', () => {
     expect((globalThis as { Zone?: unknown }).Zone).toBeUndefined();
   });
 });
