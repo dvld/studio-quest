@@ -1,0 +1,3767 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-11-14T15:01:43.855Z",
+  "commit": "44476b806a6f32cdaba199eebaf41d17b9e8c384",
+  "workingTreeClean": false,
+  "runUrl": null,
+  "environment": {
+    "os": "darwin 24.6.0 arm64",
+    "node": "v24.22.3",
+    "playwright": "1.65.0",
+    "browsers": {
+      "chromium": "chromium 158.0.8127.18",
+      "firefox": "firefox 159.0",
+      "webkit": "webkit 27.2"
+    }
+  },
+  "totals": {
+    "chromium": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 3,
+      "flaky": 0
+    },
+    "chromium-validation-P0": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-validation-P0": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-validation-P0": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-validation-P2": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-validation-P2": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-validation-P2": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-validation-P3": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-validation-P3": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-validation-P3": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-csp-P0": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-csp-P0": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-csp-P0": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-csp-P1": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-csp-P1": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-csp-P1": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-csp-P2": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-csp-P2": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-csp-P2": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "chromium-csp-P3": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "firefox-csp-P3": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "webkit-csp-P3": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  },
+  "cspViolationCounts": [
+    {
+      "project": "chromium-csp-P0",
+      "detail": "P0: 0 {}"
+    },
+    {
+      "project": "firefox-csp-P0",
+      "detail": "P0: 0 {}"
+    },
+    {
+      "project": "webkit-csp-P0",
+      "detail": "P0: 0 {}"
+    },
+    {
+      "project": "chromium-csp-P1",
+      "detail": "P1: 288 {\"style-src-elem\":288}"
+    },
+    {
+      "project": "firefox-csp-P1",
+      "detail": "P1: 288 {\"style-src-elem\":288}"
+    },
+    {
+      "project": "webkit-csp-P1",
+      "detail": "P1: 288 {\"style-src-elem\":288}"
+    },
+    {
+      "project": "chromium-csp-P2",
+      "detail": "P2: 0 {}"
+    },
+    {
+      "project": "firefox-csp-P2",
+      "detail": "P2: 0 {}"
+    },
+    {
+      "project": "webkit-csp-P2",
+      "detail": "P2: 0 {}"
+    },
+    {
+      "project": "chromium-csp-P3",
+      "detail": "P3: 0 {}"
+    },
+    {
+      "project": "firefox-csp-P3",
+      "detail": "P3: 0 {}"
+    },
+    {
+      "project": "webkit-csp-P3",
+      "detail": "P3: 0 {}"
+    }
+  ],
+  "cases": [
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the dark theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 827
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the dark theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2532
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the dark theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1222
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the dark theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 854
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the dark theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2518
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the dark theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1600
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the dark theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 830
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the dark theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1959
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the dark theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1598
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the light theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 933
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the light theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2128
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › / has no WCAG 2.2 AA violations in the light theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1666
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the light theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 640
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the light theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1279
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /projects has no WCAG 2.2 AA violations in the light theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1353
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the light theme",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 646
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the light theme",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1312
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › /missing has no WCAG 2.2 AA violations in the light theme",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 994
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › control: the engine reports a known violation, so a clean result means something",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 802
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › control: the engine reports a known violation, so a clean result means something",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1171
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › control: the engine reports a known violation, so a clean result means something",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 923
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › the notification regions have no violations when a message is shown",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 652
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › the notification regions have no violations when a message is shown",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1326
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-TST-023: automated accessibility checks › the notification regions have no violations when a message is shown",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1049
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the tab order is the skip link, the logo link, the theme switch, then the navigation",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 335
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the tab order is the skip link, the logo link, the theme switch, then the navigation",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 686
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the tab order is the skip link, the logo link, the theme switch, then the navigation",
+      "project": "webkit",
+      "status": "skipped",
+      "retries": 0,
+      "durationMs": 294
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the skip link is visible when focused and moves focus to main without changing the route",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 269
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the skip link is visible when focused and moves focus to main without changing the route",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 670
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › the skip link is visible when focused and moves focus to main without changing the route",
+      "project": "webkit",
+      "status": "skipped",
+      "retries": 0,
+      "durationMs": 276
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › WCAG 2.4.7: a focused control has a visible focus indicator",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 354
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › WCAG 2.4.7: a focused control has a visible focus indicator",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 569
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › WCAG 2.4.7: a focused control has a visible focus indicator",
+      "project": "webkit",
+      "status": "skipped",
+      "retries": 0,
+      "durationMs": 234
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › links open with Enter and the theme switch works with Space",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 474
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › links open with Enter and the theme switch works with Space",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 689
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-002: keyboard operation › links open with Enter and the theme switch works with Space",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 681
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 320 px wide",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 599
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 320 px wide",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1169
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 320 px wide",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 790
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 768 px wide",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 613
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 768 px wide",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1235
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 768 px wide",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 836
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 1440 px wide",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 571
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 1440 px wide",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1197
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › there is no horizontal scrolling at 1440 px wide",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 863
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › ENG-A11Y-010: links and buttons are at least 24 by 24 CSS pixels",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 248
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › ENG-A11Y-010: links and buttons are at least 24 by 24 CSS pixels",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 628
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › ENG-A11Y-010: links and buttons are at least 24 by 24 CSS pixels",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 396
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › the content stays usable at 200 percent text size",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 269
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › the content stays usable at 200 percent text size",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 763
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-012: reflow and target size › the content stays usable at 200 percent text size",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 486
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-009: reduced motion › the reduced motion preference is honoured and nothing is animating",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 369
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-009: reduced motion › the reduced motion preference is honoured and nothing is animating",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 707
+    },
+    {
+      "file": "a11y.spec.ts",
+      "title": "ENG-A11Y-009: reduced motion › the reduced motion preference is honoured and nothing is animating",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 583
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › the manifest and icons are served",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 429
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › the manifest and icons are served",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 648
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › the manifest and icons are served",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 556
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: the shell loads offline, and the offline state is announced",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 698
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: the shell loads offline, and the offline state is announced",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1519
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: the shell loads offline, and the offline state is announced",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1177
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: going back online removes the offline state and announces it",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 327
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: going back online removes the offline state and announces it",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 592
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-A11Y-020: going back online removes the offline state and announces it",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 445
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-NG-063: the worker caches only static files, never data",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 424
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-NG-063: the worker caches only static files, never data",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 716
+    },
+    {
+      "file": "pwa.spec.ts",
+      "title": "ADR-0026: application shell service worker › ENG-NG-063: the worker caches only static files, never data",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 796
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: the dashboard has a title, language, landmarks and one heading",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 285
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: the dashboard has a title, language, landmarks and one heading",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 538
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: the dashboard has a title, language, landmarks and one heading",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 497
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: navigating changes the page, title and current link, and focuses main",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 574
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: navigating changes the page, title and current link, and focuses main",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 737
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-A11Y-019: navigating changes the page, title and current link, and focuses main",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 764
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › every section opens a page with its own heading",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 654
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › every section opens a page with its own heading",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 898
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › every section opens a page with its own heading",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 836
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › an unknown address shows the not-found page with a way back",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 414
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › an unknown address shows the not-found page with a way back",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 734
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › an unknown address shows the not-found page with a way back",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 670
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: the theme is dark by default, switches, and is remembered after a reload",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 604
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: the theme is dark by default, switches, and is remembered after a reload",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1131
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: the theme is dark by default, switches, and is remembered after a reload",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 882
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: an invalid stored theme falls back to dark",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 245
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: an invalid stored theme falls back to dark",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 495
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › D-09: an invalid stored theme falls back to dark",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 451
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-005: the shell stores only the theme preference on the device",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 431
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-005: the shell stores only the theme preference on the device",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 915
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-005: the shell stores only the theme preference on the device",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 904
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-NG-002: the application runs without zone.js",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 267
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-NG-002: the application runs without zone.js",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 685
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-NG-002: the application runs without zone.js",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 495
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-034: every request goes to the application origin",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 454
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-034: every request goes to the application origin",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 966
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-034: every request goes to the application origin",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 856
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-040: an unhandled error shows a notification and logs no message content",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 453
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-040: an unhandled error shows a notification and logs no message content",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1872
+    },
+    {
+      "file": "smoke.spec.ts",
+      "title": "shell smoke › ENG-SEC-040: an unhandled error shows a notification and logs no message content",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 546
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › a Tailwind utility overrides a rule in the PrimeNG layer without !important",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 273
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › a Tailwind utility overrides a rule in the PrimeNG layer without !important",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 869
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › a Tailwind utility overrides a rule in the PrimeNG layer without !important",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 434
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the PrimeNG layer sits above the Tailwind base layer",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 295
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the PrimeNG layer sits above the Tailwind base layer",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2048
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the PrimeNG layer sits above the Tailwind base layer",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 437
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the layer order is theme, base, primeui, components, utilities",
+      "project": "chromium",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 166
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the layer order is theme, base, primeui, components, utilities",
+      "project": "firefox",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1401
+    },
+    {
+      "file": "styles.spec.ts",
+      "title": "ENG-NG-054: cascade layers in the production build › the layer order is theme, base, primeui, components, utilities",
+      "project": "webkit",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 485
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 541
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1509
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 816
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 402
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1531
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 855
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 533
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1475
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows synchronous errors as the engineer types, and clears them",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 904
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 895
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1722
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1039
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 610
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2053
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1053
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 869
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1824
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › shows the pending state, then the result, of the asynchronous validator",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1305
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 795
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1819
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 816
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 608
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1651
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 671
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 654
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1915
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › submits a valid form and refuses an invalid one",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 838
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 702
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 749
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 634
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 487
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 692
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 649
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 433
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 752
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: reactive form with synchronous and asynchronous validators › can be completed with the keyboard alone",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 555
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 421
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 641
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 538
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 422
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 588
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 521
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 399
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 581
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › shows five rows per page and moves between pages",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 557
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 422
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 714
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 613
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 523
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 710
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 638
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 508
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 661
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › sorts by a column in both directions and exposes the order to assistive technology",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 636
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 305
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 458
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 420
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 232
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 477
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 462
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 264
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 475
+    },
+    {
+      "file": "forms-and-data.spec.ts",
+      "title": "ENG-NG-051: table sorting and pagination › a column can be sorted with the keyboard",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 432
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 285
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 451
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 656
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 316
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 448
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 728
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 262
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 471
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › opens a new database at the current schema version",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 419
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 322
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 564
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 443
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 225
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 561
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 462
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 346
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 538
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › upgrades an older database in place and keeps its data",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 438
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 289
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 597
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 430
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 223
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 541
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 468
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 384
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 588
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › refuses to open a database written by a newer schema and leaves it unchanged",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 743
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 328
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 532
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 572
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 260
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 577
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 436
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 353
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 562
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a transaction round trip stores, reads back and overwrites records",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 443
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 318
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 483
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 463
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 249
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 566
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 418
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 361
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 498
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › a batch is all or nothing: one record that cannot be stored undoes the others",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 412
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 558
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 755
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 672
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 363
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 738
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 739
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 433
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 793
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › data survives a page reload",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 545
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 335
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 579
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 523
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 286
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 592
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 479
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 293
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 618
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-005: the IndexedDB adapter in a real browser › rejects user IDs that are not safe database names",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 426
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 352
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 646
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 559
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 262
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 615
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 562
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 364
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 652
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › one user cannot read or list another user’s records",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 576
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 299
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 607
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 472
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 267
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 633
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 487
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 249
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 519
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › a user cannot write a record that belongs to another user",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 525
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 276
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 615
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 452
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 223
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 606
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 499
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 255
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 566
+    },
+    {
+      "file": "indexeddb.spec.ts",
+      "title": "ENG-SEC-052: local data is isolated per user › each user has a separate database",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 514
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1671
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2429
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1998
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1592
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2443
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1815
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1639
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1604
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › moves focus in, traps it, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1855
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1535
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1477
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1671
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1513
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1242
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1162
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1544
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2249
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › closes from its own button and returns focus",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1717
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1355
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2305
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2676
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1739
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2611
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2582
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1303
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2722
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-A11Y-004: dialog › has no accessibility violations while open",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2520
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 371
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 611
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 384
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 286
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 604
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 385
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 270
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 487
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a menu item runs its command by mouse and by keyboard",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 465
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1829
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1714
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1956
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1895
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1639
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2419
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1889
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1712
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › a popup menu opens, is operable by keyboard, closes on Escape and returns focus",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2016
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 974
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1484
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1263
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 982
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1773
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1273
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1081
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1746
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: menu and popup menu › the open popup menu has no accessibility violations",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1369
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1141
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1394
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1236
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1115
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1426
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1251
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1153
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2306
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: drawer › opens, closes on Escape and returns focus to the trigger",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1462
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1497
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1576
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1603
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1472
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2133
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1613
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1461
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1504
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › accept and reject run their callbacks, and focus returns to the trigger",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1515
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 654
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 824
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1101
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1118
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 820
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1523
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1103
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1368
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: confirm dialog › Escape rejects without running accept",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1285
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 385
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 560
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 568
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 402
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 522
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 627
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 332
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 646
+    },
+    {
+      "file": "overlays.spec.ts",
+      "title": "ENG-NG-051: toast › a toast added from an asynchronous callback appears and is announced",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 525
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 207
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1915
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 468
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 271
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 580
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 546
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 203
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 449
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: zoneless runtime › there is no Zone and no zone script in the page",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 352
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 437
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 705
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 701
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 361
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 727
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 655
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 450
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 663
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › a button click updates a signal and the screen",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 530
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 330
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1167
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 551
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 250
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1087
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 492
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 257
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1262
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › typing in an input updates a signal and the screen",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 477
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1171
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2369
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1904
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1205
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1335
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1417
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1146
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1315
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: button, input and select update signals › choosing an option in a select updates a signal, by mouse and by keyboard",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1381
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 458
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 731
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 565
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 412
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1993
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 519
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 430
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 731
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › tabs switch panels by mouse and by arrow keys",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 602
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 342
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1183
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 542
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 385
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1081
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 488
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 380
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 594
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › a tooltip appears on hover and on keyboard focus",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 587
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 425
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 600
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 639
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 381
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1306
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 523
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 388
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 723
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: tabs, tooltip and theme › the theme switch restyles PrimeNG components without a reload",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 572
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "chromium-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 323
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "firefox-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 519
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "webkit-validation-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 647
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "chromium-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 394
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "firefox-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 554
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "webkit-validation-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 561
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "chromium-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 420
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "firefox-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 626
+    },
+    {
+      "file": "zoneless-and-controls.spec.ts",
+      "title": "ENG-NG-051: values changed by timers, fetch and RxJS › reach the screen with no interaction and no manual change detection",
+      "project": "webkit-validation-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 636
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "chromium-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 242
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "firefox-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2137
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "webkit-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 618
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "chromium-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 342
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "firefox-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1334
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "webkit-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 470
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "chromium-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 229
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "firefox-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1993
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "webkit-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 615
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "chromium-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 234
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "firefox-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1973
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › the server sends the profile’s policy header",
+      "project": "webkit-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 597
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "chromium-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5544
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "firefox-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7317
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "webkit-csp-P0",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5350
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "chromium-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 1731
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "firefox-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 4084
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "webkit-csp-P1",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 2224
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "chromium-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5427
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "firefox-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7091
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "webkit-csp-P2",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5445
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "chromium-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5524
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "firefox-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 7238
+    },
+    {
+      "file": "csp.spec.ts",
+      "title": "ENG-SEC-033: content security policy profiles › counts violations across every validation page and overlay",
+      "project": "webkit-csp-P3",
+      "status": "passed",
+      "retries": 0,
+      "durationMs": 5212
+    }
+  ]
+}

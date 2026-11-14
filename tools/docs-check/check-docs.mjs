@@ -680,10 +680,33 @@ function checkArchitecture() {
     if (!c[6]) err('architecture', `${c[0]} has no owner roadmap phase`);
     if (!c[5]) err('architecture', `${c[0]} has no mitigation`);
   });
+  // R-02 and R-03 need a deployed environment, so they stay Unverified until that test is run.
+  // R-01, R-04 and R-05 are tested by the compatibility validation, so they may leave Unverified
+  // only when the evidence document and the recorded results exist and the row links to them.
+  const evidenceFiles = [
+    'docs/architecture/compatibility-validation.md',
+    'docs/architecture/evidence/phase-04-compatibility-results.json',
+  ];
   for (const id of ['R-01', 'R-02', 'R-03', 'R-04', 'R-05']) {
     const row = riskText.split('\n').find((l) => l.startsWith(`| ${id} |`));
-    if (!row || !row.trim().endsWith('| Unverified |'))
-      err('architecture', `${id} must be present and marked Unverified until it is tested`);
+    if (!row) {
+      err('architecture', `${id} must be present in the risk register`);
+      continue;
+    }
+    const unverified = row.trim().endsWith('| Unverified |');
+    if (unverified) continue;
+    if (id === 'R-02' || id === 'R-03') {
+      err('architecture', `${id} needs a deployed test and must stay Unverified until it is run`);
+      continue;
+    }
+    for (const file of evidenceFiles) {
+      if (!exists(file)) err('architecture', `${id} is marked tested but ${file} does not exist`);
+    }
+    if (!row.includes('compatibility-validation.md'))
+      err(
+        'architecture',
+        `${id} is marked tested but does not link to compatibility-validation.md`,
+      );
   }
   for (const f of [...archFiles, ...walk('docs/adr')]) {
     for (const id of uniq(read(f).match(/\bR-\d+\b/g) ?? [])) {

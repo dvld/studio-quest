@@ -171,7 +171,7 @@ export function renderMarkdown(evidence) {
   }
   lines.push('');
   lines.push(
-    'Counts are test runs. The validation cases run under content security policy profiles P0 and P2, so each appears twice per browser.',
+    'Counts are test runs. The validation cases run under content security policy profiles P0, P2 and P3, so each appears three times per browser.',
   );
   lines.push('');
   if (evidence.cspViolationCounts.length > 0) {
