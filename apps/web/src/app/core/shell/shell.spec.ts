@@ -192,3 +192,43 @@ describe('ENG-A11Y-005: notifications in the shell', () => {
     expect(root.querySelector('[role="alert"]')).not.toBeNull();
   });
 });
+
+describe('ENG-A11Y-020: offline and update states in the shell', () => {
+  it('shows an Offline badge in text while offline, and announces the change', async () => {
+    const { root, fixture } = await setup();
+    expect(root.querySelector('[data-testid="offline-badge"]')).toBeNull();
+    window.dispatchEvent(new Event('offline'));
+    await fixture.whenStable();
+    expect(root.querySelector('[data-testid="offline-badge"]')?.textContent.trim()).toBe('Offline');
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('You are offline');
+    window.dispatchEvent(new Event('online'));
+    await fixture.whenStable();
+    expect(root.querySelector('[data-testid="offline-badge"]')).toBeNull();
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('You are back online');
+  });
+
+  it('offers a keyboard-operable button when an update is ready, and reloads only when used', async () => {
+    const { root, fixture, ports } = await setup();
+    const buttonLabels = (): string[] =>
+      Array.from(root.querySelectorAll('header button')).map((button) => button.textContent.trim());
+    expect(buttonLabels().some((label) => label.includes('Reload to update'))).toBe(false);
+
+    ports.swUpdate.versionUpdates.next({
+      type: 'VERSION_READY',
+      currentVersion: { hash: 'a' },
+      latestVersion: { hash: 'b' },
+    });
+    await fixture.whenStable();
+    expect(ports.reloads.count).toBe(0);
+
+    const update = Array.from(root.querySelectorAll<HTMLButtonElement>('header button')).find(
+      (button) => button.textContent.includes('Reload to update'),
+    );
+    expect(update).toBeDefined();
+    expect(update?.tagName).toBe('BUTTON');
+    update?.click();
+    await fixture.whenStable();
+    expect(ports.swUpdate.activations).toBe(1);
+    expect(ports.reloads.count).toBe(1);
+  });
+});

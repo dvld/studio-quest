@@ -15,20 +15,38 @@
     <a routerLink="/" class="rounded-md" aria-label="StudioQuest, go to the dashboard">
       <app-wordmark />
     </a>
-    <button
-      type="button"
-      role="switch"
-      class="border-surface-300 dark:border-surface-600 inline-flex min-h-11 items-center gap-2 rounded-md border px-3"
-      [attr.aria-checked]="isDark()"
-      (click)="toggleTheme()"
-    >
-      <span>Dark mode</span>
-      @if (isDark()) {
-      <span class="font-semibold">On</span>
-      } @else {
-      <span class="font-semibold">Off</span>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (!isOnline()) {
+      <span
+        class="border-surface-400 dark:border-surface-500 inline-flex min-h-8 items-center rounded-md border px-3 font-semibold"
+        data-testid="offline-badge"
+      >
+        Offline
+      </span>
+      } @if (updateAvailable()) {
+      <button
+        type="button"
+        class="bg-primary-700 text-surface-0 dark:bg-primary-300 dark:text-surface-950 inline-flex min-h-11 items-center rounded-md px-3 font-semibold"
+        (click)="applyUpdate()"
+      >
+        Reload to update
+      </button>
       }
-    </button>
+      <button
+        type="button"
+        role="switch"
+        class="border-surface-300 dark:border-surface-600 inline-flex min-h-11 items-center gap-2 rounded-md border px-3"
+        [attr.aria-checked]="isDark()"
+        (click)="toggleTheme()"
+      >
+        <span>Dark mode</span>
+        @if (isDark()) {
+        <span class="font-semibold">On</span>
+        } @else {
+        <span class="font-semibold">Off</span>
+        }
+      </button>
+    </div>
   </header>
 
   <div class="flex flex-1 flex-col md:flex-row">

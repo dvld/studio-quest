@@ -1,9 +1,11 @@
 import {
   type ApplicationConfig,
   ErrorHandler,
+  isDevMode,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
+import { provideServiceWorker } from '@angular/service-worker';
 import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 
@@ -16,7 +18,7 @@ import {
 } from './core/adapters/local-storage-theme-preference-store';
 import { runtimeConfig } from './core/config/runtime-config.generated';
 import { AppErrorHandler } from './core/errors/app-error-handler';
-import { ID_GENERATOR, LOGGER } from './core/ports/app-ports';
+import { ID_GENERATOR, LOGGER, RELOAD_PAGE } from './core/ports/app-ports';
 import { PageTitleStrategy } from './core/shell/page-title-strategy';
 import { THEME_PREFERENCE_STORE } from './core/theme/theme-preference-store';
 import { createThemeOptions } from './core/theme/theme-preset';
@@ -33,6 +35,18 @@ export const appConfig: ApplicationConfig = {
     { provide: ErrorHandler, useClass: AppErrorHandler },
     { provide: LOGGER, useFactory: () => new ConsoleLogger() },
     { provide: ID_GENERATOR, useFactory: () => new CryptoIdGenerator() },
+    {
+      provide: RELOAD_PAGE,
+      useFactory: () => (): void => {
+        globalThis.location.reload();
+      },
+    },
+    // The service worker caches the application shell and static assets only (ADR-0026,
+    // ENG-NG-063). It is off in development so it never serves stale files while coding.
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerImmediately',
+    }),
     {
       provide: THEME_PREFERENCE_STORE,
       useFactory: () => new LocalStorageThemePreferenceStore(browserLocalStorage()),
