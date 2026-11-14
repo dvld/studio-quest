@@ -8,6 +8,8 @@ on:
     branches: [staging, master]
   push:
     branches: [staging, master]
+  # Starts the cross-browser compatibility run by hand (decision D-05).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -222,6 +224,12 @@ jobs:
         run: npm run check:css -- --require-build
       - name: Check the PWA configuration (no data caching, manifest, icons)
         run: npm run check:pwa -- --require-build
+      - name: Build the compatibility validation build
+        run: npm run build:validation
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Check strict flags, type escapes and zoneless discipline (R-01, R-04)
+        run: npm run check:compat
 
   e2e:
     name: e2e
@@ -244,10 +252,14 @@ jobs:
         run: npm run build
         env:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
-      - name: Run end-to-end and accessibility tests
+      - name: Build the compatibility validation build
+        run: npm run build:validation
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Run end-to-end, accessibility and compatibility tests
         run: npm run e2e
       - name: Test the tools that run in this job
-        run: node --test "tools/pwa-check/*.test.mjs"
+        run: node --test "tools/pwa-check/*.test.mjs" "tools/compat-check/*.test.mjs" "tools/evidence/*.test.mjs"
       - name: Upload the report and traces when a test fails
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -257,3 +269,54 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  # Cross-browser compatibility run (risks R-01, R-04, R-05). Started by hand from the Actions tab
+  # or with `gh workflow run ci.yml`. It runs Chromium, Firefox and WebKit on Linux, and uploads
+  # the results file that tools/evidence turns into the committed evidence record. The link to
+  # this run is the CI reference in the evidence.
+  compat:
+    name: compat
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Install Chromium, Firefox and WebKit
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Build the application and the validation build
+        run: |
+          npm run build
+          npm run build:validation
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Source checks
+        run: npm run check:compat
+      - name: Run the suite in three browsers
+        run: npm run e2e
+        env:
+          E2E_BROWSERS: chromium,firefox,webkit
+          E2E_JSON: '1'
+      - name: Summarize the evidence
+        if: always()
+        run: |
+          node tools/evidence/summarize-playwright.mjs \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --json test-results/evidence.json --markdown test-results/evidence.md
+          cat test-results/evidence.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload results, report and traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compatibility-evidence
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 30

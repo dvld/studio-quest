@@ -8,17 +8,17 @@ This register holds architectural risks and carries forward the unresolved Phase
 
 **Likelihood and impact:** Low, Medium or High.
 
-## 1. The five unverified compatibility items
+## 1. The five compatibility items
 
-**These are not verified.** They stay Unverified until the relevant roadmap phase 04 or deployment test has passed. Package metadata and documentation reading are not tests.
+**A risk leaves Unverified only when a test has passed.** R-01, R-04 and R-05 were tested in roadmap phase 04 (see [compatibility-validation.md](compatibility-validation.md)). R-02 and R-03 need a deployment and stay Unverified. Package metadata and documentation reading are not tests.
 
 | ID | Risk | Source | Likelihood | Impact | Mitigation and how it will be verified | Owner roadmap phase | Status |
 |---|---|---|---|---|---|---|---|
-| R-01 | Strict TypeScript flags (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax` and others) may not work with the generated Angular 22 and PrimeNG 22 projects. Package metadata shows angular-eslint 22.6.x and typescript-eslint 8.72.x declare compatibility, but that has not been run against this repository | Phase 02 | Medium | Medium | Enable the flags in the scaffold and build with PrimeNG. Any flag that cannot be enabled needs an ADR (ENG-TS-001) | Roadmap phase 04 | Unverified |
+| R-01 | Strict TypeScript flags (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax` and others) may not work with the generated Angular 22 and PrimeNG 22 projects. Package metadata shows angular-eslint 22.6.x and typescript-eslint 8.72.x declare compatibility, but that has not been run against this repository | Phase 02 | Medium | Medium | Enable the flags in the scaffold and build with PrimeNG. Any flag that cannot be enabled needs an ADR (ENG-TS-001) | Roadmap phase 04 | Closed. Verified in roadmap phase 04 (milestone M8), see [compatibility-validation.md](compatibility-validation.md). CI run link pending |
 | R-02 | Amplify Hosting may not provide a Node 24 build image | Phase 02 | Medium | Medium | Check the build image and set the Node version in the build settings. Fallback is documented in ADR-0005 | Roadmap phases 04 and 15 | Unverified |
 | R-03 | A Node 24 Lambda may not deploy in us-east-2. The published Amplify types accept 24, which does not prove deployment | Phase 02 | Low | Medium | Deploy a trivial function with `runtime: 24` in the Spike 2 sandbox. Fallback is Node 22 by ADR (ENG-BE-041) | Spike 2, roadmap phase 15 | Unverified |
-| R-04 | PrimeNG 22 components may not work under zoneless change detection, and the Angular service worker may not work with Angular 22 zoneless | Phase 00, ADR-0004, ADR-0026 | Medium | High | A scaffold gate: overlays, dialogs, tables and form controls under zoneless tests, plus a service worker smoke test (ENG-NG-051) | Roadmap phase 04 | Unverified |
-| R-05 | PrimeNG injects styles at run time, which may conflict with the planned Content Security Policy. Tailwind 4 and PrimeNG layer order may also clash | Phase 02 | Medium | Medium | Validate a CSP (with nonces if needed) against the scaffolded app, and check headers in the end-to-end suite (ENG-SEC-033, ENG-NG-054) | Roadmap phase 04 | Unverified |
+| R-04 | PrimeNG 22 components may not work under zoneless change detection, and the Angular service worker may not work with Angular 22 zoneless | Phase 00, ADR-0004, ADR-0026 | Medium | High | A scaffold gate: overlays, dialogs, tables and form controls under zoneless tests, plus a service worker smoke test (ENG-NG-051) | Roadmap phase 04 | Mitigated. Verified for the tested components in roadmap phase 04 (milestone M8), with the wrapper requirements of [ADR-0036](../adr/0036-primeng-22-wrapper-requirements-and-indexeddb-adapter.md). CI run link pending |
+| R-05 | PrimeNG injects styles at run time, which may conflict with the planned Content Security Policy. Tailwind 4 and PrimeNG layer order may also clash | Phase 02 | Medium | Medium | Validate a CSP (with nonces if needed) against the scaffolded app, and check headers in the end-to-end suite (ENG-SEC-033, ENG-NG-054) | Roadmap phase 04 | Open. The evidence is complete ([compatibility-validation.md](compatibility-validation.md)) and the decision is yours: [ADR-0037](../adr/0037-content-security-policy-profile.md) |
 
 ## 2. Architectural risks from Phase 03
 
@@ -83,7 +83,7 @@ This register holds architectural risks and carries forward the unresolved Phase
 | R-65 | Authentication settings | Constitution item 6 | Medium | Medium | Provisional ADR-0019, validation tracked in R-19 | Spike 2 | Unverified |
 | R-66 | Test support packages | Constitution item 7 | Medium | Low | Deferred to roadmap phase 04 by the owner (see R-23) | Roadmap phase 04 | Deferred |
 | R-67 | Optional boundary lint plugin and file naming convention | Constitution item 8 | Low | Low | Decide in roadmap phase 04 | Roadmap phase 04 | Deferred |
-| R-68 | Strict TypeScript flags, PrimeNG zoneless and accessibility, CSP compatibility | Constitution item 9 | Medium | Medium | See R-01, R-04, R-05 | Roadmap phase 04 | Unverified |
+| R-68 | Strict TypeScript flags, PrimeNG zoneless and accessibility, CSP compatibility | Constitution item 9 | Medium | Medium | See R-01, R-04, R-05 | Roadmap phase 04 | Mitigated. See R-01, R-04 and R-05 |
 | R-69 | Amplify Hosting Node 24 image and a deployed Node 24 Lambda | Constitution item 10 | Medium | Medium | See R-02, R-03 | Roadmap phases 04 and 15 | Unverified |
 | R-70 | Dependency update automation | Constitution item 11 | Low | Low | Deferred | Deferred | Deferred |
 | R-71 | Revisit single-account isolation before launch | Constitution item 12 | Low | High | See R-16 and ADR-0025 | Roadmap phase 15 | Accepted until launch |

@@ -1,0 +1,9 @@
+/* Compiles the compatibility validation build only (roadmap phase 04). It is not part of the product build. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["src/validation/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

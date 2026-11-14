@@ -402,6 +402,9 @@ export function createConfig({
     '@typescript-eslint/no-unsafe-call': 'error',
     '@typescript-eslint/no-unsafe-member-access': 'error',
     '@typescript-eslint/no-unsafe-return': 'error',
+    // Angular's built-in validators are static functions that never use `this`, and they are
+    // passed by reference by design: Validators.required.
+    '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
     '@typescript-eslint/prefer-readonly': 'error',
     '@typescript-eslint/switch-exhaustiveness-check': 'error',
     'no-warning-comments': ['error', { terms: ['todo', 'fixme'], location: 'start' }],

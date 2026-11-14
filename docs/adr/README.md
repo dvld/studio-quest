@@ -107,3 +107,5 @@ The event or date that should make us revisit this decision.
 | [0033](0033-minimatch-override-for-dev-tooling.md) | Override minimatch to 11.0.8 in development tooling | Accepted |
 | [0034](0034-dark-default-theme-and-device-level-storage.md) | Dark theme by default, with the preference kept in one device-level localStorage key | Accepted |
 | [0035](0035-playwright-axe-and-service-worker-evidence.md) | Use Playwright and axe-core for end-to-end and accessibility tests, and record the service worker evidence from Chromium | Accepted |
+| [0036](0036-primeng-22-wrapper-requirements-and-indexeddb-adapter.md) | Use PrimeNG 22 through wrappers that supply the behaviors it lacks, and keep local data in one IndexedDB database per user | Accepted |
+| [0037](0037-content-security-policy-profile.md) | Serve a content security policy that allows inline style elements and no inline scripts | Proposed, needs owner approval |

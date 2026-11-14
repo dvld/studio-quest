@@ -33,8 +33,8 @@ Changes to approved rules that follow from these decisions are in [proposed-rule
 | Decision | Roadmap phase |
 |---|---|
 | Validation package (decided: Valibot, ADR-0030) | 04 |
-| Test support packages | 04 |
-| Angular service worker compatibility | 04 |
+| Test support packages (decided: ADR-0030, ADR-0031, ADR-0035) | 04 |
+| Angular service worker compatibility (evidence in ADR-0035 and ADR-0036, still provisional until the CI run) | 04 |
 | DynamoDB keys, Amplify Data schema, heartbeat interval, discrepancy limit, retention behavior | 06 |
 | Which safe-merge classes, if any, to enable | After Spike 4, with your approval |
 | Introducing roll-ups | When measured performance or usage justifies it, by ADR |

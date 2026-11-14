@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/fixtures';
 
 const THEME_KEY = 'studioquest.theme';
 
@@ -83,6 +83,28 @@ test.describe('shell smoke', () => {
     await expect(page.locator('html')).toHaveClass(/app-dark/);
   });
 
+  test('ENG-SEC-005: the shell stores only the theme preference on the device', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('switch', { name: /Dark mode/ }).click();
+    await page.getByRole('link', { name: 'Projects' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+
+    const stored = await page.evaluate(async () => ({
+      local: Object.keys(localStorage),
+      session: Object.keys(sessionStorage).filter((key) => !key.startsWith('e2e.')),
+      databases: (await indexedDB.databases()).map((database) => database.name ?? ''),
+      cookies: document.cookie,
+    }));
+    expect(stored.local).toEqual([THEME_KEY]);
+    expect(stored.session).toEqual([]);
+    expect(stored.databases).toEqual([]);
+    expect(stored.cookies).toBe('');
+    // Nothing that looks like a credential is stored under any name.
+    expect(stored.local.join(' ')).not.toMatch(/token|password|secret|jwt|credential|session/i);
+  });
+
   test('ENG-NG-002: the application runs without zone.js', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -103,6 +125,7 @@ test.describe('shell smoke', () => {
 
   test('ENG-SEC-040: an unhandled error shows a notification and logs no message content', async ({
     page,
+    consoleErrors,
   }) => {
     const logs: string[] = [];
     page.on('console', (message) => logs.push(message.text()));
@@ -126,5 +149,7 @@ test.describe('shell smoke', () => {
 
     await alert.getByRole('button', { name: 'Dismiss' }).click();
     await expect(alert.getByRole('button', { name: 'Dismiss' })).toHaveCount(0);
+    // This test throws on purpose. The error was asserted above, so it is not a failure.
+    consoleErrors.length = 0;
   });
 });
