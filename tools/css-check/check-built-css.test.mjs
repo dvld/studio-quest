@@ -48,6 +48,12 @@ describe('ENG-NG-054: cascade layer order', () => {
     assert.deepEqual(checkSources(build()), []);
   });
 
+  it('skips the single-layer statement that Tailwind prepends', () => {
+    const css =
+      '@layer properties;@layer theme,base,primeui,components,utilities;@layer theme,base,components,utilities;';
+    assert.deepEqual(firstLayerStatement(css), ORDER.split(', '));
+  });
+
   it('reads the first layer statement and ignores comments', () => {
     assert.deepEqual(firstLayerStatement('/* @layer x; */ @layer a,b ;@layer c;'), ['a', 'b']);
     assert.equal(firstLayerStatement('body{}'), undefined);

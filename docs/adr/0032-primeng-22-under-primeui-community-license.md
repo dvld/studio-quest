@@ -17,7 +17,7 @@ PrimeNG 21 peers on Angular 21, so it cannot be used with Angular 22. The techno
 - Without a key, development builds show the PrimeNG license notice. Production builds must have the key set.
 - A growth trigger applies: if the organization stops being eligible (revenue, developer count, employee count or funding limits in the license), the project must buy a commercial license or replace the library. The owner reviews eligibility each year and before any hiring or funding event.
 - Version updates of PrimeNG need the same check for license changes.
-- With one PrimeNG button, the initial bundle is about 513 kB raw (117 kB transferred), above the 500 kB raw warning budget. The budget is reviewed when the shell is built (M6), with the measurement recorded.
+- With one PrimeNG button, the initial bundle was about 513 kB raw (117 kB transferred), above the 500 kB raw warning budget. The M6 shell renders no PrimeNG component yet and measures 448 kB raw (102 kB transferred). The budget is revisited when the first component is used, with the measurement recorded.
 ## Alternatives considered
 - **PrimeNG 21 (MIT):** peers on Angular 21, so it is not compatible.
 - **A community fork of PrimeNG 21:** not vetted for Angular 22 support or maintenance.

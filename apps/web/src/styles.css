@@ -48,4 +48,9 @@
   html.app-dark body {
     background-color: var(--p-surface-950);
   }
+  /* One visible focus indicator for every control (ENG-A11Y-002, WCAG 2.4.7). */
+  :focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+  }
 }

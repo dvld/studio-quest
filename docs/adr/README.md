@@ -105,3 +105,4 @@ The event or date that should make us revisit this decision.
 | [0031](0031-source-only-workspace-libraries.md) | Consume domain libraries as source through workspace packages and path mappings | Accepted |
 | [0032](0032-primeng-22-under-primeui-community-license.md) | Use PrimeNG 22 under the PrimeUI Community License, with Tailwind CSS 4 layered above it | Accepted |
 | [0033](0033-minimatch-override-for-dev-tooling.md) | Override minimatch to 11.0.8 in development tooling | Accepted |
+| [0034](0034-dark-default-theme-and-device-level-storage.md) | Dark theme by default, with the preference kept in one device-level localStorage key | Accepted |
