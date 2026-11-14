@@ -103,3 +103,5 @@ The event or date that should make us revisit this decision.
 | [0029](0029-angular-project-conventions.md) | Adopt the Angular 22 CLI defaults for naming and project setup | Accepted |
 | [0030](0030-valibot-for-boundary-validation.md) | Use Valibot for boundary validation | Accepted |
 | [0031](0031-source-only-workspace-libraries.md) | Consume domain libraries as source through workspace packages and path mappings | Accepted |
+| [0032](0032-primeng-22-under-primeui-community-license.md) | Use PrimeNG 22 under the PrimeUI Community License, with Tailwind CSS 4 layered above it | Accepted |
+| [0033](0033-minimatch-override-for-dev-tooling.md) | Override minimatch to 11.0.8 in development tooling | Accepted |

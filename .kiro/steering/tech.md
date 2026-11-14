@@ -5,7 +5,7 @@ Approved stack. Do not introduce alternatives without approval. Details: `docs/d
 - Node.js 24 LTS, minimum 24.15.0 (`.nvmrc`, `engines`, `engine-strict`)
 - Angular 22, zoneless, signals, standalone components
 - TypeScript 6.0.x (Angular 22 requires `>=6.0 <6.1`)
-- Tailwind CSS 4, PrimeNG 22
+- Tailwind CSS 4, PrimeNG 22 under the PrimeUI Community License (ADR-0032). The license key comes from `PRIMENG_LICENSE_KEY` or the gitignored `apps/web/.env.local`, never from a committed file. CSS layer order: `theme, base, primeui, components, utilities`.
 - AWS Amplify Gen 2: Cognito, AppSync / Amplify Data, DynamoDB, Lambda (set `runtime: 24` explicitly), CDK through Amplify
 - npm workspaces. No Nx or Turborepo.
 - Vitest (unit, integration, component), Playwright (end-to-end)

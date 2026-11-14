@@ -413,6 +413,7 @@ export function createConfig({
         '**/dist/**',
         '**/coverage/**',
         '**/.angular/**',
+        '**/*.generated.ts',
         'tools/lint-fixtures/**',
       ],
     },
