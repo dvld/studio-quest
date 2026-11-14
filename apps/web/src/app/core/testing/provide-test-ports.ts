@@ -6,7 +6,10 @@ import {
   type Logger,
 } from '@studioquest/shared-kernel';
 
-import { ID_GENERATOR, LOGGER } from '../ports/app-ports';
+import { SwUpdate, type UnrecoverableStateEvent, type VersionEvent } from '@angular/service-worker';
+import { Subject } from 'rxjs';
+
+import { ID_GENERATOR, LOGGER, RELOAD_PAGE } from '../ports/app-ports';
 import type { ThemeMode } from '../theme/theme-mode';
 import { THEME_PREFERENCE_STORE, type ThemePreferenceStore } from '../theme/theme-preference-store';
 
@@ -29,10 +32,26 @@ export class MemoryThemePreferenceStore implements ThemePreferenceStore {
   }
 }
 
+/** A stand-in for the service worker update API. Tests push events through the subjects. */
+export class FakeSwUpdate {
+  public isEnabled = true;
+  public readonly versionUpdates = new Subject<VersionEvent>();
+  public readonly unrecoverable = new Subject<UnrecoverableStateEvent>();
+  public activations = 0;
+
+  public activateUpdate(): Promise<boolean> {
+    this.activations += 1;
+    return Promise.resolve(true);
+  }
+}
+
 export interface TestPorts {
   readonly logger: MemoryLogger;
   readonly ids: SequentialIdGenerator;
   readonly themeStore: MemoryThemePreferenceStore;
+  readonly swUpdate: FakeSwUpdate;
+  /** How many times the page was asked to reload. */
+  readonly reloads: { count: number };
   readonly providers: Provider[];
 }
 
@@ -41,10 +60,19 @@ export function createTestPorts(initialTheme?: ThemeMode): TestPorts {
   const logger = new MemoryLogger();
   const ids = new SequentialIdGenerator('test');
   const themeStore = new MemoryThemePreferenceStore(initialTheme);
+  const swUpdate = new FakeSwUpdate();
+  const reloads = { count: 0 };
   const providers: Provider[] = [
     { provide: LOGGER, useValue: logger satisfies Logger },
     { provide: ID_GENERATOR, useValue: ids satisfies IdGenerator },
     { provide: THEME_PREFERENCE_STORE, useValue: themeStore },
+    { provide: SwUpdate, useValue: swUpdate },
+    {
+      provide: RELOAD_PAGE,
+      useValue: (): void => {
+        reloads.count += 1;
+      },
+    },
   ];
-  return { logger, ids, themeStore, providers };
+  return { logger, ids, themeStore, swUpdate, reloads, providers };
 }

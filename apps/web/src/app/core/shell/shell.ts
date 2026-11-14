@@ -10,6 +10,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { OnlineStatusService } from '../pwa/online-status.service';
+import { UpdateService } from '../pwa/update.service';
 import { ThemeService } from '../theme/theme.service';
 import { NAVIGATION_ITEMS } from './navigation';
 import { NotificationRegion } from './notification-region';
@@ -28,10 +30,14 @@ import { Wordmark } from './wordmark';
 })
 export class Shell {
   private readonly theme = inject(ThemeService);
+  private readonly updates = inject(UpdateService);
+  private readonly onlineStatus = inject(OnlineStatusService);
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   protected readonly items = NAVIGATION_ITEMS;
   protected readonly isDark = this.theme.isDark;
+  protected readonly isOnline = this.onlineStatus.isOnline;
+  protected readonly updateAvailable = this.updates.updateAvailable;
 
   public constructor() {
     const router = inject(Router);
@@ -46,6 +52,11 @@ export class Shell {
         if (hasNavigatedOnce) this.main().nativeElement.focus();
         hasNavigatedOnce = true;
       });
+  }
+
+  protected applyUpdate(): void {
+    // The page reloads when this finishes, so there is nothing to wait for or to handle here.
+    void this.updates.applyUpdate();
   }
 
   protected toggleTheme(): void {

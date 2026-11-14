@@ -472,6 +472,21 @@ export function createConfig({
     },
     ...appBlocks,
     {
+      // ENG-TST-024: end-to-end tests never wait on real time. They wait for observable state.
+      name: 'studioquest/e2e',
+      files: ['tests/e2e/**/*.ts'],
+      rules: {
+        'no-restricted-properties': [
+          'error',
+          {
+            property: 'waitForTimeout',
+            message:
+              'Wait for a condition with expect or expect.poll, never for a fixed time (ENG-TST-024).',
+          },
+        ],
+      },
+    },
+    {
       name: 'studioquest/angular/templates',
       files: ['apps/web/**/*.html'],
       extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
