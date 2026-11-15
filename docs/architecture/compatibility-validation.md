@@ -89,6 +89,10 @@ Tested in real Chromium, Firefox and WebKit, with no fake IndexedDB (decision D-
 - one user cannot read, list or write another user's records, and each user has a separate database (ENG-SEC-052);
 - the product shell stores only the theme preference on the device, and nothing that looks like a credential (ENG-SEC-005).
 
+## Correction after the first CI runs
+
+The evidence above was produced on a machine that had the PrimeNG license key. In CI the key was not set, and from milestone M8 on the `e2e` job failed: every product test reported a blocked inline style attribute (`style-src-attr`), 184 times in one run. The cause is PrimeNG's "Invalid PrimeUI License" banner, which only an unlicensed build shows, and which uses inline `style` attributes. Rebuilding locally without the key reproduced it (73 failed). The dispositions stand for a licensed build, which is the only kind deployed. The suite now requires the key and stops early with one message when it is missing.
+
 ## What this does not show
 
 - **Components not listed above.** Each needs the same verification before first use (ENG-NG-051). Date pickers, multi-selects, trees, file upload, the editor and the charts were not tested.

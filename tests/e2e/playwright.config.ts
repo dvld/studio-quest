@@ -102,6 +102,8 @@ export default defineConfig({
       ? []
       : ([['json', { outputFile: '../../test-results/results.json' }]] as const)),
   ],
+  // Stops the run early when the build has no PrimeNG license key (ADR-0037).
+  globalSetup: './support/global-setup.ts',
   use: { trace: 'retain-on-failure' },
   projects,
   webServer,

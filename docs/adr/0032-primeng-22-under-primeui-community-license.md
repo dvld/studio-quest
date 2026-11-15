@@ -14,6 +14,7 @@ PrimeNG 21 peers on Angular 21, so it cannot be used with Angular 22. The techno
 - Tailwind CSS 4 utilities are layered above PrimeNG. The single order is `theme, base, primeui, components, utilities`, declared first in `apps/web/src/styles.css`, mirrored as `LAYER_ORDER` in `core/theme/theme-preset.ts`, and passed to PrimeNG as `cssLayer`. A utility class therefore overrides a PrimeNG default without `!important`. `tools/css-check` fails when the two declarations differ, when the built stylesheet opens with another order, or when app CSS contains `!important` or `@apply`.
 - Dark mode uses the class `app-dark` on the document element, shared by PrimeNG (`darkModeSelector`) and Tailwind (`@custom-variant dark`). Dark is the default (D-09).
 ## Consequences
+- The end-to-end suite needs the key, in `apps/web/.env.local` locally and in the `PRIMENG_LICENSE_KEY` repository variable in CI. An unlicensed build shows a banner whose inline styles the content security policy blocks (ADR-0037).
 - Without a key, development builds show the PrimeNG license notice. Production builds must have the key set.
 - A growth trigger applies: if the organization stops being eligible (revenue, developer count, employee count or funding limits in the license), the project must buy a commercial license or replace the library. The owner reviews eligibility each year and before any hiring or funding event.
 - Version updates of PrimeNG need the same check for license changes.
