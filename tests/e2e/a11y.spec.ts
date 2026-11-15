@@ -1,7 +1,21 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from './support/fixtures';
 
 const THEME_KEY = 'studioquest.theme';
+
+/**
+ * Safari on macOS does not move focus to links and buttons with Tab unless a system setting is
+ * on, and Playwright's WebKit build follows that. The keyboard tests that depend on it run in
+ * WebKit on Linux, which CI uses, and in Chromium and Firefox everywhere.
+ */
+function skipTabToLinksOnMac(browserName: string): void {
+  test.skip(
+    browserName === 'webkit' && process.platform === 'darwin',
+    'Tab does not reach links in WebKit on macOS by default',
+  );
+}
 const THEMES = ['dark', 'light'] as const;
 const PAGES = [
   { path: '/', heading: 'Dashboard' },
@@ -46,14 +60,17 @@ test.describe('ENG-TST-023: automated accessibility checks', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.evaluate(() => {
       const image = document.createElement('img');
-      image.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+      image.src = '/favicon.svg';
       document.querySelector('main')?.append(image);
     });
     const results = await new AxeBuilder({ page }).withTags(['wcag2a']).analyze();
     expect(results.violations.map((violation) => violation.id)).toContain('image-alt');
   });
 
-  test('the notification regions have no violations when a message is shown', async ({ page }) => {
+  test('the notification regions have no violations when a message is shown', async ({
+    page,
+    consoleErrors,
+  }) => {
     await page.goto('/');
     await page.evaluate(() => {
       setTimeout(() => {
@@ -66,13 +83,17 @@ test.describe('ENG-TST-023: automated accessibility checks', () => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
+    // The page threw on purpose to show a notification.
+    consoleErrors.length = 0;
   });
 });
 
 test.describe('ENG-A11Y-002: keyboard operation', () => {
   test('the tab order is the skip link, the logo link, the theme switch, then the navigation', async ({
     page,
+    browserName,
   }) => {
+    skipTabToLinksOnMac(browserName);
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const order: string[] = [];
@@ -102,7 +123,9 @@ test.describe('ENG-A11Y-002: keyboard operation', () => {
 
   test('the skip link is visible when focused and moves focus to main without changing the route', async ({
     page,
+    browserName,
   }) => {
+    skipTabToLinksOnMac(browserName);
     await page.goto('/settings');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
     await page.keyboard.press('Tab');
@@ -114,7 +137,11 @@ test.describe('ENG-A11Y-002: keyboard operation', () => {
     await expect(page).toHaveURL('/settings');
   });
 
-  test('WCAG 2.4.7: a focused control has a visible focus indicator', async ({ page }) => {
+  test('WCAG 2.4.7: a focused control has a visible focus indicator', async ({
+    page,
+    browserName,
+  }) => {
+    skipTabToLinksOnMac(browserName);
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     for (let step = 0; step < 4; step += 1) await page.keyboard.press('Tab');

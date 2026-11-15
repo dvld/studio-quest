@@ -42,12 +42,32 @@
                 }
               ],
               "outputHashing": "all",
-              "serviceWorker": "ngsw-config.json"
+              "serviceWorker": "ngsw-config.json",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "validation": {
+              "browser": "src/validation/main.ts",
+              "index": "src/validation/index.html",
+              "tsConfig": "tsconfig.validation.json",
+              "outputPath": "dist/validation",
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": { "minify": true, "inlineCritical": false },
+                "fonts": true
+              }
             }
           },
           "defaultConfiguration": "production"

@@ -19,6 +19,7 @@
     "docs:write": "node tools/docs-check/check-docs.mjs --write",
     "start": "npm run start -w @studioquest/web",
     "build": "npm run build -w @studioquest/web",
+    "build:validation": "npm run build:validation -w @studioquest/web",
     "lint": "eslint .",
     "typecheck": "tsc -b && tsc -p tsconfig.node.json && tsc -p tests/e2e/tsconfig.json",
     "arch": "node tools/arch-check/check-architecture.mjs",
@@ -26,12 +27,14 @@
     "test:web": "npm run test -w @studioquest/web",
     "test:tools": "node --test \"tools/*.test.mjs\" \"tools/*/*.test.mjs\"",
     "test": "npm run test:libs && npm run test:web && npm run test:tools",
-    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run check:css -- --require-build && npm run check:pwa -- --require-build && npm run e2e",
+    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run build:validation && npm run check:css -- --require-build && npm run check:pwa -- --require-build && npm run check:compat && npm run e2e",
     "rules": "node tools/rule-coverage/check-rule-coverage.mjs",
     "prelint": "node tools/write-runtime-config.mjs",
     "check:css": "node tools/css-check/check-built-css.mjs",
     "e2e": "playwright test -c tests/e2e",
-    "check:pwa": "node tools/pwa-check/check-pwa-config.mjs"
+    "check:pwa": "node tools/pwa-check/check-pwa-config.mjs",
+    "check:compat": "node tools/compat-check/check-compat-sources.mjs",
+    "evidence": "node tools/evidence/summarize-playwright.mjs"
   },
   "overrides": {
     "minimatch": "11.0.8"

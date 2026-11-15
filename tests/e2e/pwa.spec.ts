@@ -1,4 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from './support/fixtures';
 
 /**
  * Waits until the service worker controls the page and every file of the application shell is in
@@ -74,7 +76,20 @@ test.describe('ADR-0026: application shell service worker', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Workflows');
     await page.goto('/analytics');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Analytics');
+  });
 
+  // Reconnection is tested in a document that was open the whole time. In Playwright's Firefox, a
+  // page that was loaded while offline gets navigator.onLine = true when the connection returns,
+  // but no `online` event, so the app cannot be told. Chromium and WebKit send the event.
+  test('ENG-A11Y-020: going back online removes the offline state and announces it', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dashboard');
+
+    await context.setOffline(true);
+    await expect(page.getByTestId('offline-badge')).toHaveText('Offline');
     await context.setOffline(false);
     await expect(page.getByTestId('offline-badge')).toHaveCount(0);
     await expect(page.getByRole('status')).toContainText('You are back online');

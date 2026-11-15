@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/fixtures';
 
 // ENG-NG-054: the cascade layer order is proven in a real browser. The probes are added to the
 // page the way PrimeNG adds its styles: inside a named layer, with no !important.

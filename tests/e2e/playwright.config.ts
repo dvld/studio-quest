@@ -1,7 +1,7 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
-const port = Number(process.env['E2E_PORT'] ?? 4300);
-const baseURL = `http://localhost:${String(port)}`;
+import type { CspProfileName } from './support/csp-profiles.mjs';
+
 const isCi = process.env['CI'] !== undefined;
 
 // Chromium runs on every pull request. Firefox and WebKit run on demand (decision D-05):
@@ -12,6 +12,78 @@ const available = {
   firefox: devices['Desktop Firefox'],
   webkit: devices['Desktop Safari'],
 } as const;
+const browsers = requested.filter((name): name is keyof typeof available => name in available);
+
+// E2E_SUITE=app runs the product tests only, E2E_SUITE=validation the compatibility validation
+// only. The default runs both. Each needs its build: npm run build, npm run build:validation.
+const suite = process.env['E2E_SUITE'] ?? 'all';
+const shouldRunApp = suite === 'all' || suite === 'app';
+const shouldRunValidation = suite === 'all' || suite === 'validation';
+
+// The product is served with the profile ADR-0037 proposes (P2). The validation build is served
+// with each profile on its own port.
+const APP_PORT = Number(process.env['E2E_PORT'] ?? 4300);
+const APP_PROFILE: CspProfileName = 'P3';
+const VALIDATION_PORTS: Readonly<Record<CspProfileName, number>> = {
+  P0: 4301,
+  P1: 4302,
+  P2: 4303,
+  P3: 4304,
+};
+const url = (port: number): string => `http://localhost:${String(port)}`;
+
+type Project = NonNullable<PlaywrightTestConfig['projects']>[number];
+type WebServer = Exclude<NonNullable<PlaywrightTestConfig['webServer']>, unknown[]>;
+
+function server(port: number, dist: string, profile: CspProfileName): WebServer {
+  return {
+    command: 'node support/serve-dist.mjs',
+    url: url(port),
+    reuseExistingServer: !isCi,
+    env: { E2E_PORT: String(port), E2E_DIST: dist, E2E_CSP: profile },
+  };
+}
+
+const projects: Project[] = [];
+const webServer: WebServer[] = [];
+
+if (shouldRunApp) {
+  webServer.push(server(APP_PORT, 'web/browser', APP_PROFILE));
+  for (const name of browsers) {
+    projects.push({
+      name,
+      testIgnore: 'validation/**',
+      use: { ...available[name], baseURL: url(APP_PORT) },
+      metadata: { cspProfile: APP_PROFILE },
+    });
+  }
+}
+
+if (shouldRunValidation) {
+  for (const profile of ['P0', 'P1', 'P2', 'P3'] as const) {
+    webServer.push(server(VALIDATION_PORTS[profile], 'validation/browser', profile));
+    for (const name of browsers) {
+      const use = { ...available[name], baseURL: url(VALIDATION_PORTS[profile]) };
+      // The component and storage cases run under the profiles a deployment could use. The strict
+      // profile is expected to break styles, so it only runs the policy case that counts violations.
+      if (profile !== 'P1') {
+        projects.push({
+          name: `${name}-validation-${profile}`,
+          testMatch: 'validation/**/*.spec.ts',
+          testIgnore: 'validation/csp.spec.ts',
+          use,
+          metadata: { cspProfile: profile },
+        });
+      }
+      projects.push({
+        name: `${name}-csp-${profile}`,
+        testMatch: 'validation/csp.spec.ts',
+        use,
+        metadata: { cspProfile: profile },
+      });
+    }
+  }
+}
 
 export default defineConfig({
   testDir: '.',
@@ -20,21 +92,17 @@ export default defineConfig({
   forbidOnly: isCi,
   retries: isCi ? 1 : 0,
   outputDir: '../../test-results',
-  reporter: isCi
-    ? [['list'], ['html', { open: 'never', outputFolder: '../../playwright-report' }]]
-    : 'list',
-  use: {
-    baseURL,
-    trace: 'retain-on-failure',
-  },
-  projects: requested
-    .filter((name): name is keyof typeof available => name in available)
-    .map((name) => ({ name, use: { ...available[name] } })),
-  // The production build is served as it would be deployed. Build first: npm run build.
-  webServer: {
-    command: 'node support/serve-dist.mjs',
-    url: baseURL,
-    reuseExistingServer: !isCi,
-    env: { E2E_PORT: String(port) },
-  },
+  reporter: [
+    ['list'],
+    ...(isCi
+      ? ([['html', { open: 'never', outputFolder: '../../playwright-report' }]] as const)
+      : []),
+    // E2E_JSON=1 writes the results file that tools/evidence turns into the evidence record.
+    ...(process.env['E2E_JSON'] === undefined
+      ? []
+      : ([['json', { outputFile: '../../test-results/results.json' }]] as const)),
+  ],
+  use: { trace: 'retain-on-failure' },
+  projects,
+  webServer,
 });

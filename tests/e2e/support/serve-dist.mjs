@@ -14,9 +14,27 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { CSP_PROFILES } from './csp-profiles.mjs';
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const distDir = join(root, 'apps', 'web', 'dist', 'web', 'browser');
+// E2E_DIST selects the build: web/browser (the product) or validation/browser (the compatibility
+// validation build). E2E_CSP selects a content security policy profile (csp-profiles.mjs).
+const distDir = join(
+  root,
+  'apps',
+  'web',
+  'dist',
+  ...(process.env.E2E_DIST ?? 'web/browser').split('/'),
+);
 const port = Number(process.env.E2E_PORT ?? 4300);
+const profile = process.env.E2E_CSP ?? 'P0';
+if (!(profile in CSP_PROFILES)) {
+  console.error(
+    `Unknown E2E_CSP "${profile}". Use one of: ${Object.keys(CSP_PROFILES).join(', ')}.`,
+  );
+  process.exit(1);
+}
+const policy = CSP_PROFILES[profile];
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -79,11 +97,12 @@ const server = createServer((request, response) => {
     'Content-Type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': NEVER_CACHE.has(path) ? 'no-cache' : 'public, max-age=31536000, immutable',
     'X-Content-Type-Options': 'nosniff',
+    ...(policy === '' ? {} : { 'Content-Security-Policy': policy }),
   });
   if (request.method === 'HEAD') response.end();
   else createReadStream(file).pipe(response);
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Serving ${distDir} at http://localhost:${String(port)}`);
+  console.log(`Serving ${distDir} at http://localhost:${String(port)} (CSP ${profile})`);
 });
