@@ -81,7 +81,7 @@ Support status as checked on 2026-11-09: the published `@aws-amplify/backend-fun
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-BE-050 | Secrets use Amplify secrets (`secret()`), never code, environment files or committed config. | review, ci | Code review; GitHub secret scanning with push protection |
+| ENG-BE-050 | Secrets use Amplify secrets (`secret()`), never code, environment files or committed config. | review, ci | Code review; the secret scan (`tools/secret-scan`) |
 | ENG-BE-051 | IAM is least privilege. Functions get access only to the resources they need, granted through Amplify access configuration, not wildcards. | review | Code review |
 | ENG-BE-052 | Logs are structured JSON and contain no PII, tokens or note contents. They carry a correlation ID. Log retention is set. | review, test | Code review; log redaction unit test |
 | ENG-BE-053 | AWS Budgets and cost alerts exist per environment before anything is deployed to it. | review | Process checklist |

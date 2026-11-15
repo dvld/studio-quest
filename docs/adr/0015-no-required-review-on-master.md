@@ -1,6 +1,6 @@
 # ADR-0015: Do not require an approving review on master
 
-- Status: Accepted
+- Status: Accepted (enforcement through branch protection replaced by ADR-0039)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 02 review decision

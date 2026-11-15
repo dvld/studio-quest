@@ -86,7 +86,7 @@ The event or date that should make us revisit this decision.
 | [0012](0012-private-proprietary-repository.md) | Keep the repository private and proprietary | Accepted |
 | [0013](0013-backend-enforced-entitlements.md) | Enforce entitlements on the backend | Accepted |
 | [0014](0014-conflict-policy-preserve-both-versions.md) | Detect conflicts with optimistic concurrency and preserve both versions | Accepted |
-| [0015](0015-no-required-review-on-master.md) | Do not require an approving review on master | Accepted |
+| [0015](0015-no-required-review-on-master.md) | Do not require an approving review on master | Accepted (enforcement replaced by 0039) |
 | [0016](0016-library-dependency-matrix.md) | Adopt a strict library dependency matrix and prohibited-dependency table | Accepted |
 | [0017](0017-indexeddb-adapter-placement.md) | Place the IndexedDB adapters in apps/web core adapters | Accepted (revisit after Spike 1) |
 | [0018](0018-boundary-validation-with-schemas.md) | Use schemas as the single source of truth at system boundaries | Accepted (principle only; package chosen by 0030) |
@@ -110,4 +110,4 @@ The event or date that should make us revisit this decision.
 | [0036](0036-primeng-22-wrapper-requirements-and-indexeddb-adapter.md) | Use PrimeNG 22 through wrappers that supply the behaviors it lacks, and keep local data in one IndexedDB database per user | Accepted |
 | [0037](0037-content-security-policy-profile.md) | Serve a content security policy that allows inline style elements and no inline scripts | Proposed, needs owner approval |
 | [0038](0038-amplify-backend-packages-and-audit-findings.md) | Install the Amplify backend packages as development dependencies and accept their audit findings until deployment | Accepted |
-| [0039](0039-github-plan-and-branch-protection.md) | Choose how to enforce branch protection and secret scanning on a private repository | Proposed, needs owner decision |
+| [0039](0039-github-plan-and-branch-protection.md) | Stay on GitHub Free, and replace branch protection and secret scanning with local and CI checks | Accepted |

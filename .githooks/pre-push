@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Pre-push hook (ENG-GIT-001, ENG-GIT-005, ENG-SEC-010, ADR-0039). Opt-in, once per clone:
+#
+#   git config core.hooksPath .githooks
+#
+# GitHub Free offers no branch protection and no secret scanning for this private repository,
+# so this hook does both on your machine before anything reaches GitHub:
+#   1. It refuses pushes to master and staging. Those branches change only through pull requests.
+#   2. It scans the commits you are about to push for credentials, and refuses the push on a
+#      finding. A secret stopped here never needs rotating.
+#
+# It never prints secret values. In an emergency the owner can skip it with `git push --no-verify`.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+zero='0000000000000000000000000000000000000000'
+status=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/master | refs/heads/staging)
+      echo "pre-push: direct pushes to ${remote_ref#refs/heads/} are not allowed. Open a pull request (ENG-GIT-001)." >&2
+      status=1
+      continue
+      ;;
+  esac
+  # A deleted branch has nothing to scan.
+  if [ "$local_sha" = "$zero" ]; then
+    continue
+  fi
+  if ! node "$repo_root/tools/secret-scan/scan-secrets.mjs" --push "$local_sha" "$repo_root"; then
+    echo "pre-push: push of ${local_ref#refs/heads/} refused by the secret scan (ENG-SEC-010)." >&2
+    status=1
+  fi
+done
+
+exit "$status"

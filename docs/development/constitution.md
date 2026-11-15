@@ -237,13 +237,13 @@ Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-BE-010 | test | Contract tests |
 | ENG-BE-011 | test | Contract tests (US-WFC-003, US-TIER-002) |
 | ENG-BE-012 | test | Integration tests (US-TMR-011, US-TMR-014) |
-| ENG-BE-050 | review, ci | Code review; GitHub secret scanning with push protection |
+| ENG-BE-050 | review, ci | Code review; the secret scan (`tools/secret-scan`) |
 | ENG-BE-052 | review, test | Code review; log redaction unit test |
 | ENG-DOC-001 | review, ci | Terminology check in the documentation checker (`tools/docs-check`); code review |
 | ENG-DOC-006 | ci | `node tools/docs-check/check-docs.mjs` (run locally now, wired into `ci.yml` in roadmap phase 04) |
-| ENG-DOC-009 | ci, review | Secret scanning; code review |
+| ENG-DOC-009 | ci, review | The secret scan (`tools/secret-scan`); code review |
 | ENG-DOC-010 | ci | Link check in the documentation checker (`tools/docs-check`) |
-| ENG-GIT-001 | review, ci | Branch protection on `master`; convention on `staging` |
+| ENG-GIT-001 | review, ci | Convention, because GitHub Free has no branch protection for this private repository (ADR-0039); the pre-push hook in `.githooks` refuses pushes to `master` and `staging`; CI runs on every pull request |
 | ENG-GIT-010 | ci | PR title check in the CI workflow |
 | ENG-GIT-011 | ci | PR title check |
 | ENG-GIT-018 | ci | Branch name check in the `ci.yml` workflow (roadmap phase 04) |
@@ -251,7 +251,7 @@ Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-SEC-001 | test | Backend integration tests that bypass the UI (US-TIER-005) |
 | ENG-SEC-002 | test | Authorization matrix tests |
 | ENG-SEC-005 | review, test | Code review; storage inspection test |
-| ENG-SEC-010 | ci | GitHub secret scanning with push protection enabled on the repository |
+| ENG-SEC-010 | ci | `tools/secret-scan` in the `secrets` CI job and in the pre-push hook, because GitHub offers no secret scanning for this private repository (ADR-0039) |
 | ENG-SEC-013 | review, ci | Code review; workflow lint |
 | ENG-SEC-020 | ci | `npm audit --omit=dev --audit-level=high` |
 | ENG-SEC-021 | ci, review | `npm ci`; code review |

@@ -32,6 +32,7 @@ export const REQUIRED_JOBS = [
   'build',
   'e2e',
   'audit',
+  'secrets',
   'pr-title',
   'branch-name',
 ];

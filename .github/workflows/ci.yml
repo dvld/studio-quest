@@ -70,6 +70,32 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
+  # GitHub offers no secret scanning for this private repository (ADR-0039). This job takes its
+  # place: it scans the tracked files and every commit of the pull request, so a secret that a
+  # later commit removed is still found. It needs the full history for the commit range.
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # The scanner has no dependencies, so no install step is needed.
+      - name: Scan the tracked files
+        run: node tools/secret-scan/scan-secrets.mjs
+      - name: Scan the commits of the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node tools/secret-scan/scan-secrets.mjs --range "origin/${BASE_REF}..HEAD"
+      - name: Test the secret scan and the pre-push hook
+        run: node --test "tools/secret-scan/*.test.mjs"
+
   pr-title:
     name: pr-title
     if: github.event_name == 'pull_request'
