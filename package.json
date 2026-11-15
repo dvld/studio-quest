@@ -27,7 +27,7 @@
     "test:web": "npm run test -w @studioquest/web",
     "test:tools": "node --test \"tools/*.test.mjs\" \"tools/*/*.test.mjs\"",
     "test": "npm run test:libs && npm run test:web && npm run test:tools",
-    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run build:validation && npm run check:css -- --require-build && npm run check:pwa -- --require-build && npm run check:compat && npm run check:amplify && npm run e2e",
+    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run build:validation && npm run check:css -- --require-build && npm run check:pwa -- --require-build && npm run check:compat && npm run check:amplify && npm run check:ci && npm run check:hosting && npm run check:secrets && npm run e2e",
     "rules": "node tools/rule-coverage/check-rule-coverage.mjs",
     "prelint": "node tools/write-runtime-config.mjs",
     "check:css": "node tools/css-check/check-built-css.mjs",
@@ -35,6 +35,10 @@
     "check:pwa": "node tools/pwa-check/check-pwa-config.mjs",
     "check:compat": "node tools/compat-check/check-compat-sources.mjs",
     "check:amplify": "node tools/amplify-check/check-amplify.mjs",
+    "check:ci": "node tools/ci-check/check-workflow.mjs",
+    "check:hosting": "node tools/hosting/check-hosting.mjs",
+    "check:secrets": "node tools/secret-scan/scan-secrets.mjs",
+    "hosting:write": "node tools/hosting/write-custom-http.mjs",
     "evidence": "node tools/evidence/summarize-playwright.mjs"
   },
   "overrides": {

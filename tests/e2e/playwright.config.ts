@@ -1,6 +1,6 @@
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
-import type { CspProfileName } from './support/csp-profiles.mjs';
+import { DEPLOY_PROFILE, type CspProfileName } from './support/csp-profiles.mjs';
 
 const isCi = process.env['CI'] !== undefined;
 
@@ -20,10 +20,10 @@ const suite = process.env['E2E_SUITE'] ?? 'all';
 const shouldRunApp = suite === 'all' || suite === 'app';
 const shouldRunValidation = suite === 'all' || suite === 'validation';
 
-// The product is served with the profile ADR-0037 proposes (P2). The validation build is served
-// with each profile on its own port.
+// The validation build is served with each profile on its own port.
 const APP_PORT = Number(process.env['E2E_PORT'] ?? 4300);
-const APP_PROFILE: CspProfileName = 'P3';
+// The product is served with exactly the headers the deployment uses (customHttp.yml).
+const APP_PROFILE: CspProfileName = DEPLOY_PROFILE;
 const VALIDATION_PORTS: Readonly<Record<CspProfileName, number>> = {
   P0: 4301,
   P1: 4302,

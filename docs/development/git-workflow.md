@@ -41,16 +41,16 @@ graph LR
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-GIT-001 | All changes reach `staging` and `master` through pull requests. No direct pushes. | review, ci | Branch protection on `master`; convention on `staging` |
-| ENG-GIT-002 | `master` branch protection: require a pull request, require the CI status checks to pass (no approving review is required, see ADR-0015), block force pushes and block deletion. | review | GitHub branch protection settings |
+| ENG-GIT-001 | All changes reach `staging` and `master` through pull requests. No direct pushes. | review, ci | Convention, because GitHub Free has no branch protection for this private repository (ADR-0039); the pre-push hook in `.githooks` refuses pushes to `master` and `staging`; CI runs on every pull request |
+| ENG-GIT-002 | A pull request into `master` is merged only when every CI status check has passed. No approving review is required (ADR-0015). `master` is never force-pushed or deleted. GitHub Free cannot enforce this on a private repository, so the owner checks it before each merge (ADR-0039). | review | Pull request checks reviewed before merging; the pre-push hook |
 | ENG-GIT-003 | Pull requests into `staging` use squash merge. Promotion from `staging` to `master`, and the back-merge after a hotfix, use a merge commit. GitHub applies merge methods at the repository level, so the per-branch rule is a convention checked in review. | review | Repository merge settings and code review |
 | ENG-GIT-004 | Rebase merging is disabled on the repository. | review | Repository settings |
-| ENG-GIT-005 | Force pushes to `master` and `staging` are forbidden. History of protected branches is never rewritten. | review | Branch protection; convention on `staging` |
+| ENG-GIT-005 | Force pushes to `master` and `staging` are forbidden. Their history is never rewritten. | review | Convention; the pre-push hook refuses every push to `master` and `staging` (ADR-0039) |
 | ENG-GIT-006 | Work branches are deleted after merge. | review | Repository setting "automatically delete head branches" |
 
 ### Reviews
 
-An approving review is not required on `master`, because GitHub does not let an author approve their own pull request and the project currently has a single maintainer (ADR-0015). The gate on `master` is the pull request and the passing CI checks. The author still reviews their own diff against the pull request checklists before merging. If a second maintainer joins, requiring one approving review is a one-line change to branch protection, recorded in a new ADR.
+An approving review is not required on `master`, because GitHub does not let an author approve their own pull request and the project currently has a single maintainer (ADR-0015). The gate on `master` is the pull request and the passing CI checks. The author still reviews their own diff against the pull request checklists before merging. If a second maintainer joins, requiring one approving review becomes necessary, and branch protection needs a paid GitHub plan or an organization; both are recorded in a new ADR (ADR-0039).
 
 ## Commits and pull requests
 
@@ -64,7 +64,7 @@ An approving review is not required on `master`, because GitHub does not let an 
 | ENG-GIT-015 | Hooks are never skipped (`--no-verify`) and `git config` is not changed to bypass checks. | review | Convention |
 | ENG-GIT-016 | Kiro sessions do not commit or push unless the user asks. When asked, they stage files by name, never with a blanket add, and they flag files that may contain secrets. | review | Steering rule |
 | ENG-GIT-018 | Pull request head branches are named `feature/<name>`, `fix/<name>`, `chore/<name>`, `hotfix/<name>` or `spike/<name>` in lowercase kebab-case. The only other allowed heads are `staging` (promotion into `master`) and `master` (back-merge into `staging`). Spike branches are never merged. | ci | Branch name check in the `ci.yml` workflow (roadmap phase 04) |
-| ENG-GIT-017 | Generated and sensitive files are not committed: build output, coverage output, `node_modules`, `amplify_outputs.json`, `.env*` (ENG-SEC-011). | review | `.gitignore`; secret scanning |
+| ENG-GIT-017 | Generated and sensitive files are not committed: build output, coverage output, `node_modules`, `amplify_outputs.json`, `.env*` (ENG-SEC-011). | review | `.gitignore`; the secret scan (`tools/secret-scan`) refuses these file names |
 
 Local pre-commit hooks are not part of the baseline. Adding a hook manager is a new dependency, and CI is the enforcement. Local hooks can be proposed later.
 
@@ -74,7 +74,7 @@ GitHub Actions is approved as the CI provider. Amplify Hosting performs builds a
 
 ### A short primer
 
-A workflow is a YAML file in `.github/workflows/`. GitHub starts it on an event, such as a pull request or a push. A workflow has jobs, and a job has steps that run on a GitHub-hosted runner. A job that must pass before merging is configured as a required status check in branch protection. Workflow files are code and are reviewed like code.
+A workflow is a YAML file in `.github/workflows/`. GitHub starts it on an event, such as a pull request or a push. A workflow has jobs, and a job has steps that run on a GitHub-hosted runner. The jobs that must pass before merging are listed under ENG-GIT-020. On GitHub Free they are a convention, not an enforced setting (ADR-0039). Workflow files are code and are reviewed like code.
 
 ### Planned workflows (created in roadmap phase 04)
 
@@ -85,7 +85,7 @@ A workflow is a YAML file in `.github/workflows/`. GitHub starts it on an event,
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-GIT-020 | The required status checks for `master` are the `ci.yml` jobs listed above. | review | Branch protection settings |
+| ENG-GIT-020 | The status checks that must all pass before a merge into `master` are the `ci.yml` jobs listed above. | review | Pull request checks reviewed before merging; `tools/ci-check` keeps the job names stable |
 | ENG-GIT-021 | Workflows use Node from `.nvmrc`, install with `npm ci`, and cache npm downloads. | ci | Workflow configuration |
 | ENG-GIT-022 | Workflows declare minimal permissions (`contents: read`), set job timeouts, and use concurrency groups that cancel superseded runs. | review | Workflow review |
 | ENG-GIT-023 | Only official GitHub-maintained actions are used, pinned to a full commit SHA. Other actions need approval. The PR title check is a short inline script, not a third-party action. | review | Workflow review |

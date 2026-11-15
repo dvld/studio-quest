@@ -108,7 +108,7 @@ Also validated: the PrimeNG license notice with and without a key; a documentati
 
 One workflow, `.github/workflows/ci.yml`, on pull requests into `staging` and `master` and on pushes to both. Jobs (stable names for required checks): `docs`, `format`, `lint`, `typecheck`, `architecture`, `unit`, `build`, `e2e`, `audit`, `pr-title`, `branch-name`. Rules: only official GitHub-maintained actions pinned to commit SHAs, `permissions: contents: read`, timeouts, concurrency that cancels superseded runs, Node from `.nvmrc`, `npm ci`, npm cache, no AWS credentials in any job, and no secret other than the public PrimeNG key variable. E2E runs Chromium on pull requests. Firefox and WebKit run on demand and once in M8. No scheduled runs. There is no deploy job: Amplify Hosting deploys later.
 
-Branch protection on `master` is set by the owner (gate G4): require a pull request and the listed checks, block force pushes and deletion, and no approving review (ADR-0015).
+Branch protection is not available for this private repository on GitHub Free, and the owner keeps the free plan (ADR-0039). The listed checks run on every pull request and are merged on only when green, by convention. An opt-in pre-push hook refuses pushes to `master` and `staging` and scans for secrets, and the `secrets` job replaces GitHub secret scanning. No approving review is required (ADR-0015).
 
 ## AWS boundaries
 

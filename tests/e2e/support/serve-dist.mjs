@@ -14,7 +14,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { CSP_PROFILES } from './csp-profiles.mjs';
+import { CSP_PROFILES, NO_CACHE_PATHS, headersFor } from './csp-profiles.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 // E2E_DIST selects the build: web/browser (the product) or validation/browser (the compatibility
@@ -34,7 +34,8 @@ if (!(profile in CSP_PROFILES)) {
   );
   process.exit(1);
 }
-const policy = CSP_PROFILES[profile];
+// The same security headers that tools/hosting writes into customHttp.yml for Amplify Hosting.
+const securityHeaders = headersFor(profile);
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -48,12 +49,7 @@ const CONTENT_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-const NEVER_CACHE = new Set([
-  '/ngsw-worker.js',
-  '/ngsw.json',
-  '/index.html',
-  '/manifest.webmanifest',
-]);
+const NEVER_CACHE = new Set(NO_CACHE_PATHS);
 
 if (!existsSync(join(distDir, 'index.html'))) {
   console.error(`No production build at ${distDir}. Run "npm run build" first.`);
@@ -96,8 +92,7 @@ const server = createServer((request, response) => {
   response.writeHead(200, {
     'Content-Type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': NEVER_CACHE.has(path) ? 'no-cache' : 'public, max-age=31536000, immutable',
-    'X-Content-Type-Options': 'nosniff',
-    ...(policy === '' ? {} : { 'Content-Security-Policy': policy }),
+    ...securityHeaders,
   });
   if (request.method === 'HEAD') response.end();
   else createReadStream(file).pipe(response);

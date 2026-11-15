@@ -21,6 +21,12 @@ nvm use
 
 `.npmrc` sets `engine-strict=true` and `save-exact=true`, so installs fail on the wrong Node version and dependencies are pinned to exact versions.
 
+Once per clone, turn on the pre-push hook. It refuses pushes to `master` and `staging` and scans the commits you push for credentials (ADR-0039):
+
+```
+git config core.hooksPath .githooks
+```
+
 ## Commands
 
 Run these from the repository root.

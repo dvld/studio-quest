@@ -18,9 +18,9 @@ StudioQuest handles user, client and project data. Security has the highest prec
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-SEC-010 | No secrets in the repository. Backend secrets use Amplify secrets (ENG-BE-050). | ci | GitHub secret scanning with push protection enabled on the repository |
+| ENG-SEC-010 | No secrets in the repository. Backend secrets use Amplify secrets (ENG-BE-050). | ci | `tools/secret-scan` in the `secrets` CI job and in the pre-push hook, because GitHub offers no secret scanning for this private repository (ADR-0039) |
 | ENG-SEC-011 | `.gitignore` covers `amplify_outputs.json`, `.env*`, `*.pem`, `*.key`, `.amplify/`, `node_modules/`, coverage output and build output. Generated Amplify outputs are never committed. | review | Code review; checked at scaffold |
-| ENG-SEC-012 | The repository stays private. Branch protection on `master` is enabled (see the [Git workflow](git-workflow.md)). | review | Repository settings review |
+| ENG-SEC-012 | The repository stays private. `master` changes only through pull requests with passing checks (ENG-GIT-001, ENG-GIT-002, see the [Git workflow](git-workflow.md)). | review | Repository settings review |
 | ENG-SEC-013 | GitHub Actions workflows use the minimum permissions (`permissions: contents: read` by default), and secrets are not echoed. Third-party actions are not used without approval. Official actions are pinned to a full commit SHA. | review, ci | Code review; workflow lint |
 
 ## Dependencies and supply chain
