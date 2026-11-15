@@ -109,3 +109,4 @@ The event or date that should make us revisit this decision.
 | [0035](0035-playwright-axe-and-service-worker-evidence.md) | Use Playwright and axe-core for end-to-end and accessibility tests, and record the service worker evidence from Chromium | Accepted |
 | [0036](0036-primeng-22-wrapper-requirements-and-indexeddb-adapter.md) | Use PrimeNG 22 through wrappers that supply the behaviors it lacks, and keep local data in one IndexedDB database per user | Accepted |
 | [0037](0037-content-security-policy-profile.md) | Serve a content security policy that allows inline style elements and no inline scripts | Proposed, needs owner approval |
+| [0038](0038-amplify-backend-packages-and-audit-findings.md) | Install the Amplify backend packages as development dependencies and accept their audit findings until deployment | Accepted |

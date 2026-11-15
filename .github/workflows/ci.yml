@@ -230,6 +230,9 @@ jobs:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
       - name: Check strict flags, type escapes and zoneless discipline (R-01, R-04)
         run: npm run check:compat
+      # Reads the backend sources only. No ampx command, no AWS credentials.
+      - name: Check the Amplify backend definition
+        run: npm run check:amplify
 
   e2e:
     name: e2e
