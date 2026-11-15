@@ -475,6 +475,31 @@ export function createConfig({
     },
     ...appBlocks,
     {
+      // ENG-ARC-001: the backend depends on libraries, never on the app. Libraries are imported
+      // through their public entry point only. The browser client and idb stay in the app.
+      name: 'studioquest/amplify',
+      files: ['amplify/**/*.ts'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              deepLibraryImport,
+              {
+                group: ['**/apps/**', '**/libs/**'],
+                message:
+                  'The backend imports libraries as @studioquest/<module>, and never the app (ENG-ARC-001).',
+              },
+              {
+                group: ['aws-amplify', 'aws-amplify/*', 'idb', 'idb/*', '@angular/*'],
+                message: 'Browser packages do not belong in the backend.',
+              },
+            ],
+          },
+        ],
+      },
+    },
+    {
       // ENG-TST-024: end-to-end tests never wait on real time. They wait for observable state.
       name: 'studioquest/e2e',
       files: ['tests/e2e/**/*.ts'],

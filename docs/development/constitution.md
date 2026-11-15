@@ -117,6 +117,7 @@ Tier limits and entitlement values are product decisions recorded in [tiers.md](
 | [angular-conventions.md](angular-conventions.md) | Angular application model, state, structure, PrimeNG and Tailwind, errors and offline UI |
 | [architecture-rules.md](architecture-rules.md) | Layout, dependency direction, ports and adapters, extension points, enforcement plan |
 | [backend-standards.md](backend-standards.md) | Amplify backend, DynamoDB, enforcement points, environments, Lambda runtime, cost, checklist |
+| [environments.md](environments.md) | Developer sandbox, staging and production: conventions, secrets, generated files, gates |
 | [testing-standards.md](testing-standards.md) | Test categories, tools, required scenarios for the six priority areas, journeys |
 | [security-standards.md](security-standards.md) | Authorization, secrets, supply chain, browser security, local data, isolation, checklist |
 | [accessibility-standards.md](accessibility-standards.md) | WCAG 2.2 AA goal, rules, automated and manual checks, definition of done |
