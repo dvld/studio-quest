@@ -57,7 +57,7 @@ These `ci.yml` jobs must all be green before a merge into `master` (ENG-GIT-020)
 | Security | Secret scanning | The `secrets` job and the pre-push hook | Not offered by GitHub for this repository | ENG-SEC-010 |
 | Security | Dependabot alerts | On | Off | ENG-SEC-020 |
 | Security | Dependabot security and version updates | Off, not approved | Off | Dependency update automation is not approved |
-| Variables | `PRIMENG_LICENSE_KEY` repository variable | Optional | Not set, so CI builds show the license notice | ADR-0032 |
+| Variables | `PRIMENG_LICENSE_KEY` repository variable | **Required**: the `e2e` and `compat` jobs fail without it | Not set | ADR-0032, ADR-0037 |
 
 ## Commands
 
@@ -85,7 +85,7 @@ Dependabot alerts:
 gh api -X PUT repos/dvld/studio-quest/vulnerability-alerts
 ```
 
-The PrimeNG key, if CI builds should run with it. It is read from the prompt, so it never appears in your shell history or in chat:
+The PrimeNG key. The `e2e` and `compat` jobs require it, because an unlicensed build shows a banner that the content security policy blocks (ADR-0037). The command reads it from the prompt, so it never appears in your shell history or in chat:
 
 ```
 gh variable set PRIMENG_LICENSE_KEY --repo dvld/studio-quest

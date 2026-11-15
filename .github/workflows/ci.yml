@@ -283,6 +283,16 @@ jobs:
       - name: Install
         run: npm ci
       # Chromium runs on every pull request. Firefox and WebKit run on demand (decision D-05).
+      # The suite tests the deployed, licensed configuration. Without the key PrimeNG adds a
+      # banner with inline styles that the content security policy blocks (ADR-0037).
+      - name: Require the PrimeNG license key
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+        run: |
+          if [ -z "$PRIMENG_LICENSE_KEY" ]; then
+            echo "::error::Set the PRIMENG_LICENSE_KEY repository variable (docs/development/repository-settings.md)."
+            exit 1
+          fi
       - name: Install the Chromium browser
         run: npx playwright install --with-deps chromium
       - name: Build the application
@@ -326,6 +336,14 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Require the PrimeNG license key
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+        run: |
+          if [ -z "$PRIMENG_LICENSE_KEY" ]; then
+            echo "::error::Set the PRIMENG_LICENSE_KEY repository variable (docs/development/repository-settings.md)."
+            exit 1
+          fi
       - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Build the application and the validation build

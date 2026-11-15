@@ -22,6 +22,7 @@ Use profile **P3** as the content security policy of the deployed application:
 - The directives listed above, plus the other standard security headers of ENG-SEC-033.
 - The headers are written into the Amplify Hosting custom headers file in the hosting milestone, and the end-to-end suite keeps serving the application with the same profile.
 ## Consequences
+- P3 holds for a **licensed** build only. Without a PrimeNG key, PrimeNG adds an "Invalid PrimeUI License" banner through `innerHTML` with inline `style` attributes, which P3 blocks (`style-src-attr`). Found in CI on 2026-11-15: every product test failed there, because the repository variable with the key was not set, while every local run had the key. The deployed app always has the key. The end-to-end suite therefore requires it, and stops early without it.
 - An attacker who can inject markup could still inject styles. That allows CSS-based tricks such as hiding or restyling content and reading values through attribute selectors, but not running script. Angular's sanitization stays on, and `bypassSecurityTrust*` stays forbidden without an ADR (ENG-SEC-031).
 - P3 is tighter than P2, which allows inline style attributes as well. The suite found no need for them.
 - The policy depends on `inlineCritical: false`. The stylesheet is then a separate request. The cost is one request.
