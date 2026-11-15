@@ -14,8 +14,10 @@ on:
 permissions:
   contents: read
 
+# A newer run on the same branch cancels the older one (ENG-GIT-022). The event is part of the key,
+# so a manual compatibility run and a push run on the same branch never cancel each other.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -181,6 +183,12 @@ jobs:
         run: node tools/arch-check/check-architecture.mjs
       - name: Test the architecture checker
         run: node --test "tools/arch-check/*.test.mjs"
+      - name: Lint the workflows (ENG-SEC-013, ENG-GIT-021, ENG-GIT-022)
+        run: node tools/ci-check/check-workflow.mjs
+      - name: Check the hosting drafts and the generated headers file
+        run: node tools/hosting/check-hosting.mjs
+      - name: Test the workflow and hosting checks
+        run: node --test "tools/ci-check/*.test.mjs" "tools/hosting/*.test.mjs"
 
   unit:
     name: unit

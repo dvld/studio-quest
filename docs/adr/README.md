@@ -110,3 +110,4 @@ The event or date that should make us revisit this decision.
 | [0036](0036-primeng-22-wrapper-requirements-and-indexeddb-adapter.md) | Use PrimeNG 22 through wrappers that supply the behaviors it lacks, and keep local data in one IndexedDB database per user | Accepted |
 | [0037](0037-content-security-policy-profile.md) | Serve a content security policy that allows inline style elements and no inline scripts | Proposed, needs owner approval |
 | [0038](0038-amplify-backend-packages-and-audit-findings.md) | Install the Amplify backend packages as development dependencies and accept their audit findings until deployment | Accepted |
+| [0039](0039-github-plan-and-branch-protection.md) | Choose how to enforce branch protection and secret scanning on a private repository | Proposed, needs owner decision |

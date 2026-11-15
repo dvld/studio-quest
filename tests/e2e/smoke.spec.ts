@@ -1,3 +1,4 @@
+import { DEPLOY_PROFILE, headersFor } from './support/csp-profiles.mjs';
 import { expect, test } from './support/fixtures';
 
 const THEME_KEY = 'studioquest.theme';
@@ -103,6 +104,28 @@ test.describe('shell smoke', () => {
     expect(stored.cookies).toBe('');
     // Nothing that looks like a credential is stored under any name.
     expect(stored.local.join(' ')).not.toMatch(/token|password|secret|jwt|credential|session/i);
+  });
+
+  test('ENG-SEC-033: every response carries the deployment security headers', async ({
+    page,
+    request,
+  }) => {
+    const expected = headersFor(DEPLOY_PROFILE);
+    const document = await page.goto('/projects');
+    const responses = [
+      document,
+      await request.get('/manifest.webmanifest'),
+      await request.get('/favicon.svg'),
+    ];
+    for (const response of responses) {
+      expect(response).not.toBeNull();
+      const headers = response?.headers() ?? {};
+      for (const [key, value] of Object.entries(expected)) {
+        expect(headers[key.toLowerCase()], `${key} on ${response?.url() ?? ''}`).toBe(value);
+      }
+    }
+    // The page works under the policy: the heading renders and nothing was blocked.
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
   });
 
   test('ENG-NG-002: the application runs without zone.js', async ({ page }) => {

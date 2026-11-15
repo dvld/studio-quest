@@ -33,6 +33,23 @@ There are no per-feature-branch environments. All three share one AWS account in
 - Each environment has its own Cognito user pool, its own tables and its own secrets. No data is copied between them.
 - Tests and demos use synthetic data only (ENG-SEC-041). Production data never reaches staging or a sandbox.
 
+## Hosting drafts (gate G2)
+
+Two files at the repository root are drafts for the first Amplify Hosting app. They are not used until that app exists, which needs its own go-ahead.
+
+- `amplify.yml`, the build specification. **Frontend only**: it has no backend section, so a build creates no Cognito, AppSync or DynamoDB resource. It uses the monorepo format with `appRoot: apps/web`, installs and builds from the repository root, installs the Node version in `.nvmrc` with `nvm` and prints `node --version`, the evidence for risk R-02. `engine-strict` stops the install on an older Node.
+- `customHttp.yml`, the response headers. It is generated from `tools/hosting/security-headers.mjs` (`npm run hosting:write`), the same definitions the end-to-end suite serves the product with, so the tested headers and the deployed headers cannot differ. Its content security policy is the profile proposed in [ADR-0037](../adr/0037-content-security-policy-profile.md), which awaits your decision.
+
+`tools/hosting/check-hosting.mjs` fails when either file breaks these rules or `customHttp.yml` was edited by hand.
+
+Steps that are set in the Amplify app, not in a file:
+
+- `AMPLIFY_MONOREPO_APP_ROOT` set to `apps/web`.
+- `PRIMENG_LICENSE_KEY` as an environment variable.
+- A rewrite so that application routes serve `index.html`: source `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|json|png|svg|txt|webmanifest|webp|woff|woff2)$)([^.]+$)/>`, target `/index.html`, type 200 (rewrite).
+
+Not verified until G2: that the default build image has `nvm`, that `nvm install` reads `.nvmrc` there, how Amplify matches the exact-path header patterns for the service worker files, and whether Amplify's own caching overrides them.
+
 ## Before the first deployment
 
 The gates in the roadmap phase 04 plan apply: G1 budgets, G2 frontend hosting, G3 the developer sandbox and the Node 24 Lambda check (R-03). The provisional Cognito settings are verified first (ADR-0019). Each gate needs your approval.

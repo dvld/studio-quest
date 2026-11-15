@@ -1,0 +1,39 @@
+# Amplify Hosting build specification. DRAFT: not used until the Amplify Hosting app is created
+# (gate G2, which needs its own go-ahead).
+#
+# Frontend only. There is no backend section, so a build creates no Cognito user pool, AppSync API
+# or DynamoDB table. The backend in amplify/ is deployed later, after gate G3.
+#
+# The monorepo format is used because the web app lives in apps/web. Install and build run from
+# the repository root (buildPath /), so npm workspaces and the libraries resolve as they do locally.
+# AMPLIFY_MONOREPO_APP_ROOT must be set to apps/web in the Amplify app.
+version: 1
+applications:
+  - appRoot: apps/web
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            # The default build image does not guarantee Node 24. Install the version in .nvmrc and
+            # print it, which is the evidence for risk R-02. engine-strict in .npmrc stops npm ci
+            # if the version is older than 24.15.0.
+            - nvm install
+            - nvm use
+            - node --version
+            - npm --version
+            - npm ci --cache .npm --prefer-offline
+        build:
+          commands:
+            # PRIMENG_LICENSE_KEY is an Amplify environment variable. The prebuild step writes it
+            # into the gitignored runtime config and never prints it.
+            - npm run build
+            - npm run check:css -- --require-build
+            - npm run check:pwa -- --require-build
+      artifacts:
+        baseDirectory: apps/web/dist/web/browser
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .npm/**/*
