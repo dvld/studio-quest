@@ -1,6 +1,6 @@
 # Phase 05 Offline Spike Design
 
-Status: approved plan. The time boxes and the heartbeat threshold below are restated for the owner's confirmation in the M0 pull request. Terms are defined in `docs/product/glossary.md`.
+Status: approved plan. The time boxes and the heartbeat threshold below were confirmed by the owner on 2026-12-13. Terms are defined in `docs/product/glossary.md`.
 
 ## Code location
 
@@ -24,7 +24,7 @@ Spike 4 depends on code from Spikes 1 and 2. Its branch is created from the Spik
 - No fake IndexedDB package. IndexedDB behavior is tested in real browsers through Playwright (ADR-0036, D-08 of Phase 04).
 - Spike 2 additionally uses the Amplify packages already pinned in `amplify/` (ADR-0038). It adds no other AWS packages without asking.
 
-## Time boxes (restated, confirm in the M0 pull request)
+## Time boxes (confirmed 2026-12-13)
 
 A time box is focused working time. At the end of a time box the results are reported even if questions remain open.
 
@@ -35,9 +35,9 @@ A time box is focused working time. At the end of a time box the results are rep
 | M4 Spike 2 | 5 working days, with the sandbox existing for at most 10 calendar days |
 | M5 Spike 4 | 5 working days |
 
-## Heartbeat responsiveness threshold (Spike 1, confirm in the M0 pull request)
+## Heartbeat responsiveness threshold (Spike 1, confirmed 2026-12-13)
 
-Spike 1 needs a measured threshold agreed before it starts. Proposed: at a 15-second heartbeat interval with an outbox of 10,000 operations, no heartbeat write causes a long task (over 50 ms) on the main thread, and the 95th percentile heartbeat transaction completes in under 10 ms on Chromium and Firefox on desktop. WebKit is measured and reported against the same numbers.
+Spike 1 needs a measured threshold agreed before it starts. Agreed: at a 15-second heartbeat interval with an outbox of 10,000 operations, no heartbeat write causes a long task (over 50 ms) on the main thread, and the 95th percentile heartbeat transaction completes in under 10 ms on Chromium and Firefox on desktop. WebKit is measured and reported against the same numbers.
 
 ## Realistic volumes
 

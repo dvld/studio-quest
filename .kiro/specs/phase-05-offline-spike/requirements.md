@@ -1,6 +1,6 @@
 # Phase 05 Offline Spike Requirements
 
-Status: plan approved by the project owner on 2026-12-13 (decisions D-01 to D-05). Implementation proceeds one milestone at a time. The time boxes and the heartbeat threshold in `design.md` still need the owner's confirmation in the M0 pull request.
+Status: plan approved by the project owner on 2026-12-13 (decisions D-01 to D-05). Implementation proceeds one milestone at a time. The time boxes and the heartbeat threshold in `design.md` were confirmed on 2026-12-13.
 Roadmap phase: 05, offline spike
 Owning module: none. This roadmap phase builds throwaway spike code and implements no product behavior. Findings feed `sync`, `time-tracking` and `entitlements` in later roadmap phases.
 
@@ -34,7 +34,7 @@ Spikes and the risks they close:
 | ID | Decision | Answer |
 |---|---|---|
 | D-01 | Approve the Phase 05 plan and its order (M0 to M6) | Approved |
-| D-02 | Time boxes per spike | Accepted. The values are restated in `design.md` for confirmation in the M0 pull request |
+| D-02 | Time boxes per spike | Accepted, and the restated values in `design.md` confirmed on 2026-12-13 |
 | D-03 | Property-based testing on spike branches | `fast-check` 4.11.0 (MIT, one dependency `pure-rand` 8.x, MIT), on `spike/*` branches only. It is not added to `staging` or `master`. Adopting it for production tests needs a separate approval and an ADR |
 | D-04 | AWS account for the sandbox | The existing account `716341751832`, with a StudioQuest-only budget filtered by a cost allocation tag, and a dedicated sandbox IAM profile. Both are requested at gate G3 (M3) and nothing is created before then |
 | D-05 | Spike branches | Confirmed: `spike/*` branches are never merged. Only findings documents, ADR updates and risk register updates are merged, through `chore/` or `feature/` pull requests. CI already fails a pull request from a `spike/*` branch |
@@ -60,6 +60,4 @@ Each spike's own acceptance and exit criteria apply unchanged. The roadmap phase
 
 ## Open items
 
-- Confirmation of the restated time boxes and the heartbeat responsiveness threshold (M0 pull request).
 - Gate G3 details (M3).
-- Rewrite rule for deep links on the existing Amplify Hosting app, found during gate G2. It is tracked separately and does not block this roadmap phase.
