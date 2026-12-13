@@ -82,17 +82,17 @@ Categories overlap, because a rule can carry several tags. The three exclusive g
 
 | Measure | Rules |
 |---|---|
-| Engineering rules in total | 217 |
+| Engineering rules in total | 218 |
 | **Exclusive groups** | |
 | Enforced by review only (tag `review` and nothing else) | 109 |
-| Automated only (at least one of `lint`, `ci`, `test`, no `review`) | 80 |
+| Automated only (at least one of `lint`, `ci`, `test`, no `review`) | 81 |
 | Automated and also reviewed (overlap) | 28 |
 | **Overlapping views** | |
 | Carrying a `review` tag, alone or with others (review only + overlap) | 137 |
-| Carrying at least one automated tag, alone or with `review` (automated only + overlap) | 108 |
+| Carrying at least one automated tag, alone or with `review` (automated only + overlap) | 109 |
 | **Per tag (a rule counts once for each tag it carries)** | |
 | `lint` | 31 |
-| `ci` | 24 |
+| `ci` | 25 |
 | `test` | 54 |
 | `review` | 137 |
 
@@ -117,6 +117,9 @@ Tier limits and entitlement values are product decisions recorded in [tiers.md](
 | [angular-conventions.md](angular-conventions.md) | Angular application model, state, structure, PrimeNG and Tailwind, errors and offline UI |
 | [architecture-rules.md](architecture-rules.md) | Layout, dependency direction, ports and adapters, extension points, enforcement plan |
 | [backend-standards.md](backend-standards.md) | Amplify backend, DynamoDB, enforcement points, environments, Lambda runtime, cost, checklist |
+| [environments.md](environments.md) | Developer sandbox, staging and production: conventions, secrets, generated files, gates |
+| [enforcement-status.md](enforcement-status.md) | How each automated rule is enforced at the end of roadmap phase 04: Active, Validation, Harness, Convention or Later |
+| [repository-settings.md](repository-settings.md) | GitHub settings for gate G4: required checks, merge, Actions and security settings, with commands |
 | [testing-standards.md](testing-standards.md) | Test categories, tools, required scenarios for the six priority areas, journeys |
 | [security-standards.md](security-standards.md) | Authorization, secrets, supply chain, browser security, local data, isolation, checklist |
 | [accessibility-standards.md](accessibility-standards.md) | WCAG 2.2 AA goal, rules, automated and manual checks, definition of done |
@@ -157,13 +160,13 @@ These are recorded here, and each is decided in the roadmap phase named.
 | 1 | Required approving review on `master`: removed (ADR-0015). Revisit if a second maintainer joins. | Closed |
 | 2 | Allowed-dependency matrix between libraries: approved (ADR-0016) | Closed |
 | 3 | IndexedDB adapter placement: `apps/web` core adapters (ADR-0017), revisit after Spike 1 | Spike 1 |
-| 4 | Input validation approach: schemas as the single source of truth (ADR-0018), package chosen in roadmap phase 04 | Roadmap phase 04 |
+| 4 | Input validation approach: schemas as the single source of truth (ADR-0018), with Valibot (ADR-0030) | Closed |
 | 5 | Local data policy on sign-out and encryption: decided (ADR-0020, ADR-0021). Retention limits per browser profile are Proposed, and encryption is reassessed before public launch | Roadmap phase 15 |
 | 6 | Authentication settings: provisional (ADR-0019), Cognito capabilities and costs to be validated | Spike 2 |
-| 7 | Test support packages: DOM environment, coverage provider, IndexedDB test strategy, accessibility engine for Playwright (deferred to roadmap phase 04 by the owner) | Roadmap phase 04 |
-| 8 | Optional lint plugin for boundaries and file naming suffix convention | Roadmap phase 04 |
-| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22, PrimeNG zoneless and accessibility verification, CSP compatibility | Roadmap phase 04 |
-| 10 | Amplify Hosting Node 24 build image, and a deployed Node 24 Lambda in us-east-2 | Roadmap phases 04 and 15 |
+| 7 | Test support packages: jsdom and the V8 coverage provider (ADR-0031), axe for Playwright (ADR-0035), IndexedDB tested in real browsers (ADR-0036) | Closed |
+| 8 | Optional lint plugin for boundaries and file naming suffix convention: no plugin, ESLint rules and `tools/arch-check` instead (ADR-0031); Angular CLI file naming (ADR-0029) | Closed |
+| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22: verified, no exception (R-01 closed). PrimeNG zoneless and accessibility: verified with wrapper requirements (ADR-0036). CSP: evidence complete, profile proposed (ADR-0037) | Your decision on ADR-0037 |
+| 10 | Amplify Hosting Node 24 build image (R-02, gate G2), and a deployed Node 24 Lambda in us-east-2 (R-03, gate G3). The build specification is drafted to print the Node version | Gates G2 and G3 |
 | 11 | Dependency update automation (Dependabot or Renovate) | Deferred |
 | 12 | Revisiting single-account isolation before production launch (ADR-0025) | Roadmap phase 15 |
 | 13 | Changes to approved rules PC-01 to PC-04: approved and applied (ADR-0027 for time corrections) | Closed |
@@ -171,11 +174,12 @@ These are recorded here, and each is decided in the roadmap phase named.
 The full register of risks and carried-forward items is [docs/architecture/risk-register.md](../architecture/risk-register.md).
 
 ## Enforcement backlog
+How each of these rules is enforced today is in [enforcement-status.md](enforcement-status.md).
 
 This table lists every rule tagged `lint`, `ci` or `test`, with the tool or check that must be built. Roadmap phase 04 implements the cross-cutting checks. Checks tied to code that does not exist yet are built in the roadmap phase that creates that code. The table is generated. Regenerate it with `node tools/docs-check/check-docs.mjs --write`.
 
 <!-- BEGIN GENERATED:enforcement-backlog -->
-Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
+Rules listed: 109 (every rule carrying at least one of `lint`, `ci` or `test`).
 
 | Rule | Tags | Tool / verification |
 |---|---|---|
@@ -198,14 +202,14 @@ Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-A11Y-021 | test, review | Component and Playwright tests (US-TMR-012, US-TMR-013); manual check |
 | ENG-NG-001 | lint | angular-eslint `prefer-standalone` |
 | ENG-NG-002 | ci | Build check that fails if zone.js is imported, plus a zoneless smoke test |
-| ENG-NG-003 | lint | angular-eslint `prefer-on-push-component-change-detection` |
+| ENG-NG-003 | lint | angular-eslint `prefer-on-push-component-change-detection` (reports opting out) |
 | ENG-NG-004 | lint | angular-eslint `prefer-inject` |
 | ENG-NG-005 | lint | angular-eslint `prefer-signals` |
 | ENG-NG-006 | lint | angular-eslint template `prefer-control-flow` |
 | ENG-NG-022 | lint | ESLint `no-restricted-imports` path patterns |
 | ENG-NG-024 | review, lint | Code review, plus ESLint `no-restricted-imports` that blocks adapter and persistence internals in components |
 | ENG-NG-025 | lint | ESLint `no-restricted-imports` scoped to `features/**` and `shared/**` |
-| ENG-NG-030 | lint | angular-eslint template `no-call-expression` (signal reads allowed), `no-complex-expressions` equivalents where available |
+| ENG-NG-030 | lint | Local rule `studioquest/template-signal-reads-only` (allows zero-argument calls on component members, rejects calls with arguments and calls on other objects, allows output handlers); angular-eslint `conditional-complexity` |
 | ENG-NG-031 | lint | angular-eslint template accessibility rules |
 | ENG-NG-032 | lint | angular-eslint template `click-events-have-key-events`, `interactive-supports-focus` |
 | ENG-NG-051 | test, review | Zoneless component test and Playwright check; review |
@@ -235,20 +239,21 @@ Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-BE-010 | test | Contract tests |
 | ENG-BE-011 | test | Contract tests (US-WFC-003, US-TIER-002) |
 | ENG-BE-012 | test | Integration tests (US-TMR-011, US-TMR-014) |
-| ENG-BE-050 | review, ci | Code review; GitHub secret scanning with push protection |
+| ENG-BE-050 | review, ci | Code review; the secret scan (`tools/secret-scan`) |
 | ENG-BE-052 | review, test | Code review; log redaction unit test |
 | ENG-DOC-001 | review, ci | Terminology check in the documentation checker (`tools/docs-check`); code review |
 | ENG-DOC-006 | ci | `node tools/docs-check/check-docs.mjs` (run locally now, wired into `ci.yml` in roadmap phase 04) |
-| ENG-DOC-009 | ci, review | Secret scanning; code review |
+| ENG-DOC-009 | ci, review | The secret scan (`tools/secret-scan`); code review |
 | ENG-DOC-010 | ci | Link check in the documentation checker (`tools/docs-check`) |
-| ENG-GIT-001 | review, ci | Branch protection on `master`; convention on `staging` |
+| ENG-GIT-001 | review, ci | Convention, because GitHub Free has no branch protection for this private repository (ADR-0039); the pre-push hook in `.githooks` refuses pushes to `master` and `staging`; CI runs on every pull request |
 | ENG-GIT-010 | ci | PR title check in the CI workflow |
 | ENG-GIT-011 | ci | PR title check |
+| ENG-GIT-018 | ci | Branch name check in the `ci.yml` workflow (roadmap phase 04) |
 | ENG-GIT-021 | ci | Workflow configuration |
 | ENG-SEC-001 | test | Backend integration tests that bypass the UI (US-TIER-005) |
 | ENG-SEC-002 | test | Authorization matrix tests |
 | ENG-SEC-005 | review, test | Code review; storage inspection test |
-| ENG-SEC-010 | ci | GitHub secret scanning with push protection enabled on the repository |
+| ENG-SEC-010 | ci | `tools/secret-scan` in the `secrets` CI job and in the pre-push hook, because GitHub offers no secret scanning for this private repository (ADR-0039) |
 | ENG-SEC-013 | review, ci | Code review; workflow lint |
 | ENG-SEC-020 | ci | `npm audit --omit=dev --audit-level=high` |
 | ENG-SEC-021 | ci, review | `npm ci`; code review |
@@ -283,7 +288,7 @@ Rules listed: 108 (every rule carrying at least one of `lint`, `ci` or `test`).
 | ENG-TS-031 | lint | ESLint `no-restricted-exports` (`restrictDefaultExports`) |
 | ENG-TS-032 | lint | ESLint `@typescript-eslint/consistent-type-imports` |
 | ENG-TS-033 | lint | ESLint `@typescript-eslint/naming-convention` |
-| ENG-TS-042 | lint | ESLint `no-warning-comments` configured for `TODO` without a reference |
+| ENG-TS-042 | lint | ESLint `no-warning-comments` rejects `TODO` and `FIXME` comments. A referenced TODO needs an `eslint-disable-next-line no-warning-comments -- <issue>` comment, because the rule cannot read a reference |
 | ENG-TS-050 | ci | `prettier --check` |
 | ENG-TS-051 | ci | `.npmrc` with `save-exact=true`, `npm ci`, lockfile diff check |
 | ENG-TS-054 | ci | `npm ci` fails on the wrong Node version |

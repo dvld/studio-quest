@@ -1,6 +1,6 @@
 # ADR-0008: Adopt the staging and master branching model
 
-- Status: Accepted (the approving-review clause is amended by ADR-0015)
+- Status: Accepted (the approving-review clause is amended by ADR-0015, and the work branch prefixes by ADR-0028)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 00 and Phase 02 plan approvals

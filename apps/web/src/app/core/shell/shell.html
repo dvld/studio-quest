@@ -1,0 +1,80 @@
+<div
+  class="bg-surface-0 text-surface-900 dark:bg-surface-950 dark:text-surface-0 flex min-h-screen flex-col"
+>
+  <a
+    href="#main-content"
+    class="bg-primary text-primary-contrast sr-only rounded-md px-4 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20"
+    (click)="skipToMain($event)"
+  >
+    Skip to main content
+  </a>
+
+  <header
+    class="border-surface-200 dark:border-surface-700 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3"
+  >
+    <a routerLink="/" class="rounded-md" aria-label="StudioQuest, go to the dashboard">
+      <app-wordmark />
+    </a>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (!isOnline()) {
+      <span
+        class="border-surface-400 dark:border-surface-500 inline-flex min-h-8 items-center rounded-md border px-3 font-semibold"
+        data-testid="offline-badge"
+      >
+        Offline
+      </span>
+      } @if (updateAvailable()) {
+      <button
+        type="button"
+        class="bg-primary-700 text-surface-0 dark:bg-primary-300 dark:text-surface-950 inline-flex min-h-11 items-center rounded-md px-3 font-semibold"
+        (click)="applyUpdate()"
+      >
+        Reload to update
+      </button>
+      }
+      <button
+        type="button"
+        role="switch"
+        class="border-surface-300 dark:border-surface-600 inline-flex min-h-11 items-center gap-2 rounded-md border px-3"
+        [attr.aria-checked]="isDark()"
+        (click)="toggleTheme()"
+      >
+        <span>Dark mode</span>
+        @if (isDark()) {
+        <span class="font-semibold">On</span>
+        } @else {
+        <span class="font-semibold">Off</span>
+        }
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 flex-col md:flex-row">
+    <nav
+      aria-label="Main"
+      class="border-surface-200 dark:border-surface-700 border-b p-2 md:w-56 md:shrink-0 md:border-r md:border-b-0"
+    >
+      <ul class="m-0 flex list-none flex-wrap gap-1 p-0 md:flex-col">
+        @for (item of items; track item.id) {
+        <li>
+          <a
+            [routerLink]="item.link"
+            routerLinkActive="bg-surface-100 dark:bg-surface-800 font-semibold underline"
+            [routerLinkActiveOptions]="item.activeOptions"
+            ariaCurrentWhenActive="page"
+            class="flex min-h-11 items-center rounded-md px-3"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+        }
+      </ul>
+    </nav>
+
+    <main #main id="main-content" tabindex="-1" class="min-w-0 flex-1 p-4 md:p-8">
+      <router-outlet />
+    </main>
+  </div>
+
+  <app-notification-region />
+</div>

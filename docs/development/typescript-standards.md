@@ -20,7 +20,7 @@ Each rule has an ID, an enforcement tag and the tool or check that enforces it. 
 |---|---|---|---|
 | ENG-TS-010 | No `any`, explicit or implicit. Use `unknown` and narrow. | lint | ESLint `@typescript-eslint/no-explicit-any`, `no-unsafe-assignment`, `no-unsafe-call`, `no-unsafe-member-access`, `no-unsafe-return` |
 | ENG-TS-011 | No non-null assertions (`!`) and no `as` casts that widen or bypass checks. A cast is allowed only at a validated boundary, with a comment. | lint | ESLint `@typescript-eslint/no-non-null-assertion`, `no-unnecessary-type-assertion` |
-| ENG-TS-012 | Data from outside the type system (network, IndexedDB, local storage, `JSON.parse`) is `unknown` until validated. Validation lives in the adapter. The validation approach is chosen in an ADR, and no validation library is approved yet. | review | Code review and boundary tests |
+| ENG-TS-012 | Data from outside the type system (network, IndexedDB, local storage, `JSON.parse`) is `unknown` until validated. Validation lives in the adapter. Validation uses schemas from Valibot, wrapped by `parseUnknown` in `shared-kernel` ([ADR-0030](../adr/0030-valibot-for-boundary-validation.md)). | review | Code review and boundary tests |
 | ENG-TS-013 | Expected domain outcomes are returned as result types, not thrown. Exceptions are for programmer errors and unrecoverable states. A result type has a discriminated `ok` / `error` shape with a typed error code. | review | Code review, unit tests on error paths |
 | ENG-TS-014 | Unions of states or variants are discriminated unions. `switch` statements over them are exhaustive. | lint | ESLint `@typescript-eslint/switch-exhaustiveness-check` |
 | ENG-TS-015 | Prefer string-literal unions over `enum`. | lint | ESLint `no-restricted-syntax` (`TSEnumDeclaration`) |
@@ -54,7 +54,7 @@ Each rule has an ID, an enforcement tag and the tool or check that enforces it. 
 |---|---|---|---|
 | ENG-TS-040 | Public APIs of libraries have TSDoc. Comments explain why, not what. | review | Code review |
 | ENG-TS-041 | Code that implements a business rule cites its ID in a short comment or in the test name, for example `BR-REC-006`. | review | Code review, and the rule coverage check in tests |
-| ENG-TS-042 | No commented-out code. No `TODO` without an issue reference. | lint | ESLint `no-warning-comments` configured for `TODO` without a reference |
+| ENG-TS-042 | No commented-out code. No `TODO` without an issue reference. | lint | ESLint `no-warning-comments` rejects `TODO` and `FIXME` comments. A referenced TODO needs an `eslint-disable-next-line no-warning-comments -- <issue>` comment, because the rule cannot read a reference |
 
 ## Formatting and dependencies
 

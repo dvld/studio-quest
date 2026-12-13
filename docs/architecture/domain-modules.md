@@ -25,7 +25,7 @@ Each module lists the ports it defines, the ports it consumes, and the rules it 
 
 | Module | Ports defined | Ports consumed | Main rules implemented |
 |---|---|---|---|
-| `shared-kernel` | `Clock`, `IdGenerator`, `Logger`, `DataPortability` | none | BR-TMR-004 (time types), BR-DAT-003 |
+| `shared-kernel` | `Clock`, `IdGenerator`, `Logger`, `DataPortability` | none | BR-TMR-004 (time types), BR-DAT-003, BR-PRF-001 (`EngineerLevel` shared vocabulary, [ADR-0031](../adr/0031-source-only-workspace-libraries.md)) |
 | `identity` | `ProfileStore` | `Clock`, `IdGenerator`, `DataPortability` | BR-PRF-001 to BR-PRF-004, BR-DAT-001 to BR-DAT-004 |
 | `entitlements` | `EntitlementProvider`, `EntitlementConfigSource` | `Clock` | BR-ENT-001 to BR-ENT-012, BR-WFC-001, BR-CTP-001 to BR-CTP-006 |
 | `projects` | `ProjectStore` | `Clock`, `IdGenerator`, `EntitlementProvider` | BR-PRJ-001 to BR-PRJ-010 |

@@ -1,0 +1,17 @@
+{
+  "name": "@studioquest/amplify",
+  "version": "0.0.0",
+  "private": true,
+  "description": "StudioQuest backend definition for AWS Amplify Gen 2. Local code only until the backend roadmap phases.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "1.25.1",
+    "@aws-amplify/backend-cli": "1.10.0",
+    "aws-cdk-lib": "2.276.0",
+    "constructs": "10.8.1"
+  }
+}

@@ -4,7 +4,7 @@ Status: Phase 03 (roadmap phase), draft for approval. Terms are defined in the [
 
 This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-page application with PWA capabilities, framework-independent TypeScript domain libraries, a local IndexedDB store with a custom synchronization outbox, and an AWS Amplify Gen 2 backend (Cognito, AppSync / Amplify Data, DynamoDB, Lambda) in region us-east-2. `master` is production and `staging` is integration.
 
-**Nothing in this set has been implemented, installed, provisioned or deployed.** Items marked **Proposed** need validation or your approval. Items marked **Unverified** depend on facts that have not been tested.
+**Roadmap phase 04 built the repository foundation: the application shell, the ten libraries, the backend definition as local code, the tests and CI. No product feature is implemented, and nothing is provisioned or deployed.** The evidence for the compatibility risks is in [compatibility-validation.md](compatibility-validation.md). Items marked **Proposed** need validation or your approval. Items marked **Unverified** depend on facts that have not been tested.
 
 ## Reading order
 
@@ -27,6 +27,8 @@ This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-
 | [system-context-and-containers.md](system-context-and-containers.md) | System context, containers, trust boundary | Draft |
 | [domain-modules.md](domain-modules.md) | Modules, ports, dependency matrix, prohibited dependencies | Draft |
 | [frontend-architecture.md](frontend-architecture.md) | Angular layers, adapters, state, PWA | Draft |
+| [compatibility-validation.md](compatibility-validation.md) | Evidence for R-01, R-04 and R-05 and the IndexedDB adapter proof | Evidence (roadmap phase 04) |
+| [evidence/phase-04-compatibility-results.md](evidence/phase-04-compatibility-results.md) | Generated results of the compatibility run, with the commit tested and the browser builds | Evidence (generated) |
 | [backend-and-aws.md](backend-and-aws.md) | AWS services, write path, enforcement points, access patterns | Draft |
 | [environments-and-cost.md](environments-and-cost.md) | Environments, deployment boundaries, budgets | Draft |
 | [offline-and-sync.md](offline-and-sync.md) | Offline-first design and synchronization | Draft |

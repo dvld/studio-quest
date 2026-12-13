@@ -1,0 +1,23 @@
+# Markdown is checked by the documentation checker (tools/docs-check), which also
+# regenerates tables that Prettier would rewrite.
+*.md
+
+# Lockfile, dependencies and generated output
+package-lock.json
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+amplify_outputs*.json
+.amplify/
+
+# Steering and specs are documentation
+.kiro/
+# Generated, gitignored
+*.generated.ts
+# Generated evidence records (tools/evidence)
+docs/architecture/evidence/
+# Generated from tools/hosting/security-headers.mjs
+customHttp.yml

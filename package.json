@@ -1,0 +1,64 @@
+{
+  "name": "studioquest",
+  "version": "0.0.0",
+  "private": true,
+  "description": "StudioQuest: a DAW-independent audio engineering productivity application.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*",
+    "amplify"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs": "node tools/docs-check/check-docs.mjs",
+    "docs:write": "node tools/docs-check/check-docs.mjs --write",
+    "start": "npm run start -w @studioquest/web",
+    "build": "npm run build -w @studioquest/web",
+    "build:validation": "npm run build:validation -w @studioquest/web",
+    "lint": "eslint .",
+    "typecheck": "tsc -b && tsc -p tsconfig.node.json && tsc -p tests/e2e/tsconfig.json && tsc -p amplify/tsconfig.json",
+    "arch": "node tools/arch-check/check-architecture.mjs",
+    "test:libs": "vitest run --coverage",
+    "test:web": "npm run test -w @studioquest/web",
+    "test:tools": "node --test \"tools/*.test.mjs\" \"tools/*/*.test.mjs\"",
+    "test": "npm run test:libs && npm run test:web && npm run test:tools",
+    "verify": "npm run format:check && npm run docs && npm run lint && npm run typecheck && npm run arch && npm run test && npm run rules && npm run build && npm run build:validation && npm run check:css -- --require-build && npm run check:pwa -- --require-build && npm run check:compat && npm run check:amplify && npm run check:ci && npm run check:hosting && npm run check:secrets && npm run e2e",
+    "rules": "node tools/rule-coverage/check-rule-coverage.mjs",
+    "prelint": "node tools/write-runtime-config.mjs",
+    "check:css": "node tools/css-check/check-built-css.mjs",
+    "e2e": "playwright test -c tests/e2e",
+    "check:pwa": "node tools/pwa-check/check-pwa-config.mjs",
+    "check:compat": "node tools/compat-check/check-compat-sources.mjs",
+    "check:amplify": "node tools/amplify-check/check-amplify.mjs",
+    "check:ci": "node tools/ci-check/check-workflow.mjs",
+    "check:hosting": "node tools/hosting/check-hosting.mjs",
+    "check:secrets": "node tools/secret-scan/scan-secrets.mjs",
+    "hosting:write": "node tools/hosting/write-custom-http.mjs",
+    "evidence": "node tools/evidence/summarize-playwright.mjs"
+  },
+  "overrides": {
+    "minimatch": "11.0.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.1.0",
+    "angular-eslint": "22.6.0",
+    "eslint": "10.14.0",
+    "globals": "17.14.0",
+    "jsdom": "31.0.0",
+    "playwright-core": "1.65.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.5",
+    "vitest": "5.1.0"
+  }
+}

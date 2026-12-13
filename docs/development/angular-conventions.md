@@ -12,7 +12,7 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 |---|---|---|---|
 | ENG-NG-001 | All components, directives and pipes are standalone. No NgModules. | lint | angular-eslint `prefer-standalone` |
 | ENG-NG-002 | The application is zoneless: it uses `provideZonelessChangeDetection()` and does not import zone.js. Code never depends on zone-triggered change detection. | ci | Build check that fails if zone.js is imported, plus a zoneless smoke test |
-| ENG-NG-003 | Every component uses `ChangeDetectionStrategy.OnPush`. | lint | angular-eslint `prefer-on-push-component-change-detection` |
+| ENG-NG-003 | Every component uses `ChangeDetectionStrategy.OnPush`. OnPush is the default in Angular 22, so a component either leaves it implicit or states it, and never opts out with `Eager`. | lint | angular-eslint `prefer-on-push-component-change-detection` (reports opting out) |
 | ENG-NG-004 | Dependencies are injected with `inject()`, not constructor parameters. | lint | angular-eslint `prefer-inject` |
 | ENG-NG-005 | Component inputs, outputs and two-way bindings use the signal APIs (`input()`, `output()`, `model()`). | lint | angular-eslint `prefer-signals` |
 | ENG-NG-006 | Templates use built-in control flow (`@if`, `@for`, `@switch`). `@for` always has a `track` expression. | lint | angular-eslint template `prefer-control-flow` |
@@ -44,7 +44,7 @@ Each rule has an ID, an enforcement tag and a tool or check, defined in the cons
 
 | ID | Rule | Tag | Tool / verification |
 |---|---|---|---|
-| ENG-NG-030 | Templates contain no complex expressions and no function calls other than signal reads. Derived values are `computed()` in the component. | lint | angular-eslint template `no-call-expression` (signal reads allowed), `no-complex-expressions` equivalents where available |
+| ENG-NG-030 | Templates contain no complex expressions and no function calls other than signal reads. Derived values are `computed()` in the component. | lint | Local rule `studioquest/template-signal-reads-only` (allows zero-argument calls on component members, rejects calls with arguments and calls on other objects, allows output handlers); angular-eslint `conditional-complexity` |
 | ENG-NG-031 | Accessibility lint rules for templates are enabled as errors (alt text, labels, valid ARIA, keyboard events with click, no autofocus, and so on). | lint | angular-eslint template accessibility rules |
 | ENG-NG-032 | Interactive elements are real buttons, links and inputs. Click handlers on non-interactive elements are forbidden. | lint | angular-eslint template `click-events-have-key-events`, `interactive-supports-focus` |
 

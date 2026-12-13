@@ -1,0 +1,14 @@
+{
+  "name": "@studioquest/workflow-engine",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@studioquest/shared-kernel": "0.0.0"
+  }
+}
