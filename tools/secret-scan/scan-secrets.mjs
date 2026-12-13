@@ -107,7 +107,33 @@ export function scanTracked(root) {
  * Lines added by a set of commits, read from `git log -p`. Every commit is read, so a secret that a
  * later commit removed is still found: it would still be pushed in the history.
  */
-export function scanLog(root, revisionArgs) {
+/**
+ * Findings in history that were reviewed and are not credentials. Each entry allows only the
+ * named pattern ids in one file of one commit, and must give a reason. History cannot be changed,
+ * so without this a reviewed false positive would fail every later range that includes it.
+ */
+export function loadReviewed(root) {
+  const path = join(root, 'tools', 'secret-scan', 'reviewed-findings.json');
+  if (!existsSync(path)) return [];
+  const entries = JSON.parse(readFileSync(path, 'utf8'));
+  for (const entry of entries) {
+    const valid =
+      /^[0-9a-f]{12}$/.test(entry.commit ?? '') &&
+      typeof entry.file === 'string' &&
+      Array.isArray(entry.ids) &&
+      entry.ids.length > 0 &&
+      typeof entry.reason === 'string' &&
+      entry.reason.trim().length >= 20;
+    if (!valid) throw new Error(`reviewed-findings.json: invalid entry ${JSON.stringify(entry)}`);
+  }
+  return entries;
+}
+
+export function scanLog(root, revisionArgs, reviewed = loadReviewed(root)) {
+  const isReviewed = (commit, file, id) =>
+    reviewed.some(
+      (entry) => entry.commit === commit && entry.file === file && entry.ids.includes(id),
+    );
   const log = git(root, ['log', '-p', '--no-color', '--format=commit %H', ...revisionArgs, '--']);
   const findings = [];
   const paths = new Set();
@@ -120,7 +146,7 @@ export function scanLog(root, revisionArgs) {
       paths.add(file);
     } else if (raw.startsWith('+') && !raw.startsWith('+++')) {
       for (const finding of scanText(raw.slice(1), `${file} (commit ${commit})`)) {
-        findings.push({ ...finding, line: 0 });
+        if (!isReviewed(commit, file, finding.id)) findings.push({ ...finding, line: 0 });
       }
     }
   }

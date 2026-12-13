@@ -22,7 +22,7 @@ The owner keeps GitHub Free. The missing features are replaced as follows.
 ## Consequences
 - Nothing on GitHub stops a direct push to `master` or a merge with a failing check. The hook works only where it is enabled, and `git push --no-verify` skips it. The protection is the owner's discipline, helped by the hook and by CI.
 - The secret scan catches less than GitHub's scanner. It checks fixed shapes only, and a generic password or an unknown token format passes. A secret that was pushed must still be rotated.
-- The synthetic credential-shaped samples that the milestone M9 tests added are in the history. They are not credentials. The CI scan reads only the commits of a pull request, so they do not fail later pull requests, and the test files now build such samples at run time.
+- The synthetic credential-shaped samples that the milestone M9 tests added are in the history. They are not credentials, and the test files now build such samples at run time. History cannot be changed, and a range that includes that commit (the promotion of `staging` into `master`) would fail. They are recorded in `tools/secret-scan/reviewed-findings.json`, which allows only the named patterns in one file of one commit, each with a reason. A new entry is a reviewed change like any other, and must never be used for a real credential: a real one is rotated.
 - The scanner is one more tool to maintain, with its own tests.
 ## Alternatives considered
 - **GitHub Pro:** enforces branch protection and the required checks for a small monthly fee. Secret scanning is still not available. Declined by the owner for now.

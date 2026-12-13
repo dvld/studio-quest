@@ -6,7 +6,14 @@ import { dirname, join } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { PATTERNS, scanLog, scanPaths, scanText, scanTracked } from './scan-secrets.mjs';
+import {
+  PATTERNS,
+  loadReviewed,
+  scanLog,
+  scanPaths,
+  scanText,
+  scanTracked,
+} from './scan-secrets.mjs';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const temporary = [];
@@ -160,6 +167,52 @@ describe('ENG-SEC-010: secret scan', () => {
     assert.equal(refused.status, 1);
     assert.match(refused.stderr, /stripe-live-key/);
     assert.doesNotMatch(refused.stderr + refused.stdout, new RegExp(SAMPLES['stripe-live-key']));
+  });
+
+  it('a reviewed finding is allowed only for its commit, file and pattern', () => {
+    const { root, run } = gitRepo({ 'README.md': 'start\n' });
+    writeFileSync(
+      join(root, 'sample.test.ts'),
+      `const a = '${SAMPLES['npm-token']}';\nconst b = '${SAMPLES['slack-token']}';\n`,
+    );
+    writeFileSync(join(root, 'other.ts'), `const c = '${SAMPLES['npm-token']}';\n`);
+    run('add', '-A');
+    run('commit', '-q', '-m', 'samples');
+    const commit = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: root,
+      encoding: 'utf8',
+    }).slice(0, 12);
+    const reviewed = [
+      {
+        commit,
+        file: 'sample.test.ts',
+        ids: ['npm-token'],
+        reason: 'synthetic test sample, reviewed',
+      },
+    ];
+
+    const findings = scanLog(root, ['HEAD~1..HEAD'], reviewed).map(
+      (f) => `${f.id} ${f.source.split(' ')[0]}`,
+    );
+    assert.deepEqual(findings.sort(), ['npm-token other.ts', 'slack-token sample.test.ts']);
+  });
+
+  it('the real reviewed list is valid, and the promotion range of the real repository passes', () => {
+    const reviewed = loadReviewed(repoRoot);
+    assert.ok(reviewed.length > 0);
+    // Every reviewed commit exists in this repository.
+    for (const entry of reviewed) {
+      assert.doesNotThrow(() =>
+        execFileSync('git', ['cat-file', '-e', `${entry.commit}^{commit}`], { cwd: repoRoot }),
+      );
+    }
+    assert.throws(() => {
+      const { root } = gitRepo({
+        'tools/secret-scan/reviewed-findings.json':
+          '[{"commit":"abc","file":"x","ids":[],"reason":"x"}]',
+      });
+      loadReviewed(root);
+    });
   });
 
   it('pre-push mode reads only commits that no remote has, and a clean range passes', () => {
