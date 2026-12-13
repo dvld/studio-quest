@@ -8,7 +8,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Objective:** record the approved plan, decisions D-01 to D-05, time boxes and the heartbeat threshold.
 - **Files:** `.kiro/specs/phase-05-offline-spike/{requirements,design,tasks}.md`
 - **Tests:** the documentation checker passes and CI is green.
-- **Done when:** the owner confirms the time boxes and the heartbeat threshold and merges the pull request.
+- **Done when:** the owner confirms the time boxes and the heartbeat threshold and merges the pull request. Met: merged as #22, time boxes and threshold confirmed on 2026-12-13.
 
 ## Task M1: Spike 1, IndexedDB persistence
 
