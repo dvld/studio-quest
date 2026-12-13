@@ -87,7 +87,7 @@ describe('ENG-SEC-033: hosting drafts', () => {
     ]);
   });
 
-  it('ADR-0037: the deployment uses the proposed profile, which allows no inline script', () => {
+  it('ADR-0037: the deployment uses the accepted profile, which allows no inline script', () => {
     assert.equal(DEPLOY_PROFILE, 'P3');
     const policy = CSP_PROFILES[DEPLOY_PROFILE];
     assert.match(policy, /script-src 'self'(;|$)/);

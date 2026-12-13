@@ -38,7 +38,7 @@ export const CSP_PROFILES = {
 
 export const CSP_PROFILE_NAMES = Object.keys(CSP_PROFILES);
 
-/** The profile the deployed app uses. ADR-0037 proposes P3 and awaits the owner's decision. */
+/** The profile the deployed app uses (ADR-0037, accepted). */
 export const DEPLOY_PROFILE = 'P3';
 
 /**

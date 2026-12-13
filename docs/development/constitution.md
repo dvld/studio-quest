@@ -165,7 +165,7 @@ These are recorded here, and each is decided in the roadmap phase named.
 | 6 | Authentication settings: provisional (ADR-0019), Cognito capabilities and costs to be validated | Spike 2 |
 | 7 | Test support packages: jsdom and the V8 coverage provider (ADR-0031), axe for Playwright (ADR-0035), IndexedDB tested in real browsers (ADR-0036) | Closed |
 | 8 | Optional lint plugin for boundaries and file naming suffix convention: no plugin, ESLint rules and `tools/arch-check` instead (ADR-0031); Angular CLI file naming (ADR-0029) | Closed |
-| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22: verified, no exception (R-01 closed). PrimeNG zoneless and accessibility: verified with wrapper requirements (ADR-0036). CSP: evidence complete, profile proposed (ADR-0037) | Your decision on ADR-0037 |
+| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22: verified, no exception (R-01 closed). PrimeNG zoneless and accessibility: verified with wrapper requirements (ADR-0036). CSP: profile P3 accepted (ADR-0037); the deployed headers are checked at gate G2 | Closed |
 | 10 | Amplify Hosting Node 24 build image (R-02, gate G2), and a deployed Node 24 Lambda in us-east-2 (R-03, gate G3). The build specification is drafted to print the Node version | Gates G2 and G3 |
 | 11 | Dependency update automation (Dependabot or Renovate) | Deferred |
 | 12 | Revisiting single-account isolation before production launch (ADR-0025) | Roadmap phase 15 |
