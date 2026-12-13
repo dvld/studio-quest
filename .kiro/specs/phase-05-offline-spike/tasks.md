@@ -1,0 +1,55 @@
+# Phase 05 Offline Spike Tasks
+
+Status: approved plan. Each milestone stops for review. Spike code stays on `spike/*` branches and is never merged. Findings are merged through pull requests squashed into `staging`. Commands run on Node 24.22.3.
+
+## Task M0: Spec
+
+- **Branch:** `feature/phase-05-m0-spec`
+- **Objective:** record the approved plan, decisions D-01 to D-05, time boxes and the heartbeat threshold.
+- **Files:** `.kiro/specs/phase-05-offline-spike/{requirements,design,tasks}.md`
+- **Tests:** the documentation checker passes and CI is green.
+- **Done when:** the owner confirms the time boxes and the heartbeat threshold and merges the pull request.
+
+## Task M1: Spike 1, IndexedDB persistence
+
+- **Branch:** `spike/phase-05-s1-indexeddb`, findings on `chore/phase-05-s1-findings`
+- **Objective:** answer the ten technical questions in `spike-1-indexeddb-persistence.md`.
+- **Covers (evidence):** BR-SYN-001, BR-SYN-002, BR-SYN-006, BR-TMR-006, BR-TMR-007
+- **Tests:** the spike's acceptance criteria, in Chromium, Firefox and WebKit, with the Web Locks API disabled for the lease tests.
+- **Done when:** the findings document, the browser matrix and updates to `offline-and-sync.md`, ADR-0017, ADR-0022 and the risk register are merged.
+
+## Task M2: Spike 3, interrupted timer recovery
+
+- **Branch:** `spike/phase-05-s3-timer`, findings on `chore/phase-05-s3-findings`
+- **Objective:** answer the fourteen technical questions in `spike-3-timer-recovery.md`.
+- **Covers (evidence):** BR-TMR-001 to BR-TMR-016
+- **Tests:** at least 500 generated event and interruption sequences and at least 200 generated adjustment sequences (`fast-check`, fixed seeds), boundary cases at the recovery trigger, and heartbeat and sleep measurements in three browsers.
+- **Done when:** the findings, the timer state machine, the failure table, the scenario catalog and updates to `timer-reliability.md`, ADR-0009, ADR-0010 and R-13 and R-20 are merged.
+
+## Task M3: Gate G3 request
+
+- **Branch:** `chore/phase-05-g3-request`
+- **Objective:** a written gate G3 request as described in `design.md`, plus the review of the ADR-0038 audit findings.
+- **Done when:** the owner approves or changes the request. No AWS change happens in this task.
+
+## Task M4: Spike 2, AppSync synchronization
+
+- **Branch:** `spike/phase-05-s2-appsync`, findings on `chore/phase-05-s2-findings`
+- **Precondition:** gate G3 approved, the StudioQuest budget exists.
+- **Objective:** answer the eleven technical questions in `spike-2-appsync-synchronization.md`.
+- **Covers (evidence):** BR-SYN-003, BR-SYN-004, BR-SYN-008, BR-CNF-001, BR-ENT-001, BR-ENT-004, BR-ENT-012, BR-TMR-001
+- **Done when:** the findings, the write path design, the typed error mapping, the idempotency retention policy, the cost estimate, the teardown record and updates to `backend-and-aws.md`, `offline-and-sync.md`, ADR-0019, ADR-0023, ADR-0025 and R-03, R-12 and R-19 are merged.
+
+## Task M5: Spike 4, conflict detection and resolution
+
+- **Branch:** `spike/phase-05-s4-conflicts`, findings on `chore/phase-05-s4-findings`
+- **Objective:** answer the twelve technical questions in `spike-4-conflict-detection-and-resolution.md`. The client half can start after M1 with a fake server. The server half runs on the M4 sandbox inside its time box.
+- **Covers (evidence):** BR-CNF-001 to BR-CNF-010, BR-TMR-016
+- **Tests:** at least 200 randomized two-device edit sequences and 100 adjustment sequences against an oracle, an automated accessibility check and a manual keyboard pass of the compare view.
+- **Done when:** the findings, the conflict table, the resolution design, the safe-merge class recommendations (none enabled without approval) and updates to `offline-and-sync.md`, ADR-0022 and R-14 are merged.
+
+## Task M6: Close-out
+
+- **Branch:** `chore/phase-05-close-out`
+- **Objective:** confirm the sandbox teardown and actual cost, update `docs/architecture/spikes/README.md` with the results, and record the close-out here.
+- **Done when:** every spike has a recommendation, any "stop" was escalated, and the documentation checker and CI pass.
