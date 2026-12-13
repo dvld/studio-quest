@@ -118,6 +118,7 @@ Tier limits and entitlement values are product decisions recorded in [tiers.md](
 | [architecture-rules.md](architecture-rules.md) | Layout, dependency direction, ports and adapters, extension points, enforcement plan |
 | [backend-standards.md](backend-standards.md) | Amplify backend, DynamoDB, enforcement points, environments, Lambda runtime, cost, checklist |
 | [environments.md](environments.md) | Developer sandbox, staging and production: conventions, secrets, generated files, gates |
+| [enforcement-status.md](enforcement-status.md) | How each automated rule is enforced at the end of roadmap phase 04: Active, Validation, Harness, Convention or Later |
 | [repository-settings.md](repository-settings.md) | GitHub settings for gate G4: required checks, merge, Actions and security settings, with commands |
 | [testing-standards.md](testing-standards.md) | Test categories, tools, required scenarios for the six priority areas, journeys |
 | [security-standards.md](security-standards.md) | Authorization, secrets, supply chain, browser security, local data, isolation, checklist |
@@ -159,13 +160,13 @@ These are recorded here, and each is decided in the roadmap phase named.
 | 1 | Required approving review on `master`: removed (ADR-0015). Revisit if a second maintainer joins. | Closed |
 | 2 | Allowed-dependency matrix between libraries: approved (ADR-0016) | Closed |
 | 3 | IndexedDB adapter placement: `apps/web` core adapters (ADR-0017), revisit after Spike 1 | Spike 1 |
-| 4 | Input validation approach: schemas as the single source of truth (ADR-0018), package chosen in roadmap phase 04 | Roadmap phase 04 |
+| 4 | Input validation approach: schemas as the single source of truth (ADR-0018), with Valibot (ADR-0030) | Closed |
 | 5 | Local data policy on sign-out and encryption: decided (ADR-0020, ADR-0021). Retention limits per browser profile are Proposed, and encryption is reassessed before public launch | Roadmap phase 15 |
 | 6 | Authentication settings: provisional (ADR-0019), Cognito capabilities and costs to be validated | Spike 2 |
-| 7 | Test support packages: DOM environment, coverage provider, IndexedDB test strategy, accessibility engine for Playwright (deferred to roadmap phase 04 by the owner) | Roadmap phase 04 |
-| 8 | Optional lint plugin for boundaries and file naming suffix convention | Roadmap phase 04 |
-| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22, PrimeNG zoneless and accessibility verification, CSP compatibility | Roadmap phase 04 |
-| 10 | Amplify Hosting Node 24 build image, and a deployed Node 24 Lambda in us-east-2 | Roadmap phases 04 and 15 |
+| 7 | Test support packages: jsdom and the V8 coverage provider (ADR-0031), axe for Playwright (ADR-0035), IndexedDB tested in real browsers (ADR-0036) | Closed |
+| 8 | Optional lint plugin for boundaries and file naming suffix convention: no plugin, ESLint rules and `tools/arch-check` instead (ADR-0031); Angular CLI file naming (ADR-0029) | Closed |
+| 9 | Strict TypeScript flags with Angular 22 and PrimeNG 22: verified, no exception (R-01 closed). PrimeNG zoneless and accessibility: verified with wrapper requirements (ADR-0036). CSP: evidence complete, profile proposed (ADR-0037) | Your decision on ADR-0037 |
+| 10 | Amplify Hosting Node 24 build image (R-02, gate G2), and a deployed Node 24 Lambda in us-east-2 (R-03, gate G3). The build specification is drafted to print the Node version | Gates G2 and G3 |
 | 11 | Dependency update automation (Dependabot or Renovate) | Deferred |
 | 12 | Revisiting single-account isolation before production launch (ADR-0025) | Roadmap phase 15 |
 | 13 | Changes to approved rules PC-01 to PC-04: approved and applied (ADR-0027 for time corrections) | Closed |
@@ -173,6 +174,7 @@ These are recorded here, and each is decided in the roadmap phase named.
 The full register of risks and carried-forward items is [docs/architecture/risk-register.md](../architecture/risk-register.md).
 
 ## Enforcement backlog
+How each of these rules is enforced today is in [enforcement-status.md](enforcement-status.md).
 
 This table lists every rule tagged `lint`, `ci` or `test`, with the tool or check that must be built. Roadmap phase 04 implements the cross-cutting checks. Checks tied to code that does not exist yet are built in the roadmap phase that creates that code. The table is generated. Regenerate it with `node tools/docs-check/check-docs.mjs --write`.
 

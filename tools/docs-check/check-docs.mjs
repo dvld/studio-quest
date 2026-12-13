@@ -467,6 +467,50 @@ function checkEngineering() {
   }
 }
 
+// docs/development/enforcement-status.md lists every rule with an automated tag exactly once, with
+// its current tags, a defined status and a description, and a counts line that matches the table.
+const ENFORCEMENT_STATUSES = ['Active', 'Validation', 'Harness', 'Convention', 'Later'];
+
+function checkEnforcementStatus() {
+  const rel = 'docs/development/enforcement-status.md';
+  if (!exists(rel)) return;
+  const text = read(rel);
+  const listed = new Map();
+  text.split('\n').forEach((line, i) => {
+    if (!/^\| ENG-[A-Z0-9]+-\d{3} \|/.test(line)) return;
+    const c = cells(line);
+    if (c.length !== 4) {
+      err('engineering', `${rel}:${i + 1} expected 4 columns, found ${c.length}`);
+      return;
+    }
+    const [id, tag, status, how] = c;
+    if (listed.has(id)) err('engineering', `${rel} lists ${id} twice`);
+    listed.set(id, status);
+    const rule = ENG.get(id);
+    if (!rule) return;
+    if (!rule.tags.some((t) => AUTOMATED.has(t)))
+      err('engineering', `${rel} lists ${id}, which has no automated tag`);
+    if (csv(tag).join(',') !== rule.tags.join(','))
+      err(
+        'engineering',
+        `${rel}: ${id} tag '${tag}' differs from the rule ('${rule.tags.join(', ')}')`,
+      );
+    if (!ENFORCEMENT_STATUSES.includes(status))
+      err('engineering', `${rel}: ${id} has unknown status '${status}'`);
+    if (!how) err('engineering', `${rel}: ${id} does not say how it is enforced`);
+  });
+  for (const r of ENG.values()) {
+    if (r.tags.some((t) => AUTOMATED.has(t)) && !listed.has(r.id))
+      err('engineering', `${rel} does not list ${r.id}`);
+  }
+  const counts = ENFORCEMENT_STATUSES.map(
+    (s) => `${s} ${[...listed.values()].filter((v) => v === s).length}`,
+  ).join(', ');
+  const expected = `Counts: ${counts}. Total ${listed.size}.`;
+  if (!text.includes(expected))
+    err('engineering', `${rel}: the counts line must read "${expected}"`);
+}
+
 function checkAdrs() {
   const dir = join(ROOT, P.adr);
   const files = readdirSync(dir)
@@ -1016,6 +1060,7 @@ checkStories();
 checkDependencies();
 checkTerminology();
 checkEngineering();
+checkEnforcementStatus();
 checkAdrs();
 checkArchitecture();
 checkLinks();
