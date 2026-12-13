@@ -130,7 +130,7 @@ Evidence for the final acceptance checklist in `design.md`, recorded in mileston
 | 2 | The approved structure exists | Met | Ten libraries in `libs/`, `apps/web`, `amplify`, `tests/e2e`, `tools`, `.github/workflows`; `tools/arch-check` fails on an unknown or missing library |
 | 3 | Library boundaries are enforced and negative fixtures prove violations fail | Met | `tools/arch-check` with 24 tests on violating temporary repositories; ESLint fixtures in `tools/lint-fixtures` (M3, M4) |
 | 4 | Tailwind 4 and PrimeNG 22 work together, with any workaround documented | Met | One layer order checked in source, build and browser (`tools/css-check`, `tests/e2e/styles.spec.ts`); workarounds and wrapper requirements in ADR-0032 and ADR-0036 |
-| 5 | Zoneless behavior is verified in three browsers | Met | Compatibility suite in Chromium, Firefox and WebKit, 441 passed and 3 skipped (`docs/architecture/evidence/phase-04-compatibility-results.md`); Chromium in CI on every pull request. The three-browser CI run (`compat`) can start only after promotion |
+| 5 | Zoneless behavior is verified in three browsers | Met | Compatibility suite in Chromium, Firefox and WebKit in CI, [run 49066823433](https://github.com/dvld/studio-quest/actions/runs/49066823433) on `master`: 447 passed, none skipped (`docs/architecture/evidence/phase-04-compatibility-results.md`); Chromium on every pull request |
 | 6 | Strict TypeScript checks pass in every project, with any exception recorded by ADR | Met | `npm run typecheck` and `tools/compat-check`; no exception was needed (R-01 closed) |
 | 7 | ESLint and Prettier pass | Met | `lint` and `format` jobs green in CI |
 | 8 | Vitest passes for all libraries and the application, with coverage thresholds met | Met | `unit` job green; 90 percent per-library thresholds, proven to fail when raised (M3) |
@@ -144,8 +144,9 @@ Evidence for the final acceptance checklist in `design.md`, recorded in mileston
 | 16 | No unapproved package is installed and no AWS resource was created or changed | Met | Every direct dependency matches the package table in `design.md`. Recorded deviations: `playwright-core` pinned at the root to keep one copy (ADR-0035), the Amplify packages as development dependencies (ADR-0038), the `minimatch` override (ADR-0033). No AWS command was run |
 | 17 | The risk register, decision register and ADRs are updated | Met | R-23, R-63, R-66 and R-67 closed, R-26 updated; decision register D3 and D13 updated; ADR-0029 to ADR-0039 written |
 
+After the promotion, the three-browser CI run was started on `master` and passed ([run 49066823433](https://github.com/dvld/studio-quest/actions/runs/49066823433)). Its record replaced the local one in `docs/architecture/evidence`.
+
 Not done in roadmap phase 04, by design or by decision:
 
 - Gate G2 (the frontend hosting app) and gate G3 (the developer sandbox and the Node 24 Lambda) were not run. They need separate approval.
 - ADR-0037, the content security policy profile, awaits your decision.
-- The three-browser CI run and its link in the compatibility evidence, because GitHub starts a manually triggered workflow only from the default branch, which is `master`.

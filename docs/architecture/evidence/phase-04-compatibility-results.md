@@ -2,10 +2,10 @@
 
 ## Environment
 
-- Commit tested: `44476b806a6f32cdaba199eebaf41d17b9e8c384` (with uncommitted changes)
-- Run date: 2026-11-14
-- Run reference: local run, no CI link yet
-- Operating system: darwin 24.6.0 arm64
+- Commit tested: `ddcaba4fc3ac4cf8a0bf0df95d6d8f060fbe39a7`
+- Run date: 2026-12-13
+- Run reference: https://github.com/dvld/studio-quest/actions/runs/49066823433
+- Operating system: linux 7.0.0-1018-aws x64
 - Node.js: v24.22.3
 - Playwright: 1.65.0
 - chromium: chromium 158.0.8127.18
@@ -21,8 +21,8 @@
 | Dialog, drawer, menus, confirm dialog, toast (R-04) | 30/30 pass | 30/30 pass | 30/30 pass |
 | IndexedDB adapter and account isolation | 30/30 pass | 30/30 pass | 30/30 pass |
 | Content security policy profiles (R-05) | 8/8 pass | 8/8 pass | 8/8 pass |
-| Product shell: smoke | 10/10 pass | 10/10 pass | 10/10 pass |
-| Product shell: accessibility and keyboard | 18/18 pass | 18/18 pass | 15/15 pass, 3 skipped |
+| Product shell: smoke | 11/11 pass | 11/11 pass | 11/11 pass |
+| Product shell: accessibility and keyboard | 18/18 pass | 18/18 pass | 18/18 pass |
 | Product shell: service worker | 4/4 pass | 4/4 pass | 4/4 pass |
 | Product shell: cascade layers | 3/3 pass | 3/3 pass | 3/3 pass |
 
@@ -44,10 +44,4 @@ Counts are test runs. The validation cases run under content security policy pro
 | webkit P1 | 288 {"style-src-elem":288} |
 | webkit P2 | 0 {} |
 | webkit P3 | 0 {} |
-
-## Skipped cases
-
-- webkit: a11y.spec.ts, ENG-A11Y-002: keyboard operation › the tab order is the skip link, the logo link, the theme switch, then the navigation
-- webkit: a11y.spec.ts, ENG-A11Y-002: keyboard operation › the skip link is visible when focused and moves focus to main without changing the route
-- webkit: a11y.spec.ts, ENG-A11Y-002: keyboard operation › WCAG 2.4.7: a focused control has a visible focus indicator
 

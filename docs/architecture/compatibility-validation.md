@@ -8,7 +8,7 @@ This document records the evidence for risks R-01, R-04 and R-05 in the [risk re
 
 A risk is Verified only when an automated test or a recorded build produced the result in a named environment, with the commit SHA and a CI run or log reference. Package metadata, documentation and "it compiles" never count. The generated record is [phase-04-compatibility-results.md](evidence/phase-04-compatibility-results.md), with the full per-case data in [phase-04-compatibility-results.json](evidence/phase-04-compatibility-results.json). It names the commit tested, the operating system, Node.js, Playwright and the exact build of each browser.
 
-The record in the repository comes from a local run. The CI run link is added when the cross-browser job (`compat` in `ci.yml`) has been started by hand. Until then the CI reference is missing, and the dispositions below say so.
+The record in the repository comes from the cross-browser CI job (`compat` in `ci.yml`), [run 49066823433](https://github.com/dvld/studio-quest/actions/runs/49066823433), on Linux, against commit `ddcaba4` on `master` from a clean tree. 447 runs passed, none failed and none were skipped. The earlier local run on macOS (commit `44476b8`, 441 passed and 3 skipped) gave the same dispositions.
 
 ## What was built
 
@@ -96,10 +96,9 @@ The evidence above was produced on a machine that had the PrimeNG license key. I
 ## What this does not show
 
 - **Components not listed above.** Each needs the same verification before first use (ENG-NG-051). Date pickers, multi-selects, trees, file upload, the editor and the charts were not tested.
-- **Real devices.** The browsers are the ones Playwright ships, on one macOS machine. Safari on a Mac or iPhone, Windows, and Android Chrome were not run. WebKit on Linux runs in the CI job.
-- **The CI reference.** See the evidence standard above.
+- **Real devices.** The browsers are the ones Playwright ships, on one macOS machine and on the Linux CI runner. Safari on a Mac or iPhone, Windows, and Android Chrome were not run.
 - **The deployed headers.** The suite sends the CSP from a test server. The real headers come from Amplify Hosting in a later milestone, and the suite should run against them then.
-- **Three skipped tests.** The WebKit run on macOS skips three keyboard tests, because Safari on a Mac does not Tab to links and buttons unless a system setting is on. They run in WebKit on Linux and in the other two browsers.
+- **WebKit keyboard tests on macOS.** Three keyboard tests are skipped in WebKit on macOS, because Safari on a Mac does not Tab to links and buttons unless a system setting is on. They passed in WebKit on Linux in the CI run.
 - **Firefox and reconnection.** In Playwright's Firefox, a page that loaded while offline sees `navigator.onLine` return to true without an `online` event. The app listens for the event, as the specification describes, so reconnection is tested in a document that stayed open.
 - **Screen readers and WCAG 2.2 AA.** Axe finds part of the problems. Manual testing with assistive technology and expert review are still needed.
 - **Reduced motion for PrimeNG overlays.** The product shell honors it. PrimeNG overlay animations were not tested against `prefers-reduced-motion`. That is open for the wrapper work (ENG-A11Y-009).
