@@ -6,10 +6,13 @@ Full rules: `docs/development/architecture-rules.md`.
 apps/web/             Angular application: core/ (services, adapters), shared/, features/<feature>/
 libs/<module>/        Pure TypeScript domain libraries, package name @studioquest/<module>
 amplify/              Amplify Gen 2 backend
-tools/docs-check/     Dependency-free documentation checker (run with node, no install needed)
+tests/e2e/            Playwright end-to-end, accessibility and compatibility tests (validation/ for the compatibility suite)
+tools/                Dependency-free checks run with node: docs-check, arch-check, rule-coverage, lint-fixtures,
+                      eslint-rules, css-check, pwa-check, compat-check, amplify-check, ci-check, hosting, secret-scan, evidence
+.githooks/            Opt-in pre-push hook: no pushes to master or staging, secret scan (ADR-0039)
 docs/product/         Product definition (glossary, vision, personas, features, rules, stories, tiers, MVP, traceability)
 docs/development/     Engineering constitution and standards
-docs/architecture/    System and data model documents (later roadmap phases)
+docs/architecture/    System and data model documents, compatibility evidence (evidence/)
 docs/adr/             Architectural decision records
 .kiro/steering/       Steering files
 .kiro/specs/          Feature specs (requirements, design, tasks)

@@ -1,0 +1,8 @@
+[
+  {
+    "commit": "021a8a721576",
+    "file": "tools/amplify-check/check-amplify.test.mjs",
+    "ids": ["aws-access-key-id", "private-key"],
+    "reason": "Synthetic samples in a test of tools/amplify-check (milestone M9), not credentials. The file now builds them at run time. Reviewed 2026-11-15, ADR-0039."
+  }
+]
