@@ -42,7 +42,7 @@ npm run evidence
 |---|---|---|
 | R-01 strict TypeScript flags | Verified. Closed | Every ENG-TS-001 flag and Angular strict templates are effective in the application, the validation build, the application tests, the end-to-end tests and all ten libraries. Both production builds pass. No source uses `any`, `ts-ignore`, `ts-expect-error` or `ts-nocheck`. `tools/compat-check` proves each of those, and fails if one changes. No flag needed an exception, so no ADR for an exception was written |
 | R-04 PrimeNG zoneless | Verified for the tested components. Mitigated, with the wrapper requirements in ADR-0036 | All cases below pass in Chromium, Firefox and WebKit with no `Zone`, no zone script, no console error, no manual change detection. The defects found are accessibility and typing gaps that the wrappers close |
-| R-05 PrimeNG styles and CSP | Profile P3 accepted (ADR-0037). Mitigated until the deployed headers are checked at gate G2 | The strict profile P1 fails with 288 violations, all inline style elements. P2 and P3 report zero in all three browsers. P3 is proposed |
+| R-05 PrimeNG styles and CSP | Profile P3 accepted (ADR-0037). Closed after gate G2 confirmed the deployed headers (2026-12-13) | The strict profile P1 fails with 288 violations, all inline style elements. P2 and P3 report zero in all three browsers. P3 is accepted. At gate G2 the deployed sites served P3 with no violations on a licensed build |
 
 ## Component cases (R-04)
 
