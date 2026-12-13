@@ -1,5 +1,5 @@
-# Amplify Hosting build specification. DRAFT: not used until the Amplify Hosting app is created
-# (gate G2, which needs its own go-ahead).
+# Amplify Hosting build specification, used by the Amplify Hosting app d199bz533jaa70
+# (gate G2, verified 2026-12-13).
 #
 # Frontend only. There is no backend section, so a build creates no Cognito user pool, AppSync API
 # or DynamoDB table. The backend in amplify/ is deployed later, after gate G3.

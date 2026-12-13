@@ -148,4 +148,4 @@ After the promotion, the three-browser CI run was started on `master` and passed
 
 Not done in roadmap phase 04, by design or by decision:
 
-- Gate G2 (the frontend hosting app) and gate G3 (the developer sandbox and the Node 24 Lambda) were not run. They need separate approval.
+- Gate G2 (the frontend hosting app) and gate G3 (the developer sandbox and the Node 24 Lambda) were not run during this roadmap phase. Gate G2 was verified afterwards, on 2026-12-13: R-02 and R-05 are Closed (see `docs/development/environments.md`). Gate G3 belongs to roadmap phase 05.

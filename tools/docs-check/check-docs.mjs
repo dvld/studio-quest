@@ -725,6 +725,8 @@ function checkArchitecture() {
     if (!c[5]) err('architecture', `${c[0]} has no mitigation`);
   });
   // R-02 and R-03 need a deployed environment, so they stay Unverified until that test is run.
+  // R-02 was run at gate G2: it may leave Unverified only when the row links to the deployed
+  // evidence in environments.md and that section exists. R-03 waits for a deployed Lambda.
   // R-01, R-04 and R-05 are tested by the compatibility validation, so they may leave Unverified
   // only when the evidence document and the recorded results exist and the row links to them.
   const evidenceFiles = [
@@ -739,7 +741,18 @@ function checkArchitecture() {
     }
     const unverified = row.trim().endsWith('| Unverified |');
     if (unverified) continue;
-    if (id === 'R-02' || id === 'R-03') {
+    if (id === 'R-02') {
+      const envText = exists('docs/development/environments.md')
+        ? read('docs/development/environments.md')
+        : '';
+      if (!row.includes('development/environments.md') || !envText.includes('Verified at gate G2'))
+        err(
+          'architecture',
+          'R-02 is marked tested but does not link to the gate G2 evidence in environments.md',
+        );
+      continue;
+    }
+    if (id === 'R-03') {
       err('architecture', `${id} needs a deployed test and must stay Unverified until it is run`);
       continue;
     }
