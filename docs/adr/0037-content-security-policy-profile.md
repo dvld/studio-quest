@@ -1,5 +1,5 @@
 # ADR-0037: Serve a content security policy that allows inline style elements and no inline scripts
-- Status: Proposed. This changes a security setting, so it needs the project owner's approval (decision D-11).
+- Status: Accepted. Approved by the project owner on 2026-12-13 (decision D-11).
 - Date: 2026-11-14
 - Deciders: Project owner
 - Source: Phase 04 plan approval, decision D-11, milestone M8
@@ -15,8 +15,8 @@ The validation suite was run against the production build served with four heade
 | P3 | `script-src 'self'; style-src 'self'; style-src-elem 'self' 'unsafe-inline'` | 0 |
 
 The whole product application, with the service worker, was also run under P3 with no violation and no console error. The Angular build setting `inlineCritical: false` is needed. With it on, Angular inlines a `<style>` block and a script into `index.html`.
-## Decision (proposed)
-Use profile **P3** as the content security policy of the deployed application:
+## Decision
+Use profile **P3** as the content security policy of the deployed application. It was confirmed in all three browsers in CI ([run 49066823433](https://github.com/dvld/studio-quest/actions/runs/49066823433)):
 - `script-src 'self'`. No inline script and no `unsafe-eval`. This is the part that stops script injection, and the suite shows it costs nothing.
 - `style-src 'self'` with `style-src-elem 'self' 'unsafe-inline'`. Inline style **elements** are allowed, because PrimeNG and Angular create them. Inline style **attributes** in markup stay blocked.
 - The directives listed above, plus the other standard security headers of ENG-SEC-033.

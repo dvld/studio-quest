@@ -139,7 +139,7 @@ Evidence for the final acceptance checklist in `design.md`, recorded in mileston
 | 11 | CI passes on a pull request with no AWS credentials, and the required check names are final | Met | Twelve checks, listed in `docs/development/repository-settings.md`; `tools/ci-check` refuses AWS credentials and renamed jobs. GitHub Free cannot enforce them, so they gate merging by convention (ADR-0039) |
 | 12 | The documentation checker, traceability validation and architecture checks pass | Met | `docs` and `architecture` jobs green in CI |
 | 13 | Environment and secret-management conventions are documented | Met | `docs/development/environments.md`, `docs/development/repository-settings.md`, ADR-0039 |
-| 14 | R-01, R-04 and R-05 have evidence-backed dispositions; R-02 and R-03 per gates | Met, R-05 awaits a decision | R-01 Closed, R-04 Mitigated, R-05 Open with evidence and ADR-0037 proposed. R-02 and R-03 Unverified: gates G2 and G3 were not run |
+| 14 | R-01, R-04 and R-05 have evidence-backed dispositions; R-02 and R-03 per gates | Met | R-01 Closed, R-04 Mitigated, R-05 Mitigated with profile P3 accepted (ADR-0037, decided after the close-out). R-02 and R-03 Unverified: gates G2 and G3 were not run |
 | 15 | `docs/development/enforcement-status.md` classifies all 109 automated rules | Met | Active 56, Validation 1, Harness 18, Convention 1, Later 33; the documentation checker fails if a rule is missing or miscounted |
 | 16 | No unapproved package is installed and no AWS resource was created or changed | Met | Every direct dependency matches the package table in `design.md`. Recorded deviations: `playwright-core` pinned at the root to keep one copy (ADR-0035), the Amplify packages as development dependencies (ADR-0038), the `minimatch` override (ADR-0033). No AWS command was run |
 | 17 | The risk register, decision register and ADRs are updated | Met | R-23, R-63, R-66 and R-67 closed, R-26 updated; decision register D3 and D13 updated; ADR-0029 to ADR-0039 written |
@@ -149,4 +149,3 @@ After the promotion, the three-browser CI run was started on `master` and passed
 Not done in roadmap phase 04, by design or by decision:
 
 - Gate G2 (the frontend hosting app) and gate G3 (the developer sandbox and the Node 24 Lambda) were not run. They need separate approval.
-- ADR-0037, the content security policy profile, awaits your decision.

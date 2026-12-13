@@ -33,7 +33,6 @@ Changes to approved rules that follow from these decisions are in [proposed-rule
 | Decision | Roadmap phase |
 |---|---|
 | Service worker update flow against a real second build (D13 stays provisional until then) | When the first deployed update ships |
-| Content security policy profile ([ADR-0037](../adr/0037-content-security-policy-profile.md), proposed) | Your decision |
 | DynamoDB keys, Amplify Data schema, heartbeat interval, discrepancy limit, retention behavior | 06 |
 | Which safe-merge classes, if any, to enable | After Spike 4, with your approval |
 | Introducing roll-ups | When measured performance or usage justifies it, by ADR |

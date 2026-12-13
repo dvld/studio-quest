@@ -25,7 +25,7 @@ export function renderCustomHttp(profile = DEPLOY_PROFILE) {
     '# Do not edit by hand. Regenerate with: node tools/hosting/write-custom-http.mjs',
     '#',
     '# DRAFT. Not used until the Amplify Hosting app exists (gate G2). The content security',
-    `# policy is profile ${profile}, which ADR-0037 proposes. It awaits the owner's decision.`,
+    `# policy is profile ${profile} (ADR-0037, accepted).`,
     'applications:',
     `  - appRoot: ${APP_ROOT}`,
     '    customHeaders:',
