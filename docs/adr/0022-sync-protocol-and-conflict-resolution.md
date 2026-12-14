@@ -11,7 +11,7 @@ Offline-first synchronization must detect conflicts reliably, never overwrite si
 
 ## Decision
 
-**Operations.** Changes are recorded as command-style operations (for example `note.edit`, `task.complete`, `workflow.reorder`) in a durable outbox. Each has an operation ID that is its idempotency key, a base version, and a versioned payload schema.
+**Operations.** Changes are recorded as command-style operations (for example `note.edit`, `task.complete`, `workflow.reorder`) in a durable outbox. Since Spike 1, an entity's pending operations are stored in the entity's own record, and the outbox is read through an index over those records (ADR-0040). Each has an operation ID that is its idempotency key, a base version, and a versioned payload schema.
 
 **Versions.** Each mutable entity has one version. An operation states the version it was based on. The backend rejects a stale operation with `STALE_VERSION`, which creates a conflict record. Entities are:
 - Project notes: whole-note detection. Both versions are preserved, and the engineer compares, chooses or manually merges.
@@ -21,7 +21,7 @@ Offline-first synchronization must detect conflicts reliably, never overwrite si
 - Template definitions: immutable and versioned, so they cannot conflict.
 - Analytics: derived from source records, so they are recalculated and never conflict.
 
-**Multi-tab coordination.** Coordination uses BroadcastChannel messaging and lease records in IndexedDB with epoch (fencing) tokens, validated inside the transaction that performs a write. A sync leader and a timer owner are leases. The Web Locks API may be used as an optimization but is **not required**, and the design does not depend exclusively on its support.
+**Multi-tab coordination.** Coordination uses BroadcastChannel messaging and lease records in IndexedDB with epoch (fencing) tokens, validated inside the transaction that performs a write. A sync leader and a timer owner are leases. The Web Locks API may be used as an optimization but is **not required**, and the design does not depend exclusively on its support. Spike 1 verified fencing without Web Locks in Chromium, Firefox and WebKit, and measured that Web Locks shortens takeover after the holder closes from the lease length (about 1 second in the test) to 5 to 13 ms ([findings](../architecture/spikes/spike-1-findings.md)).
 
 **Resolution.** A resolution is an ordinary versioned operation against the current server version. If it is stale again, a new conflict record is created, linked to the previous one.
 
@@ -41,7 +41,7 @@ Offline-first synchronization must detect conflicts reliably, never overwrite si
 
 ## Related
 
-BR-CNF-001 to BR-CNF-010, BR-SYN-001 to BR-SYN-010, BR-REC-010, ADR-0003, ADR-0014, `docs/architecture/offline-and-sync.md`, `docs/architecture/proposed-rule-changes.md`.
+BR-CNF-001 to BR-CNF-010, BR-SYN-001 to BR-SYN-010, BR-REC-010, ADR-0003, ADR-0014, ADR-0040, `docs/architecture/offline-and-sync.md`, `docs/architecture/proposed-rule-changes.md`, `docs/architecture/spikes/spike-1-findings.md`.
 
 ## Review trigger
 

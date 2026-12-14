@@ -2,7 +2,7 @@
 
 Status: Phase 03 (roadmap phase), **proposed plans only**. Part of the [architecture set](../README.md). Terms are defined in the [glossary](../../product/glossary.md).
 
-**No spike has started.** No spike code exists, and no AWS resource has been provisioned. Spike 2 needs a developer sandbox. Before any AWS provisioning, a separate approval is requested (see "Gating"). This roadmap phase documents the proposed work only.
+**Spike 1 is done** (roadmap phase 05, recommendation: adjust, [findings](spike-1-findings.md)). Its code stays on `spike/phase-05-s1-indexeddb`. Spikes 2 to 4 have not started, and no AWS resource has been provisioned. Spike 2 needs a developer sandbox. Before any AWS provisioning, a separate approval is requested (see "Gating"). This roadmap phase documents the proposed work only.
 
 ## The spikes
 

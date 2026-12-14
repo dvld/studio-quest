@@ -1,6 +1,6 @@
 # Spike 1: IndexedDB Persistence
 
-Status: **Proposed. Not started.** Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), sections 2, 11 and 13. Related decisions: [ADR-0003](../../adr/0003-offline-first-idb-outbox.md), [ADR-0017](../../adr/0017-indexeddb-adapter-placement.md), [ADR-0021](../../adr/0021-local-data-encryption.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md).
+Status: **Done (roadmap phase 05, M1). Recommendation: adjust**, see [spike-1-findings.md](spike-1-findings.md). Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), sections 2, 11 and 13. Related decisions: [ADR-0003](../../adr/0003-offline-first-idb-outbox.md), [ADR-0017](../../adr/0017-indexeddb-adapter-placement.md), [ADR-0021](../../adr/0021-local-data-encryption.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md).
 
 Needs no AWS.
 

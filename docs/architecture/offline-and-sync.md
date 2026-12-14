@@ -28,7 +28,7 @@ Items marked **Proposed** are design details that need validation or your approv
 | Store | Content | Written by |
 |---|---|---|
 | `meta` | Schema version, device ID, sync cursors per entity type, last successful sync time | `sync` |
-| `outbox` | Operations awaiting delivery, with state and attempt data | `sync` |
+| (outbox) | Since Spike 1, not a store of its own: each entity record holds its pending operations with state and attempt data, and the outbox is read through an index over records with pending operations (ADR-0040) | `sync` |
 | `conflicts` | Conflict records holding both versions | `sync` |
 | `coordination` | Leases (sync leader, timer owner) with epoch tokens | `sync`, `time-tracking` |
 | `timer_events` | Append-only timer events, including recovery decisions | `time-tracking` |
@@ -42,19 +42,21 @@ Items marked **Proposed** are design details that need validation or your approv
 | `entitlements` | The last entitlement snapshot, used for display only | `entitlements` |
 | `settings` | Local settings | app |
 
-Entity records have the shape `{ id, ownerId, serverVersion, data, dirty, localRev }`. `serverVersion` is the last version confirmed by the server, and it is the base version for the next operation. `dirty` means local changes are pending in the outbox. The record shapes are fixed in the data modeling roadmap phase.
+Entity records have the shape `{ id, ownerId, serverVersion, data, localRev, pending }`. `serverVersion` is the last version confirmed by the server, and it is the base version for the next operation. `pending` holds the entity's operations awaiting delivery, in order, and an indexed sequence field on the record orders the outbox across entities (ADR-0040). The record shapes, the sequence number and a cap on pending operations per entity are fixed in the data modeling roadmap phase.
 
 ### 2.3 Transaction rules
 
-- **Entity change and outbox entry in one transaction.** A local change and its outbox operation are written in the same IndexedDB transaction, so there is never a change without an operation or an operation without a change (BR-SYN-001, BR-SYN-002).
-- **Timer event and projection in one transaction.** An event append and the session projection update are one transaction.
+- **Entity change and its operation in one record.** A local change and its outbox operation are one record written by one request, so there is never a change without an operation or an operation without a change (BR-SYN-001, BR-SYN-002). Spike 1 showed that a transaction across two stores is not enough: Firefox sometimes commits part of it when the tab closes during it (ADR-0040, [findings](spikes/spike-1-findings.md)).
+- **Timer projection rebuilt from events.** A timer event is a single record. The session projection is derived from the events and recomputed at startup and whenever a check finds a difference, instead of being trusted to stay in step.
+- **Reads first, then every write in one synchronous step** for transactions that write several records, with data that tolerates a partial commit after a tab closes.
+- **Encode before the transaction opens.** An asynchronous codec awaited inside a transaction ends it in Firefox and WebKit (Spike 1).
 - **Lease checks inside the transaction.** A write that needs a lease reads the lease record in the same transaction and aborts if the epoch has changed (section 13).
 - **Short transactions.** Transactions do not wait on network or user input. IndexedDB auto-commits transactions that wait on other asynchronous work, so no `await` of non-IndexedDB work occurs inside one.
 - **Reads for display come from IndexedDB** and are published to the UI as signals by core services.
 
 ### 2.4 Durability, quota and eviction
 
-- On first use, the app requests persistent storage (`navigator.storage.persist()`) and records the answer. Browsers may still evict storage. WebKit may remove script-writable storage for sites not used for several days unless the app is installed (**Unverified**, tested in Spike 1).
+- On first use, the app requests persistent storage (`navigator.storage.persist()`) and records the answer. Browsers may still evict storage. WebKit may remove script-writable storage for sites not used for several days unless the app is installed (**Unverified**: Spike 1 could not test eviction, which needs real devices over several days). In Spike 1 the request returned `false` in Chromium and WebKit, and Firefox asked the user. The reported quota was 10 GiB in Chromium and Firefox and 1,000 MiB in WebKit, and 10,000 pending operations used 3 to 7 MB.
 - The app monitors `navigator.storage.estimate()`. Near quota it warns and stops accepting non-essential cached content before it ever blocks timer events or outbox writes. Writes that fail with a quota error are reported to the engineer and never dropped silently.
 - Because eviction can lose unsynchronized work, the app synchronizes early and often, and warns when the oldest pending operation is old (threshold **Proposed**).
 - Everything the engineer can lose by eviction is either synchronized, or visible as pending.
@@ -245,12 +247,13 @@ Delta reads use queries, not subscriptions (no real-time subscriptions in the MV
 ## 11. Local schema versioning and migration
 
 - The IndexedDB database version is the local schema version. Each version has an upgrade step. Steps are idempotent and run inside the single version-change transaction, so a failure aborts the upgrade and leaves the previous version readable.
-- **Migrations never drop outbox entries** (BR-SYN-006). The `outbox` and `conflicts` stores are never deleted or cleared by a migration.
+- **Migrations never drop outbox entries** (BR-SYN-006). Pending operations (held in entity records since ADR-0040) and the `conflicts` store are never deleted or cleared by a migration.
 - Operation payloads carry `payloadSchemaVersion`. The app contains decoders for every payload version that may still be queued: the current version and the previous two (**Proposed**). Older queued payloads are upgraded during the migration.
 - If an upgrade fails, the app keeps the old data, shows an error and offers an export of the raw outbox.
 - Opening a newer database with an older app fails with a version error. The app then shows "update required" and triggers the service worker update. Another tab with an older version receives `versionchange` and closes its connection and asks to reload.
 - A pre-migration export of pending operations is **Proposed** as a safety net.
 - Tests: a migration with at least 100 pending operations keeps all of them, and an injected failure keeps the previous version readable (US-SYN-010, Spike 1).
+- Spike 1 verified in Chromium, Firefox and WebKit: 250 pending operations kept, an injected failure and a tab closed during the upgrade both left the previous version intact, a tab that does not close its old connection blocks the upgrade until it closes, and old code gets `VersionError`. Rewriting 20,000 entries one at a time took 3.6 to 9.6 seconds, so migrations should run with little queued data and a batched rewrite is measured in the data modeling roadmap phase.
 
 ## 12. Conflict detection and resolution
 
@@ -344,7 +347,8 @@ sequenceDiagram
 
 - **Leases** are records `{ role, holder, epoch, expiresAt }` in the `coordination` store for two roles: sync leader and timer owner.
 - **Fencing by epoch.** Every write by a leader checks, in the same transaction, that the lease epoch is still its own. A tab that lost its lease cannot write, even if it is slow to notice. This makes at most one effective writer per role regardless of timing.
-- **Liveness.** A renewing holder keeps the lease alive. Before taking over an expired lease, a tab pings the holder over BroadcastChannel and waits briefly, because wall-clock expiry can be wrong after a clock change. The Web Locks API may release locks immediately when a tab closes and can be used as an optimization where supported (**Unverified**), never as the only mechanism.
+- **Liveness.** A renewing holder keeps the lease alive. Before taking over an expired lease, a tab pings the holder over BroadcastChannel and waits briefly, because wall-clock expiry can be wrong after a clock change. The Web Locks API releases a lock when its tab closes and can be used as an optimization where supported, never as the only mechanism. Spike 1 measured takeover after the holder closed: the lease length (about 1 second in the test) without Web Locks, and 5 to 13 ms (median) with it. Releasing the lease on `pagehide` did not shorten takeover, so the design does not rely on it.
+- **Verified in Spike 1** without Web Locks in all three browsers: random sequences of 2 to 5 tabs with closes, simulated freezes and clock jumps from 3 seconds back to 5 seconds forward never produced two effective writers, and a tab whose lease was taken over could never commit ([findings](spikes/spike-1-findings.md)).
 - **BroadcastChannel** carries notifications only (leader claims, heartbeats, "entity changed"). Authoritative data is always in IndexedDB.
 - **Timer exclusivity** does not depend on the lease: starting a timer is an IndexedDB transaction that checks the session projection, so two tabs can never both start a session. The timer owner lease decides which tab writes heartbeats.
 - Validation: Spike 1 (transactions and leases) and Spike 3 (timer ownership and takeover).
