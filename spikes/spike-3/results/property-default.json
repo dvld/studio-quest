@@ -1,0 +1,28 @@
+{
+  "seed": 20261215,
+  "options": {
+    "config": {
+      "recoveryTriggerMs": 43200000,
+      "heartbeatIntervalMs": 15000,
+      "suspendFactor": 2,
+      "adoptBoundFactor": 2
+    },
+    "monoStopsDuringSleep": true,
+    "detection": "wall-minus-mono",
+    "throttleMaxMs": 45000,
+    "tickGapBoundMs": 300000
+  },
+  "sequences": 600,
+  "sessions": 961,
+  "interruptedAtEnd": 281,
+  "decisionsRejected": 28,
+  "negative": 0,
+  "maxInflationMs": 0,
+  "sequencesWithInflation": 0,
+  "maxLossPerInterruptionWithKeepMs": 58190,
+  "maxHeartbeatGapMs": 59998,
+  "automaticRecoverOrStop": 0,
+  "recoverWithoutEngineer": 0,
+  "orderDependentSessions": 0,
+  "sessionsWhereWallSortDiffers": 48
+}

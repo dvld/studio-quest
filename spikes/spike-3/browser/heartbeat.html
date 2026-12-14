@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Spike 3 heartbeat measurement</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 46rem; }
+      button { font: inherit; padding: 0.4rem 1rem; margin-right: 0.5rem; }
+      pre { background: #f3f3f3; padding: 1rem; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Spike 3 heartbeat measurement</h1>
+      <p>Records timer ticks with the wall clock and the monotonic clock. Nothing leaves this computer except the results you save to the local server.</p>
+      <ol>
+        <li>Select <strong>Start</strong>.</li>
+        <li>Switch to another tab or app and leave this tab in the background for at least 10 minutes.</li>
+        <li>Come back, then put the computer to sleep for about 5 minutes (close the lid) and wake it.</li>
+        <li>Select <strong>Stop and save</strong>.</li>
+      </ol>
+      <p>
+        <button id="start" type="button">Start</button>
+        <button id="save" type="button" disabled>Stop and save</button>
+      </p>
+      <p id="status" role="status" aria-live="polite">Not started.</p>
+      <pre id="summary" aria-label="Summary"></pre>
+    </main>
+    <script>
+      const hb = { userAgent: navigator.userAgent, startedAt: null, heartbeat: [], probe: [], events: [] };
+      const now = () => ({ wall: Date.now(), mono: performance.now(), visible: document.visibilityState });
+      for (const type of ['visibilitychange', 'freeze', 'resume', 'pagehide', 'pageshow', 'focus', 'blur']) {
+        (type === 'focus' || type === 'blur' ? window : document).addEventListener(type, () =>
+          hb.events.push({ type: type === 'visibilitychange' ? `visibility:${document.visibilityState}` : type, ...now() }),
+        );
+      }
+      let timers = [];
+      const loop = (list, ms) => {
+        const tick = () => {
+          list.push(now());
+          timers.push(setTimeout(tick, ms));
+        };
+        timers.push(setTimeout(tick, ms));
+      };
+      const gaps = (list) => {
+        const out = [];
+        for (let i = 1; i < list.length; i += 1) {
+          const a = list[i - 1];
+          const b = list[i];
+          out.push({ monoGapMs: Math.round(b.mono - a.mono), wallMinusMonoMs: Math.round(b.wall - a.wall - (b.mono - a.mono)), hidden: a.visible === 'hidden' || b.visible === 'hidden', at: b.wall });
+        }
+        return out;
+      };
+      const summarize = () => {
+        const g = gaps(hb.heartbeat);
+        const hidden = g.filter((x) => x.hidden);
+        const visible = g.filter((x) => !x.hidden);
+        const max = (xs, k) => xs.reduce((m, x) => Math.max(m, x[k]), 0);
+        return {
+          ticks: hb.heartbeat.length,
+          hiddenMinutes: Math.round(hidden.reduce((s, x) => s + x.monoGapMs, 0) / 60000),
+          maxGapVisibleMs: max(visible, 'monoGapMs'),
+          maxGapHiddenMs: max(hidden, 'monoGapMs'),
+          largestWallMinusMonoMs: max(g, 'wallMinusMonoMs'),
+          largestProbeGapMs: max(gaps(hb.probe), 'monoGapMs'),
+        };
+      };
+      const status = document.getElementById('status');
+      document.getElementById('start').addEventListener('click', () => {
+        hb.startedAt = new Date().toISOString();
+        hb.heartbeat = [now()];
+        hb.probe = [now()];
+        loop(hb.heartbeat, 15000); // the candidate heartbeat interval
+        loop(hb.probe, 1000); // a fine probe of timer throttling
+        document.getElementById('start').disabled = true;
+        document.getElementById('save').disabled = false;
+        status.textContent = 'Recording. Put this tab in the background now.';
+      });
+      document.getElementById('save').addEventListener('click', async () => {
+        for (const t of timers) clearTimeout(t);
+        timers = [];
+        const result = { ...hb, summary: summarize(), heartbeatGaps: gaps(hb.heartbeat) };
+        document.getElementById('summary').textContent = JSON.stringify(result.summary, null, 2);
+        try {
+          const res = await fetch('/results', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(result) });
+          status.textContent = res.ok ? `Saved as ${await res.text()}.` : `Saving failed (${res.status}). Copy the summary below.`;
+        } catch (error) {
+          status.textContent = `Saving failed (${String(error)}). Copy the summary below.`;
+        }
+        document.getElementById('save').disabled = true;
+      });
+    </script>
+  </body>
+</html>

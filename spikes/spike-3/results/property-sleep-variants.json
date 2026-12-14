@@ -1,0 +1,81 @@
+{
+  "seed": 20261222,
+  "runs": 600,
+  "result": {
+    "monoStops_wallMinusMono": {
+      "sequences": 600,
+      "sessions": 971,
+      "interruptedAtEnd": 258,
+      "decisionsRejected": 17,
+      "negative": 0,
+      "maxInflationMs": 0,
+      "sequencesWithInflation": 0,
+      "maxLossPerInterruptionWithKeepMs": 23390,
+      "maxHeartbeatGapMs": 59986,
+      "automaticRecoverOrStop": 0,
+      "recoverWithoutEngineer": 0,
+      "orderDependentSessions": 0,
+      "sessionsWhereWallSortDiffers": 46
+    },
+    "monoContinues_wallMinusMono": {
+      "sequences": 600,
+      "sessions": 918,
+      "interruptedAtEnd": 239,
+      "decisionsRejected": 10,
+      "negative": 0,
+      "maxInflationMs": 486088808,
+      "sequencesWithInflation": 119,
+      "maxLossPerInterruptionWithKeepMs": 23390,
+      "maxHeartbeatGapMs": 59994,
+      "automaticRecoverOrStop": 0,
+      "recoverWithoutEngineer": 0,
+      "orderDependentSessions": 0,
+      "sessionsWhereWallSortDiffers": 47
+    },
+    "monoContinues_tickGap5min": {
+      "sequences": 600,
+      "sessions": 959,
+      "interruptedAtEnd": 255,
+      "decisionsRejected": 17,
+      "negative": 0,
+      "maxInflationMs": 298982,
+      "sequencesWithInflation": 28,
+      "maxLossPerInterruptionWithKeepMs": 23390,
+      "maxHeartbeatGapMs": 59986,
+      "automaticRecoverOrStop": 0,
+      "recoverWithoutEngineer": 0,
+      "orderDependentSessions": 0,
+      "sessionsWhereWallSortDiffers": 48
+    },
+    "monoContinues_tickGap2min": {
+      "sequences": 600,
+      "sessions": 964,
+      "interruptedAtEnd": 257,
+      "decisionsRejected": 18,
+      "negative": 0,
+      "maxInflationMs": 90147,
+      "sequencesWithInflation": 14,
+      "maxLossPerInterruptionWithKeepMs": 23390,
+      "maxHeartbeatGapMs": 59986,
+      "automaticRecoverOrStop": 0,
+      "recoverWithoutEngineer": 0,
+      "orderDependentSessions": 0,
+      "sessionsWhereWallSortDiffers": 47
+    },
+    "monoStops_tickGap2min": {
+      "sequences": 600,
+      "sessions": 971,
+      "interruptedAtEnd": 258,
+      "decisionsRejected": 17,
+      "negative": 0,
+      "maxInflationMs": 0,
+      "sequencesWithInflation": 0,
+      "maxLossPerInterruptionWithKeepMs": 23390,
+      "maxHeartbeatGapMs": 59986,
+      "automaticRecoverOrStop": 0,
+      "recoverWithoutEngineer": 0,
+      "orderDependentSessions": 0,
+      "sessionsWhereWallSortDiffers": 46
+    }
+  }
+}

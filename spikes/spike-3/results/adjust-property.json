@@ -1,0 +1,15 @@
+{
+  "seed": 20261216,
+  "sequences": 300,
+  "adjustments": 3235,
+  "devicesDisagree": 0,
+  "unconfirmedOverlaps": 0,
+  "historyIncomplete": 0,
+  "negative": 0,
+  "conflictsSeen": 207,
+  "finalConflicts": 427,
+  "heldForOverlap": 0,
+  "overlapConfirmations": 582,
+  "refusedOrOffered": 707,
+  "overlapDetails": []
+}
