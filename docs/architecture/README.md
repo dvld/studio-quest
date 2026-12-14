@@ -17,7 +17,7 @@ This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-
 7. [Timer reliability](timer-reliability.md): timer events, clocks, recovery and failure scenarios.
 8. [Security and authentication](security-and-authentication.md): Cognito, authorization, local data handling, encryption evaluation and risks.
 9. [Data flows](data-flows.md): end-to-end flows.
-10. [Spikes](spikes/README.md): proposed validation work. Not started.
+10. [Spikes](spikes/README.md): validation work. Spike 1 is done ([findings](spikes/spike-1-findings.md)), Spikes 2 to 4 have not started.
 11. [Decision register](decision-register.md), [risk register](risk-register.md) and [proposed rule changes](proposed-rule-changes.md).
 
 ## Document index
@@ -39,7 +39,8 @@ This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-
 | [decision-register.md](decision-register.md) | Decisions and their ADRs | Draft |
 | [proposed-rule-changes.md](proposed-rule-changes.md) | Changes to approved rules: PC-01 to PC-04 approved and applied | Draft |
 | [spikes/README.md](spikes/README.md) | Spike program | Proposed |
-| [spikes/spike-1-indexeddb-persistence.md](spikes/spike-1-indexeddb-persistence.md) | Spike 1 plan | Proposed |
+| [spikes/spike-1-indexeddb-persistence.md](spikes/spike-1-indexeddb-persistence.md) | Spike 1 plan | Done |
+| [spikes/spike-1-findings.md](spikes/spike-1-findings.md) | Spike 1 findings: recommendation adjust (ADR-0040) | Evidence (roadmap phase 05) |
 | [spikes/spike-2-appsync-synchronization.md](spikes/spike-2-appsync-synchronization.md) | Spike 2 plan | Proposed |
 | [spikes/spike-3-timer-recovery.md](spikes/spike-3-timer-recovery.md) | Spike 3 plan | Proposed |
 | [spikes/spike-4-conflict-detection-and-resolution.md](spikes/spike-4-conflict-detection-and-resolution.md) | Spike 4 plan | Proposed |

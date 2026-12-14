@@ -17,6 +17,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Covers (evidence):** BR-SYN-001, BR-SYN-002, BR-SYN-006, BR-TMR-006, BR-TMR-007
 - **Tests:** the spike's acceptance criteria, in Chromium, Firefox and WebKit, with the Web Locks API disabled for the lease tests.
 - **Done when:** the findings document, the browser matrix and updates to `offline-and-sync.md`, ADR-0017, ADR-0022 and the risk register are merged.
+- **Result (2026-12-14):** recommendation adjust, approved by the owner: each atomic local change is one record (ADR-0040), because Firefox can commit part of a multi-request transaction when the tab closes. Findings in `docs/architecture/spikes/spike-1-findings.md`. Spike code on `spike/phase-05-s1-indexeddb` (`6116e1d`).
 
 ## Task M2: Spike 3, interrupted timer recovery
 
