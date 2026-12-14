@@ -1,0 +1,17 @@
+{
+  "acks": 5,
+  "clean": {
+    "layout": {
+      "records": 5,
+      "missingOps": 0
+    },
+    "lostAcknowledged": 0
+  },
+  "tampered": {
+    "layout": {
+      "records": 5,
+      "missingOps": 0
+    },
+    "lostAcknowledged": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "failed": {
+    "ok": false,
+    "error": "AbortError: A request was aborted, for example through a call to IDBTransaction.abort."
+  },
+  "after": {
+    "version": 1,
+    "outbox": 250,
+    "transformed": 0
+  },
+  "retried": {
+    "ok": true,
+    "ms": 80,
+    "version": 2,
+    "outbox": 250,
+    "transformed": 250,
+    "hasStatusIndex": true
+  }
+}

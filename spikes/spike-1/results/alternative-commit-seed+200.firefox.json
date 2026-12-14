@@ -1,0 +1,22 @@
+{
+  "seed": 20261430,
+  "kills": 1500,
+  "writes": 702815,
+  "violating": 1,
+  "occurrences": [
+    {
+      "iteration": 656,
+      "delayMs": 7,
+      "layout": {
+        "entities": 20,
+        "outbox": 4385,
+        "entitiesWithoutOutbox": 1,
+        "outboxWithoutEntity": 0,
+        "timerEvents": 0,
+        "projectionMismatches": 0,
+        "mismatchDetails": []
+      },
+      "lostAcknowledged": 0
+    }
+  ]
+}

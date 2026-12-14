@@ -1,0 +1,30 @@
+{
+  "results": {
+    "identity": {
+      "perWriteMs": 0.1802999999523163,
+      "roundTrip": true
+    },
+    "bytes": {
+      "perWriteMs": 0.18879999995231628,
+      "roundTrip": true
+    },
+    "aes-gcm": {
+      "perWriteMs": 0.19030000007152556,
+      "roundTrip": true
+    }
+  },
+  "awaitedInsideTransaction": {
+    "identity": "committed",
+    "bytes": "committed",
+    "aes-gcm": "committed"
+  },
+  "invariantsAfter": {
+    "entities": 153,
+    "outbox": 3003,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 0,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  }
+}

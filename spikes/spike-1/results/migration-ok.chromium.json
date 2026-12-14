@@ -1,0 +1,11 @@
+{
+  "seeded": 250,
+  "result": {
+    "ok": true,
+    "ms": 42.700000047683716,
+    "version": 2,
+    "outbox": 250,
+    "transformed": 250,
+    "hasStatusIndex": true
+  }
+}

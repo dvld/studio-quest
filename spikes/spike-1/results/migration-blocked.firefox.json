@@ -1,0 +1,12 @@
+{
+  "blocked": {
+    "blocked": true,
+    "outcome": "timeout",
+    "ms": 2000
+  },
+  "afterOldTabClosed": {
+    "version": 2,
+    "outbox": 100,
+    "transformed": 100
+  }
+}

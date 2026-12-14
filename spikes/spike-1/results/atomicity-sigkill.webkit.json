@@ -1,0 +1,14 @@
+{
+  "seed": 20261215,
+  "killed": 100,
+  "violating": 0,
+  "last": {
+    "entities": 20,
+    "outbox": 12049,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 12003,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  }
+}

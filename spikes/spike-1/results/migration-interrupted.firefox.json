@@ -1,0 +1,76 @@
+{
+  "entries": 20000,
+  "fullUpgradeMs": 8002,
+  "trials": [
+    {
+      "delayMs": 10,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 25,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 50,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 100,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 200,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 300,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 500,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 800,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 1200,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    },
+    {
+      "delayMs": 1600,
+      "outcome": "untouched",
+      "version": 1,
+      "outbox": 20000,
+      "transformed": 0
+    }
+  ]
+}

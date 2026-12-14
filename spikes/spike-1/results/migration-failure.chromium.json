@@ -1,0 +1,19 @@
+{
+  "failed": {
+    "ok": false,
+    "error": "AbortError: Version change transaction was aborted in upgradeneeded event handler."
+  },
+  "after": {
+    "version": 1,
+    "outbox": 250,
+    "transformed": 0
+  },
+  "retried": {
+    "ok": true,
+    "ms": 38.800000071525574,
+    "version": 2,
+    "outbox": 250,
+    "transformed": 250,
+    "hasStatusIndex": true
+  }
+}

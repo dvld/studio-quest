@@ -1,0 +1,87 @@
+{
+  "seed": 20261220,
+  "sequences": 10,
+  "steps": 40,
+  "results": [
+    {
+      "sequence": 0,
+      "writes": 147,
+      "acquisitions": 4,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 3
+    },
+    {
+      "sequence": 1,
+      "writes": 126,
+      "acquisitions": 5,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 2
+    },
+    {
+      "sequence": 2,
+      "writes": 87,
+      "acquisitions": 4,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 4
+    },
+    {
+      "sequence": 3,
+      "writes": 133,
+      "acquisitions": 5,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 4
+    },
+    {
+      "sequence": 4,
+      "writes": 224,
+      "acquisitions": 6,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 2
+    },
+    {
+      "sequence": 5,
+      "writes": 113,
+      "acquisitions": 3,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 3
+    },
+    {
+      "sequence": 6,
+      "writes": 122,
+      "acquisitions": 5,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 4
+    },
+    {
+      "sequence": 7,
+      "writes": 143,
+      "acquisitions": 4,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 3
+    },
+    {
+      "sequence": 8,
+      "writes": 124,
+      "acquisitions": 4,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 4
+    },
+    {
+      "sequence": 9,
+      "writes": 169,
+      "acquisitions": 6,
+      "epochRegressions": 0,
+      "epochsWithSeveralOwners": 0,
+      "owners": 5
+    }
+  ]
+}

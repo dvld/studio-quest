@@ -1,0 +1,21 @@
+{
+  "seed": 20261216,
+  "kills": 1000,
+  "checks": 1000,
+  "violating": 1,
+  "writes": 334886,
+  "last": {
+    "entities": 20,
+    "outbox": 18343,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 18314,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  },
+  "lastCounts": {
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "projectionMismatches": 0
+  }
+}

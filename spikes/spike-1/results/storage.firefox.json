@@ -1,0 +1,18 @@
+{
+  "empty": {
+    "quota": 10737418240,
+    "usage": 16384,
+    "persistedBefore": false,
+    "persistResult": "no answer within 3 s",
+    "persistedAfter": false,
+    "databasesApi": true
+  },
+  "after10000Operations": {
+    "quota": 10737418240,
+    "usage": 6492768,
+    "persistedBefore": false,
+    "persistResult": "no answer within 3 s",
+    "persistedAfter": false,
+    "databasesApi": true
+  }
+}

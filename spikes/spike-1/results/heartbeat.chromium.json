@@ -1,0 +1,28 @@
+{
+  "thresholdP95Ms": 10,
+  "thresholdLongTaskMs": 50,
+  "accelerated": {
+    "outbox": 10000,
+    "heartbeat": {
+      "n": 300,
+      "p50": 0.6000000238418579,
+      "p95": 1.0999999046325684,
+      "max": 10.399999976158142
+    },
+    "supportsLongTask": true,
+    "longTasksOver50": 0,
+    "maxLoopLagMs": 5.899999976158142
+  },
+  "atInterval": {
+    "outbox": 10000,
+    "heartbeat": {
+      "n": 8,
+      "p50": 0.8999999761581421,
+      "p95": 1,
+      "max": 1
+    },
+    "supportsLongTask": true,
+    "longTasksOver50": 0,
+    "maxLoopLagMs": 5.399999976158142
+  }
+}

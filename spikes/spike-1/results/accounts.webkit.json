@@ -1,0 +1,50 @@
+{
+  "isolated": true,
+  "aCount": 20,
+  "bCount": 30,
+  "before": [
+    "sq-spike1:b",
+    "sq-spike1:a",
+    "sq-spike1-registry"
+  ],
+  "afterCrash": {
+    "registry": [
+      {
+        "account": "a",
+        "state": "deleting"
+      },
+      {
+        "account": "b",
+        "state": "active"
+      }
+    ],
+    "databases": [
+      "sq-spike1:b",
+      "sq-spike1-registry"
+    ]
+  },
+  "recovered": [
+    "a"
+  ],
+  "after": {
+    "registry": [
+      {
+        "account": "b",
+        "state": "active"
+      }
+    ],
+    "databases": [
+      "sq-spike1:b",
+      "sq-spike1-registry"
+    ]
+  },
+  "bInvariants": {
+    "entities": 30,
+    "outbox": 30,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 0,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  }
+}

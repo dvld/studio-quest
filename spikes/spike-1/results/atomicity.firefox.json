@@ -1,0 +1,34 @@
+{
+  "seed": 20261213,
+  "kills": 1000,
+  "checks": 1000,
+  "violating": 1,
+  "writes": 271084,
+  "last": {
+    "entities": 20,
+    "outbox": 11101,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 11076,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  },
+  "lastCounts": {
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "projectionMismatches": 0
+  },
+  "occurrences": [
+    {
+      "iteration": 437,
+      "delayMs": 46,
+      "entities": 20,
+      "outbox": 5071,
+      "entitiesWithoutOutbox": 1,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 5052,
+      "projectionMismatches": 0,
+      "mismatchDetails": []
+    }
+  ]
+}

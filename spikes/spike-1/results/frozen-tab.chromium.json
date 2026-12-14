@@ -1,0 +1,326 @@
+{
+  "writing": [
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 2,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 31,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 0,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 31,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 0,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 31,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 33,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 2,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 33,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 33,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 33,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 33,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 34,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 0,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 35,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 2
+      }
+    }
+  ],
+  "renewOnly": [
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 22,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 23,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 23,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 24,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 24,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 0,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 24,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 0,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 23,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 23,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 23,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    },
+    {
+      "renewedWhileFrozen": true,
+      "aState": "no answer in 1 s",
+      "probe": "ok",
+      "probeMs": 1,
+      "bLeader": true,
+      "aWrite": false,
+      "bLeaderAfterThaw": true,
+      "fencing": {
+        "writes": 24,
+        "acquisitions": 2,
+        "epochRegressions": 0,
+        "epochsWithSeveralOwners": 0,
+        "owners": 1
+      }
+    }
+  ]
+}

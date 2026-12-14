@@ -1,0 +1,24 @@
+{
+  "trials": [
+    {
+      "aStillRenewing": false,
+      "aPageClosed": true,
+      "pagesOpen": 1,
+      "read": "ok",
+      "write": "ok",
+      "takeoverMs": 1516,
+      "waitedMs": 5000,
+      "freshTabWrite": "ok"
+    },
+    {
+      "aStillRenewing": false,
+      "aPageClosed": true,
+      "pagesOpen": 1,
+      "read": "ok",
+      "write": "ok",
+      "takeoverMs": 1515,
+      "waitedMs": 5000,
+      "freshTabWrite": "ok"
+    }
+  ]
+}

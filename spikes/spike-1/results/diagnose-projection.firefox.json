@@ -1,0 +1,54 @@
+{
+  "quiet": {
+    "writes": 20515,
+    "errors": [],
+    "invariants": {
+      "entities": 20,
+      "outbox": 10261,
+      "entitiesWithoutOutbox": 0,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 10260,
+      "projectionMismatches": 0,
+      "mismatchDetails": []
+    }
+  },
+  "interruptions": 200,
+  "occurrences": [
+    {
+      "iteration": 13,
+      "delayMs": 71,
+      "errorsBefore": [],
+      "entities": 20,
+      "outbox": 1369,
+      "entitiesWithoutOutbox": 0,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 1366,
+      "projectionMismatches": 1,
+      "mismatchDetails": [
+        {
+          "session": "session-mxm5ubgm-0-ofhok1",
+          "events": 159,
+          "projected": 158
+        }
+      ]
+    },
+    {
+      "iteration": 92,
+      "delayMs": 7,
+      "errorsBefore": [],
+      "entities": 20,
+      "outbox": 10563,
+      "entitiesWithoutOutbox": 0,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 10523,
+      "projectionMismatches": 1,
+      "mismatchDetails": [
+        {
+          "session": "session-mxm5ur37-0-t1u4ny",
+          "events": 30,
+          "projected": 29
+        }
+      ]
+    }
+  ]
+}

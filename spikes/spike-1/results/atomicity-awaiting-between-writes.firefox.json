@@ -1,0 +1,79 @@
+{
+  "seed": 20261216,
+  "kills": 1000,
+  "checks": 1000,
+  "violating": 4,
+  "writes": 201481,
+  "last": {
+    "entities": 20,
+    "outbox": 9229,
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "timerEvents": 9198,
+    "projectionMismatches": 0,
+    "mismatchDetails": []
+  },
+  "lastCounts": {
+    "entitiesWithoutOutbox": 0,
+    "outboxWithoutEntity": 0,
+    "projectionMismatches": 0
+  },
+  "occurrences": [
+    {
+      "iteration": 38,
+      "delayMs": 41,
+      "entities": 20,
+      "outbox": 2429,
+      "entitiesWithoutOutbox": 1,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 2404,
+      "projectionMismatches": 0,
+      "mismatchDetails": []
+    },
+    {
+      "iteration": 231,
+      "delayMs": 117,
+      "entities": 20,
+      "outbox": 3334,
+      "entitiesWithoutOutbox": 0,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 3317,
+      "projectionMismatches": 1,
+      "mismatchDetails": [
+        {
+          "session": "session-mxm7yrhv-0-r0p8aj",
+          "events": 143,
+          "projected": 142
+        }
+      ]
+    },
+    {
+      "iteration": 270,
+      "delayMs": 5,
+      "entities": 20,
+      "outbox": 2121,
+      "entitiesWithoutOutbox": 1,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 2109,
+      "projectionMismatches": 0,
+      "mismatchDetails": []
+    },
+    {
+      "iteration": 886,
+      "delayMs": 3,
+      "entities": 20,
+      "outbox": 6168,
+      "entitiesWithoutOutbox": 0,
+      "outboxWithoutEntity": 0,
+      "timerEvents": 6151,
+      "projectionMismatches": 1,
+      "mismatchDetails": [
+        {
+          "session": "session-mxm8dtkn-0-hmcwls",
+          "events": 6,
+          "projected": 5
+        }
+      ]
+    }
+  ]
+}

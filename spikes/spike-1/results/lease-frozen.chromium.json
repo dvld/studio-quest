@@ -1,0 +1,10 @@
+{
+  "aWriteCommitted": false,
+  "report": {
+    "writes": 14,
+    "acquisitions": 2,
+    "epochRegressions": 0,
+    "epochsWithSeveralOwners": 0,
+    "owners": 1
+  }
+}
