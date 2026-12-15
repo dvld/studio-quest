@@ -28,3 +28,6 @@ amplify_outputs.*.json
 .DS_Store
 # Generated at build time from the environment (tools/write-runtime-config.mjs)
 **/runtime-config.generated.ts
+
+# Spike 2 test users (synthetic, never committed)
+spikes/*/.local/
