@@ -16,6 +16,7 @@ ENG-SEC-020 makes the CI audit job fail on high or critical findings in **produc
 ## Consequences
 - `npm audit` without `--omit=dev` is no longer clean. Reviews must read the production audit, which CI enforces.
 - Before the first `ampx` command (gate G3), the findings are reviewed again against the then-current Amplify release, and this ADR is updated or superseded.
+- Reviewed for gate G3 on 2026-12-15 ([gate-g3-request.md](../architecture/spikes/gate-g3-request.md)): the production audit is still clean; the full audit has 57 findings (5 critical, 38 high, 6 moderate, 8 low); the newer `@aws-amplify/backend-cli` 1.10.1 and `aws-cdk-lib` 2.279.0 do not remove the critical findings. The recommendation is to keep the pins for the sandbox (decision G3-5).
 - The `node_modules` folder grows to about 1.5 GB, mostly from the CLI and CDK.
 ## Alternatives considered
 - **Downgrade to `@aws-amplify/backend` 0.5.1:** an old major line, with the same transitive tree in other versions, and not the approved stack.
