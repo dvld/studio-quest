@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-15T16:26:33.175Z",
+  "summary": {
+    "staleResult": "STALE_VERSION",
+    "after": {
+      "version": 2,
+      "body": "v2"
+    }
+  }
+}

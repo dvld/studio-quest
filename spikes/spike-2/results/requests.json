@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-15T16:28:30.138Z",
+  "summary": {
+    "requests": 1246,
+    "byOperation": {
+      "create": 20,
+      "update": 1090,
+      "create-dup": 2,
+      "update-dup": 114,
+      "getNote": 20
+    }
+  }
+}

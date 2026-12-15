@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-15T16:26:32.019Z",
+  "summary": {
+    "value": {
+      "node": "v24.24.0",
+      "arch": "arm64",
+      "region": "us-east-2",
+      "executionEnv": "AWS_Lambda_nodejs24.x"
+    },
+    "errors": null
+  }
+}

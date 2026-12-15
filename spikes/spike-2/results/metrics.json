@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-15",
+  "note": "Read-only CloudWatch reads before teardown. AppSync counts lag behind the client count (about 2,700 requests).",
+  "appsync": { "latencySampleCount": 1463, "latencySumMs": 71455, "errors4xx": 0, "errors5xx": 0 },
+  "dynamodbConsumedWriteUnits": { "Note": 2802, "Project": 40, "TimerEvent": 16, "Control": 2858 },
+  "dynamodbConsumedReadUnits": { "Note": 12, "Project": 6, "TimerEvent": 0, "Control": 0.5 }
+}

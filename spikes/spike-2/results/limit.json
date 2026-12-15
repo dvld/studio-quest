@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-15T16:26:48.046Z",
+  "summary": {
+    "byStatus": {
+      "APPLIED": 3,
+      "ENTITLEMENT_EXCEEDED": 17
+    },
+    "listed": 3,
+    "counter": 3,
+    "firstApplied": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-15T16:26:35.132Z",
+  "summary": {
+    "generatedCreateProject": "Unauthorized",
+    "generatedUpdateNote": "Unauthorized",
+    "generatedCreateTimerEvent": "Unauthorized",
+    "otherUserUpdate": "STALE_VERSION",
+    "otherUserRead": "Unauthorized",
+    "noteAfter": {
+      "version": 1,
+      "body": "mine"
+    },
+    "invalidTimerType": "VALIDATION_FAILED"
+  }
+}

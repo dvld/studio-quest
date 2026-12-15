@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T16:26:59.043Z",
+  "summary": {
+    "writers": 50,
+    "operations": 200,
+    "byStatus": {
+      "APPLIED": 200
+    },
+    "retries": 0,
+    "networkErrors": 0,
+    "seconds": 7.9
+  },
+  "latencyMs": {
+    "p50": 184.6,
+    "p95": 6698.8,
+    "max": 6800
+  }
+}

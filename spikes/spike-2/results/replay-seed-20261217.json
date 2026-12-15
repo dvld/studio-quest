@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-15T16:28:30.136Z",
+  "summary": {
+    "operations": 1000,
+    "notes": 20,
+    "mismatchedNotes": 0,
+    "sent": 1110,
+    "applied": 1000,
+    "duplicateAnswers": 213,
+    "injectedDuplicates": 116,
+    "lostResponses": 110,
+    "outages": 8,
+    "unexpected": 0
+  },
+  "latencyMs": {
+    "p50": 87.5,
+    "p95": 177.6,
+    "max": 1053.4
+  },
+  "unexpected": []
+}

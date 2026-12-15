@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-15T16:26:49.697Z",
+  "summary": {
+    "concurrentStarts": [
+      "ACTIVE_TIMER_EXISTS",
+      "APPLIED"
+    ],
+    "resumeTwice": [
+      "APPLIED",
+      "DUPLICATE_OPERATION"
+    ],
+    "pauseOfOtherSession": "VALIDATION_FAILED",
+    "stop": "APPLIED",
+    "startAfterStop": "APPLIED",
+    "cleanup": "APPLIED"
+  }
+}
