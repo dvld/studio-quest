@@ -1,5 +1,8 @@
 import { util } from '@aws-appsync/utils';
 
+// Amplify names model tables <Model>-<apiId>-<environment>, and its pipeline puts both values in the stash.
+const table = (ctx, model) => `${model}-${ctx.stash.awsAppsyncApiId}-${ctx.stash.amplifyApiEnvironmentName}`;
+
 // Spike 2. A project creation and a per-user counter with a limit in one transaction (EP-CNT).
 // The limit is configuration (an API environment variable), never a client argument.
 export function request(ctx) {
@@ -12,7 +15,7 @@ export function request(ctx) {
     operation: 'TransactWriteItems',
     transactItems: [
       {
-        table: ctx.env.CONTROL_TABLE,
+        table: table(ctx, 'Control'),
         operation: 'UpdateItem',
         key: util.dynamodb.toMapValues({ id: `counter#projects#${ctx.identity.sub}` }),
         update: {
@@ -35,7 +38,7 @@ export function request(ctx) {
         },
       },
       {
-        table: ctx.env.PROJECT_TABLE,
+        table: table(ctx, 'Project'),
         operation: 'PutItem',
         key: util.dynamodb.toMapValues({ id }),
         attributeValues: util.dynamodb.toMapValues({ __typename: 'Project', name, owner, createdAt: now, updatedAt: now }),

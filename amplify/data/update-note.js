@@ -1,5 +1,8 @@
 import { util } from '@aws-appsync/utils';
 
+// Amplify names model tables <Model>-<apiId>-<environment>, and its pipeline puts both values in the stash.
+const table = (ctx, model) => `${model}-${ctx.stash.awsAppsyncApiId}-${ctx.stash.amplifyApiEnvironmentName}`;
+
 // Spike 2. A version-conditional update and its idempotency marker in one transaction. The owner
 // is part of the condition, so another user's note is never changed.
 export function request(ctx) {
@@ -12,7 +15,7 @@ export function request(ctx) {
     operation: 'TransactWriteItems',
     transactItems: [
       {
-        table: ctx.env.NOTE_TABLE,
+        table: table(ctx, 'Note'),
         operation: 'UpdateItem',
         key: util.dynamodb.toMapValues({ id }),
         update: {
@@ -27,7 +30,7 @@ export function request(ctx) {
         },
       },
       {
-        table: ctx.env.CONTROL_TABLE,
+        table: table(ctx, 'Control'),
         operation: 'PutItem',
         key: util.dynamodb.toMapValues({ id: `op#${opId}` }),
         attributeValues: util.dynamodb.toMapValues({ __typename: 'Control', kind: 'op', owner, expiresAt, createdAt: now, updatedAt: now }),

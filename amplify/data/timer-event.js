@@ -1,5 +1,8 @@
 import { util } from '@aws-appsync/utils';
 
+// Amplify names model tables <Model>-<apiId>-<environment>, and its pipeline puts both values in the stash.
+const table = (ctx, model) => `${model}-${ctx.stash.awsAppsyncApiId}-${ctx.stash.amplifyApiEnvironmentName}`;
+
 // Spike 2. Timer events with one active timer per user (EP-TMR). The event ID is the idempotency
 // key. A start takes the user's lock, a stop releases it, pause and resume check it.
 const TYPES = ['start', 'pause', 'resume', 'stop'];
@@ -14,7 +17,7 @@ export function request(ctx) {
   let lock;
   if (type === 'start') {
     lock = {
-      table: ctx.env.CONTROL_TABLE,
+      table: table(ctx, 'Control'),
       operation: 'UpdateItem',
       key: lockKey,
       update: {
@@ -29,7 +32,7 @@ export function request(ctx) {
     };
   } else if (type === 'stop') {
     lock = {
-      table: ctx.env.CONTROL_TABLE,
+      table: table(ctx, 'Control'),
       operation: 'UpdateItem',
       key: lockKey,
       update: { expression: 'REMOVE activeSessionId SET updatedAt = :now', expressionValues: util.dynamodb.toMapValues({ ':now': now }) },
@@ -37,7 +40,7 @@ export function request(ctx) {
     };
   } else {
     lock = {
-      table: ctx.env.CONTROL_TABLE,
+      table: table(ctx, 'Control'),
       operation: 'ConditionCheck',
       key: lockKey,
       condition: { expression: 'activeSessionId = :s', expressionValues: util.dynamodb.toMapValues({ ':s': sessionId }) },
@@ -48,7 +51,7 @@ export function request(ctx) {
     transactItems: [
       lock,
       {
-        table: ctx.env.TIMER_TABLE,
+        table: table(ctx, 'TimerEvent'),
         operation: 'PutItem',
         key: util.dynamodb.toMapValues({ id }),
         attributeValues: util.dynamodb.toMapValues({

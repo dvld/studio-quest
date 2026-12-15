@@ -1,5 +1,8 @@
 import { util } from '@aws-appsync/utils';
 
+// Amplify names model tables <Model>-<apiId>-<environment>, and its pipeline puts both values in the stash.
+const table = (ctx, model) => `${model}-${ctx.stash.awsAppsyncApiId}-${ctx.stash.amplifyApiEnvironmentName}`;
+
 // Spike 2. Create a note and its idempotency marker in one transaction.
 export function request(ctx) {
   const { id, body, opId } = ctx.args;
@@ -11,7 +14,7 @@ export function request(ctx) {
     operation: 'TransactWriteItems',
     transactItems: [
       {
-        table: ctx.env.NOTE_TABLE,
+        table: table(ctx, 'Note'),
         operation: 'PutItem',
         key: util.dynamodb.toMapValues({ id }),
         attributeValues: util.dynamodb.toMapValues({
@@ -26,7 +29,7 @@ export function request(ctx) {
         condition: { expression: 'attribute_not_exists(id)' },
       },
       {
-        table: ctx.env.CONTROL_TABLE,
+        table: table(ctx, 'Control'),
         operation: 'PutItem',
         key: util.dynamodb.toMapValues({ id: `op#${opId}` }),
         attributeValues: util.dynamodb.toMapValues({ __typename: 'Control', kind: 'op', owner, expiresAt, createdAt: now, updatedAt: now }),
