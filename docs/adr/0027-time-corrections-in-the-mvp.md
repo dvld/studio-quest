@@ -1,6 +1,6 @@
 # ADR-0027: Include time corrections as immutable adjustment events in the MVP
 
-- Status: Accepted
+- Status: Accepted (the prior version is recorded as a parent adjustment ID, ADR-0041)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 03 review, approval of PC-04
@@ -15,7 +15,7 @@ ADR-0010 made timer activity append-only and said corrections to recorded time n
 Time corrections are **included in the MVP**.
 
 - Original timer events are immutable.
-- A correction is a separate, immutable, append-only **adjustment event**. It states a **replacement effective duration**, not an additive change. It identifies its target event, the prior version it builds on, the proposed duration, a reason, the actor, a timestamp and an idempotency identifier.
+- A correction is a separate, immutable, append-only **adjustment event**. It states a **replacement effective duration**, not an additive change. It identifies its target event, the prior version it builds on (recorded as the ID of its parent adjustment since Spike 3, ADR-0041), the proposed duration, a reason, the actor, a timestamp and an idempotency identifier.
 - Successive corrections keep a complete audit history. Nothing is removed. Restoring an earlier value is a new adjustment.
 - **Concurrent corrections** based on the same prior version are all preserved. The entry's effective duration is held at its last server-confirmed value until the engineer resolves the conflict. Latest-write-wins is not used.
 - **Overlapping corrections** need explicit user confirmation after the overlap and its effect are shown. Overlap is never accepted silently, so time is not double-counted without confirmation.

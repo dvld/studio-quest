@@ -25,7 +25,7 @@ Time tracking is the data most worth protecting. This document defines how the t
 | `adopt` | Another runtime takes over a running session (**Proposed**, section 8) | same, plus the previous runtime ID and the measured gap |
 | `adjust` | A correction of one time entry's effective duration (section 13) | adjustment ID (the idempotency identifier), target event ID, prior version, proposed duration, reason, actor, UTC timestamp, device ID, runtime ID, sequence; optionally the adjustments it resolves and an overlap confirmation. The server receipt timestamp is stored separately |
 
-- Event IDs are client-generated and idempotent. The sequence is increasing per session and device.
+- Event IDs are client-generated and idempotent. The sequence is increasing per session and device, kept across runtimes in IndexedDB, and it is the order in which a session's events are applied. Wall time is never used for order: after a backward clock change it put a `resume` before its `pause` in Spike 3 (ADR-0041).
 - The server receipt timestamp is added by the backend and stored separately (BR-TMR-005). The device timestamps are never overwritten.
 - A session is attached to exactly one task (BR-TMR-011). There is at most one active session per user (BR-TMR-001, BR-TMR-012).
 
@@ -68,7 +68,7 @@ Invalid transitions (for example `start` while a session is running, `resume` wh
 | Clock | Used for | Limits |
 |---|---|---|
 | UTC wall-clock timestamp | Durable ordering, display, evidence of when events happened | The user, the operating system or time sync can change it |
-| Monotonic reading | Elapsed time during one uninterrupted runtime | Restarts at each runtime, so readings from different runtimes are never compared (BR-TMR-004). It may stop while a device sleeps, depending on the platform (**Unverified**) |
+| Monotonic reading | Elapsed time during one uninterrupted runtime | Restarts at each runtime, so readings from different runtimes are never compared (BR-TMR-004). It stopped during sleep in Chrome 159, Firefox 162 and Safari 18.6 on macOS (Spike 3). Other platforms are **Unverified** (R-73) |
 | Heartbeat (last known alive) | Bounding how long a session truly ran after the runtime ends | Accuracy depends on how often the runtime could write it |
 | Server receipt time | Reconciliation | Added by the server, never replaces the device time |
 
@@ -81,10 +81,10 @@ Worked example. A session starts at 09:00:00 (monotonic 1000 s), pauses at 09:10
 ## 5. Heartbeat
 
 - While a session is running, the timer owner writes a local-only "last known alive" wall-clock timestamp to IndexedDB. No network call is made, so it works offline (BR-TMR-007, US-TMR-008).
-- The interval is configurable. The default is between 15 and 30 seconds and is fixed in the data modeling roadmap phase, informed by Spike 3.
+- The interval is configurable. The default is **15 seconds** (Spike 3, ADR-0041). The heartbeat is also written when the tab becomes hidden and when it becomes visible again.
 - A heartbeat write is a tiny single-record update, separate from the event log. The event log stays append-only.
 - If a heartbeat write fails (for example a quota error), the app warns the engineer, keeps the session running, and uses the last successful heartbeat for recovery.
-- Background tabs may be throttled by the browser, so heartbeats can arrive less often than configured (commonly once per minute or less, **Unverified**). The recovery prompt therefore shows the gap relative to the last heartbeat and the engineer decides. The maximum observed error is measured in Spike 3.
+- Background tabs are throttled by the browser, so heartbeats arrive less often than configured. Measured in Spike 3 on macOS: Chrome 159 wrote one every 60 seconds in a background tab, Firefox 162 kept 15 seconds, and Safari 18.6 stopped the tab's timers for 3.1 hours while the computer was awake. The recovery prompt therefore shows the gap relative to the last heartbeat and the engineer decides, and it says when the gap is unusually long (R-74). The error at an interruption is the heartbeat gap at that moment: 15 seconds in a visible tab, 60 seconds in a Chrome background tab, possibly hours in Safari.
 
 ## 6. Interrupted-session recovery
 
@@ -110,7 +110,7 @@ The prompt appears on every interrupted session, before any other timer action (
 - The recovery trigger is a configurable duration with a default of **12 hours** (BR-REC-005, [ADR-0009](../adr/0009-configurable-recovery-trigger.md)). Changing it goes through an ADR and needs no code change.
 - When the gap exceeds the trigger, "count time through to now" is not preselected, and the engineer must pick an explicit end time or deliberately confirm the full gap (BR-REC-006).
 - There is no calendar-day rule (BR-REC-007).
-- Boundary behavior: a gap of 11 hours 59 minutes uses the standard rules, and a gap of exactly 12 hours or more is treated as exceeding the trigger. The comparison is "greater than or equal" and is tested at 11:59, 12:00 and 12:01 (**Proposed** boundary semantics, to be confirmed with you).
+- Boundary behavior: a gap of 11 hours 59 minutes uses the standard rules, and a gap of exactly 12 hours or more is treated as exceeding the trigger. The comparison is "greater than or equal" and is tested at 11:59, 12:00 and 12:01 (confirmed by you after Spike 3, ADR-0009 and ADR-0041).
 
 ### 6.5 Preventing silent accumulation
 
@@ -150,21 +150,21 @@ flowchart TD
 | ID | Scenario | Detection | Behavior | Stories |
 |---|---|---|---|---|
 | S1 | Browser restart, crash or tab discard | New runtime finds a running session from a dead runtime | Interrupted, recovery prompt, elapsed capped at last heartbeat | US-REC-001, US-TMR-007 |
-| S2 | Device sleep and wake inside one runtime | After waking, wall-clock delta minus monotonic delta exceeds a threshold (**Proposed**: twice the heartbeat interval) | Treated as a suspension: the session becomes interrupted, with the gap measured from the last heartbeat | US-REC-001 |
+| S2 | Device sleep and wake inside one runtime | After waking, wall-clock delta minus monotonic delta exceeds twice the heartbeat interval (verified on macOS in Spike 3, ADR-0041) | Treated as a suspension: the session becomes interrupted, with the gap measured from the last heartbeat | US-REC-001 |
 | S3 | Device restart or power loss | Same as S1, with no further heartbeats | Same as S1 | US-REC-001, US-REC-011 |
 | S4 | Wall clock moved forward | Wall delta exceeds monotonic delta (see S2), or the first heartbeat after a new runtime is later than expected | Inside a runtime, elapsed uses monotonic time and ignores the jump. Across runtimes, it shows as a larger gap and needs a decision | US-TMR-006, US-REC-006 |
 | S5 | Wall clock moved backward | A heartbeat or event timestamp earlier than the previous one | Flag the session for review, never produce a negative duration, keep elapsed from the monotonic clock, and require confirmation across runtimes | US-TMR-006 |
 | S6 | Time zone or daylight saving change | None needed | No effect, because all timestamps are UTC | US-TMR-006 |
 | S7 | Clock skew between device and server | Receipt timestamp differs from the device timestamp beyond the discrepancy limit | Flag the entry for review, never adjust silently (BR-TMR-009) | US-TMR-010 |
 | S8 | Duplicate events (double click, two tabs, retry) | Event ID already seen, or an invalid transition | Ignored with no effect | US-SYN-007, US-TMR-004 |
-| S9 | Events arriving out of order | Sort key (device timestamp, device ID, device sequence) | Derived state is computed from the sorted events, not arrival order | US-SYN-005 |
+| S9 | Events arriving out of order | Sort key (device ID, device sequence), never the device timestamp (ADR-0041) | Derived state is computed from the sorted events, not arrival order | US-SYN-005 |
 | S10 | Delayed synchronization | Events arrive hours or days later | Stored with their device timestamps, analytics recalculate after arrival, entitlements are decided at sync (timer events are not rejected) | US-TIER-006, US-ANA-008 |
 | S11 | Two devices each running a session | Backend returns `ACTIVE_TIMER_EXISTS` for the second `start` | Conflict preserving both sessions' events, resolved by the engineer | US-CNF-008 |
 | S12 | Offline for days with a running session | Same as S1 on the next start | Gap exceeds the trigger, so "count through to now" is not preselected | US-REC-006, US-REC-007 |
 | S13 | Two tabs open | Timer owner lease and the single-session transaction | One tab owns heartbeats, the other displays state, and starting a second session fails locally | US-TMR-004 |
 | S14 | Heartbeat write failure | A write error | Warn, continue, recover from the last successful heartbeat | US-TMR-008 |
 | S15 | Event write fails mid-transition | The transaction aborts | Neither the event nor the projection changes, and the UI reports the failure | US-TMR-009 |
-| S16 | Background tab throttling | Heartbeats less frequent than configured | Recovery uses the last heartbeat, the prompt shows the gap | US-TMR-008 |
+| S16 | Background tab throttling | Heartbeats less frequent than configured (measured: 60 s in Chrome, 15 s in Firefox, hours in Safari) | Recovery uses the last heartbeat, the prompt shows the gap and says when it is unusually long | US-TMR-008 |
 | S17 | Correction made offline | Adjustment recorded while offline | Stored locally and shown as pending. It is distinguishable from server-confirmed adjustments and synchronizes exactly once | US-TMR-011, US-TMR-012 |
 | S18 | Two devices correct the same entry from the same prior version | Two adjustments with the same target and prior version | Both preserved, the entry is held at its last server-confirmed duration, the engineer resolves it, and the result is the same in either synchronization order | US-TMR-014 |
 | S19 | Correction would overlap another entry | Overlap detected when the correction is saved, or after synchronization when two devices' corrections together overlap | The overlap and its effect are shown, the correction takes effect only after explicit confirmation (or the offered non-overlapping duration is used), and a later-synchronized correction is held until confirmed | US-TMR-013 |
@@ -173,7 +173,7 @@ flowchart TD
 ## 8. Timer ownership across tabs
 
 - The timer owner lease (section 13 of [offline-and-sync.md](offline-and-sync.md)) designates which tab writes heartbeats. Events are always appended in an IndexedDB transaction that checks the session projection, so the single-session rule does not depend on the lease.
-- If the owner tab closes while another tab is open, the other tab can take over after confirming by BroadcastChannel that the owner is gone. The takeover is recorded as an `adopt` event with the measured gap. If the gap is within a small bound (**Proposed**: two heartbeat intervals), the session continues. If it is larger, the session is treated as interrupted, so there is never an unconfirmed long gap.
+- If the owner tab closes while another tab is open, the other tab can take over after confirming by BroadcastChannel that the owner is gone. The takeover is recorded as an `adopt` event with the measured gap. If the gap is within the bound (**2 minutes**, ADR-0041), the session continues. Two heartbeat intervals were too short, because a Chrome background tab writes a heartbeat only once a minute (Spike 3). If it is larger, the session is treated as interrupted, so there is never an unconfirmed long gap.
 - Epoch fencing makes sure a tab that lost ownership cannot write heartbeats or timer events.
 
 ## 9. Server reconciliation
@@ -191,9 +191,9 @@ flowchart TD
 ## 11. Interpretation notes
 
 - BR-REC-001 says "without a clean shutdown". Because clean shutdown cannot be detected reliably, the design treats every runtime change as an interruption, except an adoption by a live tab. This is a more cautious reading and does not change the rule. If you prefer a different interpretation (for example to skip the prompt for a reload within seconds), that would be a rule change and would be shown to you first.
-- The comparison at exactly the trigger (greater than or equal) is Proposed.
+- The comparison at exactly the trigger (greater than or equal) was confirmed after Spike 3 (ADR-0041).
 - Time corrections through adjustment events are approved (PC-04, ADR-0027). Section 13 describes the design. The details listed there as Proposed are validated in Spikes 3 and 4.
-- `adopt` events and the suspension threshold are Proposed and validated in Spike 3.
+- `adopt` events and the suspension threshold were validated in Spike 3 and settled by ADR-0041 (adoption bound 2 minutes, suspension threshold twice the heartbeat interval). See the [findings](spikes/spike-3-findings.md).
 
 ## 12. Rule traceability
 
@@ -249,7 +249,7 @@ Approved by the project owner (PC-04, [ADR-0027](../adr/0027-time-corrections-in
 |---|---|
 | `adjustmentId` | Client-generated ID. It is the idempotency identifier and is applied once |
 | `targetEventId` | The event that closes the entry's session (the `stop` event, or the `recover` event that stopped it). It identifies the entry |
-| `priorVersion` | The version of the entry's adjustment chain this adjustment builds on. 0 means the original events. A new adjustment has version `priorVersion` + 1 |
+| `priorVersion` | The adjustment this one builds on, recorded as the **ID of the parent adjustment** (none means the original events). The version is the depth in that chain. Spike 3 showed an integer alone is ambiguous after a resolution (ADR-0041) |
 | `proposedDuration` | The replacement effective duration |
 | `reason` | A required, non-empty text explaining the correction |
 | `actor` | The account and the device that made the adjustment |
@@ -262,8 +262,8 @@ The server receipt timestamp is added by the backend and stored separately. It i
 ### 13.3 Versions and the effective duration
 
 - The entry's chain starts at version 0, the duration derived from the original events.
-- Each adjustment claims `priorVersion` + 1. Adjustments that build on each other form a line. Two adjustments with the same target and the same `priorVersion` that do not resolve each other are **concurrent**.
-- **Effective duration:** with no concurrent adjustments, the effective duration is the `proposedDuration` of the latest adjustment in the line. With an unresolved conflict, it is the **held duration**: the last server-confirmed duration of the version they were both based on.
+- Each adjustment names its parent. Adjustments that build on each other form a line. Two adjustments with the same target and the same parent that do not resolve each other are **concurrent**. A resolving adjustment has the shared parent and lists the adjustments it resolves.
+- **Effective duration:** with no concurrent adjustments, the effective duration is the `proposedDuration` of the latest adjustment in the line. With an unresolved conflict, it is the **held duration**: the last server-confirmed duration of the version they were both based on. The derived result also records which adjustment the effective or held duration comes from, so an overlap confirmed on that adjustment stays confirmed (Spike 3).
 - A correction is applied on this device immediately and is labelled **pending**. The server-confirmed value is always available next to it.
 - **Occupied interval (Proposed):** an entry occupies the time from its original start to the original start plus its effective duration plus its originally recorded paused time. Overlap is evaluated on occupied intervals. Spike 3 validates this definition and the treatment of pauses.
 - A duration of zero is allowed with a reason (an accidental start). **Proposed.**
@@ -321,7 +321,7 @@ flowchart TD
 
 ### 13.6 Concurrent adjustments
 
-- Two or more adjustments with the same target and `priorVersion` are all stored. The server never rejects them as stale. The entry is derived as in conflict (BR-TMR-016).
+- Two or more adjustments with the same target and the same parent adjustment are all stored. The server never rejects them as stale. The entry is derived as in conflict (BR-TMR-016).
 - The **proposals** to compare are the latest adjustments of each branch. Every adjustment, its reason, actor and timestamp remain in the audit history.
 - The entry counts at the held duration until the engineer resolves it.
 - Resolution is a **resolving adjustment**: it chooses one proposal's duration or states a new one, with a reason, lists the adjustments it resolves, and builds on the version they shared. After it, the line continues from the resolving adjustment, and the preserved proposals stay in the history.
@@ -355,7 +355,7 @@ The history shows the original values, every adjustment in order with its prior 
 
 ### 13.9 Details still Proposed
 
-- The occupied-interval definition and the treatment of pauses (13.3).
-- Allowing a zero duration (13.3).
-- Holding a later-synchronized correction that creates an overlap after synchronization (13.5).
+- The occupied-interval definition and the treatment of pauses (13.3). They behaved as expected in the Spike 3 tests (touching, one minute, containing and several overlaps), and stay Proposed until you approve them.
+- Allowing a zero duration (13.3). Accepted by the Spike 3 model, still Proposed.
+- Holding a later-synchronized correction that creates an overlap after synchronization (13.5). In Spike 3, holding every adjustment involved kept the result independent of synchronization order. Which one is held is decided in Spike 4.
 - The wording and layout of the correction flow, decided in the design system roadmap phase.

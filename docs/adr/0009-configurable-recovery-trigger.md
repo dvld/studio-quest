@@ -1,6 +1,6 @@
 # ADR-0009: Make the interrupted-session recovery trigger configurable
 
-- Status: Accepted
+- Status: Accepted (boundary comparison confirmed by ADR-0041)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 01 refinements
@@ -15,6 +15,7 @@ When a timer is interrupted (browser crash, closed laptop), the application cann
 - The preselected option is always "keep time up to the last heartbeat".
 - The **recovery trigger** is a configurable duration with a default of **12 hours**. When the gap exceeds it, "count time through to now" is not preselected, and the engineer must pick an explicit end time or deliberately confirm the full gap.
 - There is no calendar-day rule.
+- A gap at or past the trigger counts as exceeding it, so exactly 12 hours exceeds it (confirmed in Spike 3, ADR-0041).
 - The trigger is configuration data, so changing it needs an ADR but no logic change.
 
 ## Consequences

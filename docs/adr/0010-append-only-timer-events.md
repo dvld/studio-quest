@@ -1,6 +1,6 @@
 # ADR-0010: Record time as append-only events with two clocks and a local heartbeat
 
-- Status: Accepted (the consequence about corrections is amended by ADR-0027)
+- Status: Accepted (the consequence about corrections is amended by ADR-0027; ordering, the heartbeat interval and takeover are settled by ADR-0041)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 00 and Phase 01 decisions
@@ -12,9 +12,9 @@ Time tracking is the data most worth protecting. It must survive browser restart
 ## Decision
 
 - Timer activity is stored as append-only events (`start`, `pause`, `resume`, `stop`) with client-generated IDs. Events are never edited or deleted. Time entries and elapsed time are derived from events.
-- Each event records a UTC wall-clock timestamp, a monotonic clock reading (used only within one uninterrupted runtime), a device ID and a runtime ID.
+- Each event records a UTC wall-clock timestamp, a monotonic clock reading (used only within one uninterrupted runtime), a device ID and a runtime ID. Events in a session are ordered by a device sequence number, not by wall time (ADR-0041).
 - The server receipt timestamp is stored separately and never replaces the device timestamp. Large discrepancies are flagged for review during reconciliation and never silently adjusted.
-- While a timer runs, a local-only heartbeat (last known alive timestamp) is written to IndexedDB at a configurable interval, with a default between 15 and 30 seconds, fixed in the data modeling roadmap phase.
+- While a timer runs, a local-only heartbeat (last known alive timestamp) is written to IndexedDB at a configurable interval. Spike 3 set the default to 15 seconds, with an extra write when the tab is hidden and when it is shown (ADR-0041).
 - Recovery decisions are stored as events (ADR-0009).
 - There is at most one active timer per user, enforced locally and by the backend. Two running timers on two devices are a conflict the engineer resolves.
 
