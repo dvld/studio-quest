@@ -1,6 +1,6 @@
 # Spike 3: Interrupted Timer Recovery
 
-Status: **Proposed. Not started.** Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [timer-reliability.md](../timer-reliability.md). Related decisions: [ADR-0027](../../adr/0027-time-corrections-in-the-mvp.md), [ADR-0009](../../adr/0009-configurable-recovery-trigger.md), [ADR-0010](../../adr/0010-append-only-timer-events.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md).
+Status: **Done (roadmap phase 05, M2). Recommendation: adjust**, see [spike-3-findings.md](spike-3-findings.md). Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [timer-reliability.md](../timer-reliability.md). Related decisions: [ADR-0027](../../adr/0027-time-corrections-in-the-mvp.md), [ADR-0009](../../adr/0009-configurable-recovery-trigger.md), [ADR-0010](../../adr/0010-append-only-timer-events.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md).
 
 Needs no AWS. Uses a fake server.
 

@@ -112,3 +112,4 @@ The event or date that should make us revisit this decision.
 | [0038](0038-amplify-backend-packages-and-audit-findings.md) | Install the Amplify backend packages as development dependencies and accept their audit findings until deployment | Accepted |
 | [0039](0039-github-plan-and-branch-protection.md) | Stay on GitHub Free, and replace branch protection and secret scanning with local and CI checks | Accepted |
 | [0040](0040-single-record-atomic-local-writes.md) | Save each atomic local change as one IndexedDB record | Accepted |
+| [0041](0041-timer-ordering-takeover-and-heartbeat.md) | Order timer events by device sequence, link corrections to their parent, and size heartbeats, takeover and leases for throttled tabs | Accepted |

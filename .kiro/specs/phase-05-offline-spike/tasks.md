@@ -26,6 +26,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Covers (evidence):** BR-TMR-001 to BR-TMR-016
 - **Tests:** at least 500 generated event and interruption sequences and at least 200 generated adjustment sequences (`fast-check`, fixed seeds), boundary cases at the recovery trigger, and heartbeat and sleep measurements in three browsers.
 - **Done when:** the findings, the timer state machine, the failure table, the scenario catalog and updates to `timer-reliability.md`, ADR-0009, ADR-0010 and R-13 and R-20 are merged.
+- **Result (2026-12-15):** recommendation adjust, approved by the owner (ADR-0041): order by device sequence, corrections linked to their parent, 15 s heartbeat with writes on visibility changes, 2-minute adoption bound and lease length, "at or past" the trigger. Throttling and sleep were measured by hand on macOS, because Playwright reports every page as visible. Findings in `docs/architecture/spikes/spike-3-findings.md`. Spike code on `spike/phase-05-s3-timer` (`e353f5a`).
 
 ## Task M3: Gate G3 request
 
