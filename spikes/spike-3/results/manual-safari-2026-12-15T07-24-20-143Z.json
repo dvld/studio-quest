@@ -1,0 +1,420 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15",
+  "startedAt": "2026-12-14T22:45:45.990Z",
+  "heartbeat": [
+    {
+      "wall": 1797288345990,
+      "mono": 1618,
+      "visible": "visible"
+    },
+    {
+      "wall": 1797288361084,
+      "mono": 16711.000000000004,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288376184,
+      "mono": 31811,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288391287,
+      "mono": 46916.00000000001,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288406367,
+      "mono": 61995.00000000001,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288421467,
+      "mono": 77095,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288436567,
+      "mono": 92195.00000000001,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288451667,
+      "mono": 107296,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288466767,
+      "mono": 122396,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288481868,
+      "mono": 137497,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288496966,
+      "mono": 152595,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288541101,
+      "mono": 196731,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288581100,
+      "mono": 236731,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288621116,
+      "mono": 276747,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288661100,
+      "mono": 316733,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288701096,
+      "mono": 356732,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288741176,
+      "mono": 396813,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288781176,
+      "mono": 436813,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288821209,
+      "mono": 476847.00000000006,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797319458720,
+      "mono": 11695807,
+      "visible": "hidden"
+    }
+  ],
+  "probe": [
+    {
+      "wall": 1797288345990,
+      "mono": 1618,
+      "visible": "visible"
+    },
+    {
+      "wall": 1797288346992,
+      "mono": 2619,
+      "visible": "visible"
+    },
+    {
+      "wall": 1797288347993,
+      "mono": 3620,
+      "visible": "visible"
+    },
+    {
+      "wall": 1797288348994,
+      "mono": 4621,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288350094,
+      "mono": 5721,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288351192,
+      "mono": 6819,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288352292,
+      "mono": 7919.000000000001,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288353392,
+      "mono": 9019,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288354418,
+      "mono": 10045,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288355517,
+      "mono": 11144,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288356617,
+      "mono": 12245.000000000002,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288361650,
+      "mono": 17278,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288364667,
+      "mono": 20294,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288373362,
+      "mono": 28990.000000000004,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288377367,
+      "mono": 32995,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288394862,
+      "mono": 50490,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288401216,
+      "mono": 56874,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288436314,
+      "mono": 91943,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288461119,
+      "mono": 116748,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288501118,
+      "mono": 156748,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288541101,
+      "mono": 196731,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288581101,
+      "mono": 236731,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288621117,
+      "mono": 276747,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288661106,
+      "mono": 316737,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288701097,
+      "mono": 356733,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288741177,
+      "mono": 396814,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288781176,
+      "mono": 436813,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797288821209,
+      "mono": 476847.00000000006,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797319458721,
+      "mono": 11695808,
+      "visible": "hidden"
+    },
+    {
+      "wall": 1797319459722,
+      "mono": 11696809.000000002,
+      "visible": "visible"
+    }
+  ],
+  "events": [
+    {
+      "type": "focus",
+      "wall": 1797288344439,
+      "mono": 66,
+      "visible": "visible"
+    },
+    {
+      "type": "focus",
+      "wall": 1797288344439,
+      "mono": 66,
+      "visible": "visible"
+    },
+    {
+      "type": "blur",
+      "wall": 1797288348146,
+      "mono": 3773,
+      "visible": "visible"
+    },
+    {
+      "type": "visibility:hidden",
+      "wall": 1797288348177,
+      "mono": 3804.0000000000005,
+      "visible": "hidden"
+    },
+    {
+      "type": "focus",
+      "wall": 1797319458741,
+      "mono": 11695827.000000002,
+      "visible": "hidden"
+    },
+    {
+      "type": "visibility:visible",
+      "wall": 1797319458744,
+      "mono": 11695831,
+      "visible": "visible"
+    }
+  ],
+  "summary": {
+    "ticks": 20,
+    "hiddenMinutes": 195,
+    "maxGapVisibleMs": 0,
+    "maxGapHiddenMs": 11218960,
+    "largestWallMinusMonoMs": 19418551,
+    "largestProbeGapMs": 11218961
+  },
+  "heartbeatGaps": [
+    {
+      "monoGapMs": 15093,
+      "wallMinusMonoMs": 1,
+      "hidden": true,
+      "at": 1797288361084
+    },
+    {
+      "monoGapMs": 15100,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288376184
+    },
+    {
+      "monoGapMs": 15105,
+      "wallMinusMonoMs": -2,
+      "hidden": true,
+      "at": 1797288391287
+    },
+    {
+      "monoGapMs": 15079,
+      "wallMinusMonoMs": 1,
+      "hidden": true,
+      "at": 1797288406367
+    },
+    {
+      "monoGapMs": 15100,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288421467
+    },
+    {
+      "monoGapMs": 15100,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288436567
+    },
+    {
+      "monoGapMs": 15101,
+      "wallMinusMonoMs": -1,
+      "hidden": true,
+      "at": 1797288451667
+    },
+    {
+      "monoGapMs": 15100,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288466767
+    },
+    {
+      "monoGapMs": 15101,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288481868
+    },
+    {
+      "monoGapMs": 15098,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288496966
+    },
+    {
+      "monoGapMs": 44136,
+      "wallMinusMonoMs": -1,
+      "hidden": true,
+      "at": 1797288541101
+    },
+    {
+      "monoGapMs": 40000,
+      "wallMinusMonoMs": -1,
+      "hidden": true,
+      "at": 1797288581100
+    },
+    {
+      "monoGapMs": 40016,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288621116
+    },
+    {
+      "monoGapMs": 39986,
+      "wallMinusMonoMs": -2,
+      "hidden": true,
+      "at": 1797288661100
+    },
+    {
+      "monoGapMs": 39999,
+      "wallMinusMonoMs": -3,
+      "hidden": true,
+      "at": 1797288701096
+    },
+    {
+      "monoGapMs": 40081,
+      "wallMinusMonoMs": -1,
+      "hidden": true,
+      "at": 1797288741176
+    },
+    {
+      "monoGapMs": 40000,
+      "wallMinusMonoMs": 0,
+      "hidden": true,
+      "at": 1797288781176
+    },
+    {
+      "monoGapMs": 40034,
+      "wallMinusMonoMs": -1,
+      "hidden": true,
+      "at": 1797288821209
+    },
+    {
+      "monoGapMs": 11218960,
+      "wallMinusMonoMs": 19418551,
+      "hidden": true,
+      "at": 1797319458720
+    }
+  ]
+}
