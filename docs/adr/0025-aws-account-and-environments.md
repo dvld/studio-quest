@@ -17,7 +17,7 @@ ADR-0006 chose one AWS account, ADR-0007 chose us-east-2 and ADR-0008 set the br
 - **Isolation measures** inside the account: separate Amplify deployments, Cognito user pools and data tables per environment, environment names in resource names and tags, least-privilege IAM, no production data in sandboxes, and AWS Budgets per environment.
 - **Reassess separate AWS accounts before public launch.** The reassessment is a gate in the roadmap phase 15 checklist. Triggers that bring it forward: real customer data, a compliance request, a production incident exposing account-level risk, or growth of the team with access to AWS.
 - **Budgets and cost alerts** are in place before anything is deployed to an environment (recommendations in `docs/architecture/environments-and-cost.md`).
-- Nothing is provisioned until the relevant roadmap phase is approved. The sandbox for Spike 2 needs a separate approval.
+- Nothing is provisioned until the relevant roadmap phase is approved. The sandbox for Spike 2 needs a separate approval. (Approved at gate G3. It existed for about one day on 2026-12-15, isolated by name and by the tags `project=studioquest` and `environment=sandbox`, and was torn down with a recorded check. See the [Spike 2 findings](../architecture/spikes/spike-2-findings.md).)
 
 ## Consequences
 

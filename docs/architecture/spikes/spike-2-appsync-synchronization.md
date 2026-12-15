@@ -1,6 +1,6 @@
 # Spike 2: AppSync Synchronization
 
-Status: **Proposed. Not started. Needs a separate AWS approval before any provisioning.** Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), sections 4 to 10, and [backend-and-aws.md](../backend-and-aws.md). Related decisions: [ADR-0019](../../adr/0019-authentication-settings.md), [ADR-0023](../../adr/0023-appsync-mutations-and-derived-analytics.md), [ADR-0025](../../adr/0025-aws-account-and-environments.md).
+Status: **Done (roadmap phase 05, M4). Recommendation: adjust**, see [spike-2-findings.md](spike-2-findings.md). Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), sections 4 to 10, and [backend-and-aws.md](../backend-and-aws.md). Related decisions: [ADR-0019](../../adr/0019-authentication-settings.md), [ADR-0023](../../adr/0023-appsync-mutations-and-derived-analytics.md), [ADR-0025](../../adr/0025-aws-account-and-environments.md).
 
 ## Objective
 

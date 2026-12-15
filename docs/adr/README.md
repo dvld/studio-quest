@@ -113,3 +113,4 @@ The event or date that should make us revisit this decision.
 | [0039](0039-github-plan-and-branch-protection.md) | Stay on GitHub Free, and replace branch protection and secret scanning with local and CI checks | Accepted |
 | [0040](0040-single-record-atomic-local-writes.md) | Save each atomic local change as one IndexedDB record | Accepted |
 | [0041](0041-timer-ordering-takeover-and-heartbeat.md) | Order timer events by device sequence, link corrections to their parent, and size heartbeats, takeover and leases for throttled tabs | Accepted |
+| [0042](0042-lambda-write-gateway.md) | Write through a Lambda write gateway that calls the domain libraries and applies one DynamoDB transaction per operation | Accepted |

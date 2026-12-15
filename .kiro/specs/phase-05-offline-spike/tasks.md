@@ -42,6 +42,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Objective:** answer the eleven technical questions in `spike-2-appsync-synchronization.md`.
 - **Covers (evidence):** BR-SYN-003, BR-SYN-004, BR-SYN-008, BR-CNF-001, BR-ENT-001, BR-ENT-004, BR-ENT-012, BR-TMR-001
 - **Done when:** the findings, the write path design, the typed error mapping, the idempotency retention policy, the cost estimate, the teardown record and updates to `backend-and-aws.md`, `offline-and-sync.md`, ADR-0019, ADR-0023, ADR-0025 and R-03, R-12 and R-19 are merged.
+- **Result (2026-12-15):** recommendation adjust, approved by the owner: a Lambda write gateway calling the libraries, with one DynamoDB transaction per operation (ADR-0042); the idempotency retention policy (90 days); new risk R-75 (an ID token still works after sign-out). Every acceptance criterion met; R-03 Closed. The sandbox existed for about one day and was torn down with a recorded check. Findings in `docs/architecture/spikes/spike-2-findings.md`. Spike code on `spike/phase-05-s2-appsync` (`5a41c2a`).
 
 ## Task M5: Spike 4, conflict detection and resolution
 

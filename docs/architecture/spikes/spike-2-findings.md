@@ -1,6 +1,6 @@
 # Spike 2 Findings: AppSync Synchronization
 
-Status: roadmap phase 05, milestone M4. **Draft. Recommendation: adjust, with one decision open (the write path, below).** Part of the [spike program](README.md). Plan: [spike-2-appsync-synchronization.md](spike-2-appsync-synchronization.md). Gate: [gate-g3-request.md](gate-g3-request.md). Terms are defined in the [glossary](../../product/glossary.md).
+Status: roadmap phase 05, milestone M4. **Recommendation: adjust** (approved by the project owner on 2026-12-15: a Lambda write gateway, [ADR-0042](../../adr/0042-lambda-write-gateway.md); the idempotency retention policy; risk R-75). The actual cost is added when billing shows it. Part of the [spike program](README.md). Plan: [spike-2-appsync-synchronization.md](spike-2-appsync-synchronization.md). Gate: [gate-g3-request.md](gate-g3-request.md). Terms are defined in the [glossary](../../product/glossary.md).
 
 The spike backend, client scenarios and raw results are on the branch `spike/phase-05-s2-appsync` (commit `5a41c2a`), which is never merged.
 
@@ -72,7 +72,7 @@ The server checks the lock and idempotency only. It does not check that a timer 
 
 After a marker expires, a retried update is refused as `STALE_VERSION` instead of `DUPLICATE_OPERATION`. The client then reads the entity: if its last operation ID is the operation's own ID, the operation was applied. The expiry path itself was not exercised (**Unverified**).
 
-**Proposed retention policy:** markers expire after 90 days; the client warns when its oldest pending operation is 60 days old; an operation older than 90 days is resolved by reading the entity's last operation ID, never by reapplying it blindly. This closes R-29 once approved.
+**Retention policy (approved):** markers expire after 90 days; an operation older than 60 days is held with a warning until the engineer sends or exports it; an operation older than 90 days is resolved by reading the entity's last operation ID, never by reapplying it blindly. It is recorded in `offline-and-sync.md`, section 6, and mitigates R-29.
 
 ### Q8. Cost per session and delta pull
 
@@ -100,7 +100,7 @@ The delta pull by owner and update time (a secondary index) returned all new not
 
 **Unverified:** the feature plan (the pool does not report a tier), account lockout behavior, and production email sending. The pool uses Cognito's default sender, which has a low daily sending limit; production needs SES. Deletion protection was off, which is right for a sandbox and must be on for production.
 
-## The write path: decision needed
+## The write path (decided: option A, ADR-0042)
 
 The spike proved the transactions, conditions and error mapping in AppSync JavaScript resolvers. Those resolvers cannot import the domain libraries: AppSync runs each resolver file as it is, in a restricted runtime. The backend standards require business rules in `libs/*` and a write path that calls `entitlements` (EP-ENT) and `workflow-engine` (EP-WFV). The tier-dependent limit, capabilities and workflow structure checks therefore cannot live in resolvers.
 
@@ -110,7 +110,7 @@ The spike proved the transactions, conditions and error mapping in AppSync JavaS
 | B. Resolvers where a condition is enough, Lambda where a library is needed | Timer events and note updates through resolvers, creations and workflow writes through the gateway | Lowest latency for frequent writes | Two write paths, rules split between resolver code and libraries |
 | C. Resolvers only | As in the spike | Fastest, no Lambda | Cannot meet EP-ENT and EP-WFV, contradicts the backend standards |
 
-**Recommendation: A**, with the gateway's latency and cold starts measured in the short Spike 4 sandbox window before the data modeling roadmap phase relies on it.
+**Decided: A** (ADR-0042). The gateway's latency and cold starts are measured in the short Spike 4 sandbox window before the data modeling roadmap phase relies on it.
 
 ## Deployment record
 
@@ -141,6 +141,9 @@ Observed: the agent's shell shares the owner's terminal, so it inherited the rol
 - Kept on purpose: the `studioquest-sandbox-deployer` role and profile (for the Spike 4 window) and the StudioQuest budget.
 - **Actual cost:** pending (Cost Explorer lags by about a day).
 
-## Documents to update after the write-path decision
+## Documents updated
 
-`backend-and-aws.md` (sections 2, 3, 4, 6 and 7), `offline-and-sync.md` (idempotency retention), ADR-0019 (verified settings), ADR-0023 (write path), ADR-0025 (sandbox experience), a new ADR for the write path, and the risk register (R-03 Closed, R-12, R-19, R-26, R-29, and a new risk for the ID token after sign-out).
+- [backend-and-aws.md](../backend-and-aws.md): sections 1, 2, 4, 6 and 7.
+- [offline-and-sync.md](../offline-and-sync.md): section 6 (the idempotency retention policy).
+- [ADR-0042](../../adr/0042-lambda-write-gateway.md) (new), [ADR-0019](../../adr/0019-authentication-settings.md), [ADR-0023](../../adr/0023-appsync-mutations-and-derived-analytics.md) and [ADR-0025](../../adr/0025-aws-account-and-environments.md).
+- [risk-register.md](../risk-register.md): R-03 Closed, R-12 and R-29 Mitigated, R-19 and R-26 updated, new R-75.

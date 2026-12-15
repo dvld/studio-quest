@@ -726,7 +726,7 @@ function checkArchitecture() {
   });
   // R-02 and R-03 need a deployed environment, so they stay Unverified until that test is run.
   // R-02 was run at gate G2: it may leave Unverified only when the row links to the deployed
-  // evidence in environments.md and that section exists. R-03 waits for a deployed Lambda.
+  // evidence in environments.md and that section exists. R-03 was run in Spike 2 (below).
   // R-01, R-04 and R-05 are tested by the compatibility validation, so they may leave Unverified
   // only when the evidence document and the recorded results exist and the row links to them.
   const evidenceFiles = [
@@ -753,7 +753,18 @@ function checkArchitecture() {
       continue;
     }
     if (id === 'R-03') {
-      err('architecture', `${id} needs a deployed test and must stay Unverified until it is run`);
+      // R-03 was run in the Spike 2 sandbox: it may leave Unverified only when the row links to
+      // the Spike 2 findings and they record the deployed Node 24 function.
+      const findings = 'docs/architecture/spikes/spike-2-findings.md';
+      const findingsText = exists(findings) ? read(findings) : '';
+      if (
+        !row.includes('spike-2-findings.md') ||
+        !findingsText.includes('A trivial Node 24 function deploys and runs | Met')
+      )
+        err(
+          'architecture',
+          'R-03 is marked tested but does not link to the Spike 2 evidence of a deployed Node 24 function',
+        );
       continue;
     }
     for (const file of evidenceFiles) {
