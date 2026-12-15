@@ -44,6 +44,7 @@ This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-
 | [spikes/spike-2-appsync-synchronization.md](spikes/spike-2-appsync-synchronization.md) | Spike 2 plan | Proposed |
 | [spikes/spike-3-timer-recovery.md](spikes/spike-3-timer-recovery.md) | Spike 3 plan | Done |
 | [spikes/spike-3-findings.md](spikes/spike-3-findings.md) | Spike 3 findings: recommendation adjust (ADR-0041) | Evidence (roadmap phase 05) |
+| [spikes/gate-g3-request.md](spikes/gate-g3-request.md) | Gate G3 request: the developer sandbox for Spikes 2 and 4 | Approved |
 | [spikes/spike-4-conflict-detection-and-resolution.md](spikes/spike-4-conflict-detection-and-resolution.md) | Spike 4 plan | Proposed |
 
 ## Decisions recorded in Phase 03

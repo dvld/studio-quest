@@ -33,6 +33,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Branch:** `chore/phase-05-g3-request`
 - **Objective:** a written gate G3 request as described in `design.md`, plus the review of the ADR-0038 audit findings.
 - **Done when:** the owner approves or changes the request. No AWS change happens in this task.
+- **Result (2026-12-15):** approved as written (G3-1 to G3-5): a sandbox for at most 10 calendar days, a USD 5 StudioQuest budget, the MFA-only deployer role, the owner runs every creating and deleting command, and the Amplify pins stay (ADR-0038 reviewed). Request in `docs/architecture/spikes/gate-g3-request.md`.
 
 ## Task M4: Spike 2, AppSync synchronization
 

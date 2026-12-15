@@ -23,6 +23,8 @@ Each spike document has: objective, scope, technical questions, acceptance crite
 
 ## Gating: AWS provisioning needs a separate approval
 
+The request for Spikes 2 and 4 is [gate-g3-request.md](gate-g3-request.md).
+
 Before Spike 2, and before the server half of Spike 4, I will ask for approval with:
 - The exact AWS resources to be created, in a developer sandbox in us-east-2 (never staging or production).
 - The AWS Budget and alert that exists before anything is created.
