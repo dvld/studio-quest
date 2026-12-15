@@ -26,7 +26,7 @@ export function users() {
 }
 
 export const id = (prefix) => `${prefix}-${randomUUID()}`;
-export const password = () => `${randomBytes(18).toString('base64url')}Aa1!`;
+export const password = () => `Sq${randomBytes(18).toString('hex')}Aa1!`;
 
 async function cognito(region, target, body) {
   const res = await fetch(`https://cognito-idp.${region}.amazonaws.com/`, {

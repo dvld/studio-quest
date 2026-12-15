@@ -22,17 +22,18 @@ if (command === 'create') {
   for (const name of ['a', 'b']) {
     const email = `sq-spike2-${name}-${Date.now().toString(36)}@example.com`;
     const pw = password();
-    aws('admin-create-user', '--username', email, '--message-action', 'SUPPRESS', '--user-attributes', `Name=email,Value=${email}`, 'Name=email_verified,Value=true');
-    aws('admin-set-user-password', '--username', email, '--password', pw, '--permanent');
+    aws('admin-create-user', `--username=${email}`, '--message-action=SUPPRESS', '--user-attributes', `Name=email,Value=${email}`, 'Name=email_verified,Value=true');
+    // Recorded before the password is set, so delete also removes a user from a failed run.
     created.push({ name, email, password: pw });
+    mkdirSync(localDir, { recursive: true });
+    writeFileSync(file, `${JSON.stringify(created, null, 2)}\n`);
+    chmodSync(file, 0o600);
+    aws('admin-set-user-password', `--username=${email}`, `--password=${pw}`, '--permanent');
   }
-  mkdirSync(localDir, { recursive: true });
-  writeFileSync(file, `${JSON.stringify(created, null, 2)}\n`);
-  chmodSync(file, 0o600);
   console.log(`Created ${String(created.length)} test users in ${cfg.userPoolId}. Details in spikes/spike-2/.local/ (gitignored).`);
 } else if (command === 'delete') {
   for (const u of users()) {
-    aws('admin-delete-user', '--username', u.email);
+    aws('admin-delete-user', `--username=${u.email}`);
     console.log(`Deleted ${u.email}`);
   }
   rmSync(file, { force: true });
