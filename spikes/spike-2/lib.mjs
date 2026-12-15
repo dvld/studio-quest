@@ -10,6 +10,7 @@ export function outputs() {
   const file = join(root, 'amplify_outputs.json');
   if (!existsSync(file)) throw new Error('amplify_outputs.json not found: deploy the sandbox first');
   const o = JSON.parse(readFileSync(file, 'utf8'));
+  if (!o.auth || !o.data) throw new Error('amplify_outputs.json has no auth or data section: the last deploy did not succeed');
   return {
     region: o.auth.aws_region,
     userPoolId: o.auth.user_pool_id,
