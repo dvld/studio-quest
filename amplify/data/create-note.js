@@ -9,7 +9,7 @@ export function request(ctx) {
   if (id.length > 64 || opId.length > 64 || body.length > 10000) util.error('Input too long', 'VALIDATION_FAILED');
   const owner = `${ctx.identity.sub}::${ctx.identity.username}`;
   const now = util.time.nowISO8601();
-  const expiresAt = util.time.nowEpochSeconds() + Number(ctx.env.IDEMPOTENCY_RETENTION_SECONDS);
+  const expiresAt = util.time.nowEpochSeconds() + (ctx.env.IDEMPOTENCY_RETENTION_SECONDS * 1);
   return {
     operation: 'TransactWriteItems',
     transactItems: [

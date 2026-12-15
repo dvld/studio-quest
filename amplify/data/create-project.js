@@ -10,7 +10,7 @@ export function request(ctx) {
   if (id.length > 64 || name.length > 200) util.error('Input too long', 'VALIDATION_FAILED');
   const owner = `${ctx.identity.sub}::${ctx.identity.username}`;
   const now = util.time.nowISO8601();
-  const limit = Number(ctx.env.FREE_PROJECT_LIMIT);
+  const limit = (ctx.env.FREE_PROJECT_LIMIT * 1);
   return {
     operation: 'TransactWriteItems',
     transactItems: [
