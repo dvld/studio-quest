@@ -1,0 +1,15 @@
+{
+  "seed": 20270102,
+  "scenarios": 300,
+  "held": 107,
+  "overlapsFoundAfterSync": 312,
+  "trimmed": 169,
+  "confirmed": 143,
+  "orderDiffers": 0,
+  "deletedEvents": 0,
+  "doubleCounted": 0,
+  "twoActive": 0,
+  "unsettled": 0,
+  "bothRunning": 11,
+  "firstProblems": []
+}

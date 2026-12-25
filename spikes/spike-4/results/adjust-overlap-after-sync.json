@@ -1,0 +1,10 @@
+{
+  "arrival": {
+    "deviceZeroFirst": "E0=150 E1=0 held",
+    "deviceOneFirst": "E0=40 held E1=60"
+  },
+  "derived": {
+    "deviceZeroFirst": "E0=40 held E1=0 held",
+    "deviceOneFirst": "E0=40 held E1=0 held"
+  }
+}

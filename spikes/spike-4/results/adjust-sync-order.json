@@ -1,0 +1,27 @@
+{
+  "seed": 20270103,
+  "derived": {
+    "policy": "derived",
+    "sequences": 300,
+    "adjustments": 7546,
+    "orderDiffers": 0,
+    "lost": 0,
+    "unconfirmedOverlap": 0,
+    "finalConflicts": 1076,
+    "heldForOverlap": 6,
+    "maxProposals": 2,
+    "maxHistoryPerEntry": 11
+  },
+  "arrival": {
+    "policy": "arrival",
+    "sequences": 300,
+    "adjustments": 7546,
+    "orderDiffers": 0,
+    "lost": 0,
+    "unconfirmedOverlap": 2,
+    "finalConflicts": 1076,
+    "heldForOverlap": 4,
+    "maxProposals": 2,
+    "maxHistoryPerEntry": 11
+  }
+}
