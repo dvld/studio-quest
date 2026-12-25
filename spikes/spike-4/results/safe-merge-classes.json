@@ -1,0 +1,156 @@
+{
+  "seed": 20261231,
+  "pairsPerKind": 6000,
+  "rows": {
+    "note: note.edit + note.edit (same target)": {
+      "pairs": 6000,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override (same target)": {
+      "pairs": 247,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override": {
+      "pairs": 1234,
+      "commute": 1234,
+      "invariantBroken": 0,
+      "bothVisible": 1234
+    },
+    "workflow: workflow.budget.override + workflow.reorder": {
+      "pairs": 3038,
+      "commute": 3038,
+      "invariantBroken": 0,
+      "bothVisible": 3038
+    },
+    "workflow: workflow.reorder + workflow.reorder": {
+      "pairs": 696,
+      "commute": 696,
+      "invariantBroken": 0,
+      "bothVisible": 696
+    },
+    "workflow: workflow.reorder + workflow.reorder (same target)": {
+      "pairs": 785,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "task: task.checklist.set + task.flag.set": {
+      "pairs": 1604,
+      "commute": 1604,
+      "invariantBroken": 0,
+      "bothVisible": 1604
+    },
+    "task: task.checklist.set + task.complete (same target)": {
+      "pairs": 48,
+      "commute": 0,
+      "invariantBroken": 48,
+      "bothVisible": 0
+    },
+    "task: task.checklist.set + task.checklist.set (same target)": {
+      "pairs": 1450,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "task: task.checklist.set + task.flag.clear": {
+      "pairs": 1310,
+      "commute": 1310,
+      "invariantBroken": 0,
+      "bothVisible": 1310
+    },
+    "task: task.flag.clear + task.flag.clear (same target)": {
+      "pairs": 626,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "task: task.flag.set + task.flag.set (same target)": {
+      "pairs": 807,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "task: task.complete + task.flag.set": {
+      "pairs": 49,
+      "commute": 49,
+      "invariantBroken": 0,
+      "bothVisible": 49
+    },
+    "task: task.complete + task.complete (same target)": {
+      "pairs": 53,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "task: task.complete + task.flag.clear": {
+      "pairs": 53,
+      "commute": 53,
+      "invariantBroken": 0,
+      "bothVisible": 53
+    },
+    "project: project.set(bpm) + project.set(endDate)": {
+      "pairs": 1248,
+      "commute": 1248,
+      "invariantBroken": 0,
+      "bothVisible": 1248
+    },
+    "project: project.set(endDate) + project.set(name)": {
+      "pairs": 1272,
+      "commute": 1272,
+      "invariantBroken": 0,
+      "bothVisible": 1272
+    },
+    "project: project.set(endDate) + project.set(endDate) (same target)": {
+      "pairs": 1204,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "project: project.set(bpm) + project.set(status)": {
+      "pairs": 239,
+      "commute": 239,
+      "invariantBroken": 0,
+      "bothVisible": 239
+    },
+    "project: project.set(endDate) + project.set(status) (same target)": {
+      "pairs": 395,
+      "commute": 0,
+      "invariantBroken": 145,
+      "bothVisible": 0
+    },
+    "project: project.set(name) + project.set(name) (same target)": {
+      "pairs": 299,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "project: project.set(bpm) + project.set(bpm) (same target)": {
+      "pairs": 308,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "project: project.set(bpm) + project.set(name)": {
+      "pairs": 667,
+      "commute": 667,
+      "invariantBroken": 0,
+      "bothVisible": 667
+    },
+    "project: project.set(status) + project.set(status) (same target)": {
+      "pairs": 134,
+      "commute": 0,
+      "invariantBroken": 0,
+      "bothVisible": 0
+    },
+    "project: project.set(name) + project.set(status)": {
+      "pairs": 234,
+      "commute": 234,
+      "invariantBroken": 0,
+      "bothVisible": 234
+    }
+  }
+}

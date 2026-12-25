@@ -1,0 +1,152 @@
+{
+  "seed": 20261228,
+  "sequences": 100,
+  "edits": 1673,
+  "conflictRecords": 16,
+  "conflictRecordsByKind": {
+    "workflow": 7,
+    "note": 8,
+    "task": 1
+  },
+  "concurrentPairsByKind": {
+    "workflow": {
+      "total": 587,
+      "mergeable": 0
+    },
+    "task": {
+      "total": 29,
+      "mergeable": 0
+    },
+    "note": {
+      "total": 552,
+      "mergeable": 0
+    },
+    "project": {
+      "total": 20,
+      "mergeable": 11
+    }
+  },
+  "concurrentPairsByCategory": {
+    "note: note.edit + note.edit (same target)": {
+      "total": 549,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.reorder": {
+      "total": 294,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override": {
+      "total": 109,
+      "mergeable": 0
+    },
+    "workflow: workflow.reorder + workflow.reorder (same target)": {
+      "total": 82,
+      "mergeable": 0
+    },
+    "workflow: workflow.reorder + workflow.reorder": {
+      "total": 75,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override (same target)": {
+      "total": 25,
+      "mergeable": 0
+    },
+    "project: project.set + project.set": {
+      "total": 11,
+      "mergeable": 11
+    },
+    "task: task.checklist.set + task.flag.set": {
+      "total": 10,
+      "mergeable": 0
+    },
+    "project: project.set + project.set (same target)": {
+      "total": 9,
+      "mergeable": 0
+    },
+    "task: task.checklist.set + task.checklist.set (same target)": {
+      "total": 8,
+      "mergeable": 0
+    },
+    "task: task.flag.set + task.flag.set (same target)": {
+      "total": 6,
+      "mergeable": 0
+    },
+    "note: note.edit + resolve": {
+      "total": 3,
+      "mergeable": 0
+    },
+    "task: task.flag.clear + task.flag.set (same target)": {
+      "total": 2,
+      "mergeable": 0
+    },
+    "task: task.flag.clear + task.flag.clear (same target)": {
+      "total": 2,
+      "mergeable": 0
+    },
+    "workflow: resolve + workflow.reorder": {
+      "total": 2,
+      "mergeable": 0
+    },
+    "task: task.checklist.set + task.flag.clear": {
+      "total": 1,
+      "mergeable": 0
+    }
+  },
+  "conflictsPer100Edits": 1,
+  "rebased": 0,
+  "resolutions": 16,
+  "staleResolutions": 0,
+  "preventedInvalid": 0,
+  "maxChain": 1,
+  "sequencesWithConflict": 15,
+  "sequencesNotSettled": 0,
+  "serverViolations": 0,
+  "failingSequences": 96,
+  "firstProblems": [
+    {
+      "sequence": 0,
+      "problems": [
+        "edit B8 on w1 was lost silently",
+        "overlap of B3 and A4 on w2 has no conflict record holding both",
+        "overlap of B4 and A4 on w2 has no conflict record holding both",
+        "overlap of B6 and A4 on w2 has no conflict record holding both"
+      ]
+    },
+    {
+      "sequence": 1,
+      "problems": [
+        "edit B5 on n1 was lost silently",
+        "overlap of B1 and A2 on n2 has no conflict record holding both",
+        "overlap of A1 and B3 on w2 has no conflict record holding both",
+        "overlap of B2 and A4 on n1 has no conflict record holding both"
+      ]
+    },
+    {
+      "sequence": 2,
+      "problems": [
+        "edit B3 on w2 was lost silently",
+        "edit A1 on n2 was lost silently",
+        "overlap of B1 and A2 on n1 has no conflict record holding both",
+        "overlap of B1 and A6 on n1 has no conflict record holding both"
+      ]
+    },
+    {
+      "sequence": 3,
+      "problems": [
+        "edit B2 on n1 was lost silently",
+        "overlap of B1 and A1 on w2 has no conflict record holding both",
+        "overlap of B1 and A3 on w2 has no conflict record holding both",
+        "overlap of B2 and A5 on n1 has no conflict record holding both"
+      ]
+    },
+    {
+      "sequence": 4,
+      "problems": [
+        "edit B8 on w1 was lost silently",
+        "edit A12 on w2 was lost silently",
+        "edit A13 on n1 was lost silently",
+        "edit A14 on k1 was lost silently"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "seed": 20261270,
+  "policy": "default (flat groups only, no class enabled)",
+  "sequences": 300,
+  "edits": 5318,
+  "conflictRecords": 1034,
+  "conflictRecordsByKind": {
+    "workflow": 453,
+    "note": 494,
+    "task": 70,
+    "project": 17
+  },
+  "concurrentPairsByKind": {
+    "project": {
+      "total": 58,
+      "mergeable": 38
+    },
+    "note": {
+      "total": 2276,
+      "mergeable": 0
+    },
+    "workflow": {
+      "total": 1890,
+      "mergeable": 0
+    },
+    "task": {
+      "total": 101,
+      "mergeable": 0
+    }
+  },
+  "concurrentPairsByCategory": {
+    "note: note.edit + note.edit (same target)": {
+      "total": 2090,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.reorder": {
+      "total": 923,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override": {
+      "total": 357,
+      "mergeable": 0
+    },
+    "workflow: workflow.reorder + workflow.reorder (same target)": {
+      "total": 209,
+      "mergeable": 0
+    },
+    "workflow: workflow.reorder + workflow.reorder": {
+      "total": 195,
+      "mergeable": 0
+    },
+    "note: note.edit + resolve": {
+      "total": 185,
+      "mergeable": 0
+    },
+    "workflow: resolve + workflow.reorder": {
+      "total": 74,
+      "mergeable": 0
+    },
+    "workflow: workflow.budget.override + workflow.budget.override (same target)": {
+      "total": 71,
+      "mergeable": 0
+    },
+    "workflow: resolve + workflow.budget.override": {
+      "total": 58,
+      "mergeable": 0
+    },
+    "task: task.checklist.set + task.flag.set": {
+      "total": 41,
+      "mergeable": 0
+    },
+    "project: project.set + project.set": {
+      "total": 38,
+      "mergeable": 38
+    },
+    "task: task.flag.set + task.flag.set (same target)": {
+      "total": 23,
+      "mergeable": 0
+    },
+    "task: task.checklist.set + task.checklist.set (same target)": {
+      "total": 22,
+      "mergeable": 0
+    },
+    "project: project.set + project.set (same target)": {
+      "total": 18,
+      "mergeable": 0
+    },
+    "task: task.flag.clear + task.flag.set (same target)": {
+      "total": 6,
+      "mergeable": 0
+    },
+    "task: task.checklist.set + task.flag.clear": {
+      "total": 4,
+      "mergeable": 0
+    },
+    "task: resolve + task.checklist.set": {
+      "total": 4,
+      "mergeable": 0
+    },
+    "workflow: resolve + resolve": {
+      "total": 3,
+      "mergeable": 0
+    },
+    "project: project.set + resolve": {
+      "total": 2,
+      "mergeable": 0
+    },
+    "task: resolve + task.flag.set": {
+      "total": 1,
+      "mergeable": 0
+    },
+    "note: resolve + resolve": {
+      "total": 1,
+      "mergeable": 0
+    }
+  },
+  "conflictsPer100Edits": 19.4,
+  "rebased": 26,
+  "resolutions": 1034,
+  "staleResolutions": 142,
+  "preventedInvalid": 0,
+  "maxChain": 3,
+  "sequencesWithConflict": 296,
+  "sequencesNotSettled": 0,
+  "serverViolations": 0,
+  "failingSequences": 0,
+  "firstProblems": []
+}

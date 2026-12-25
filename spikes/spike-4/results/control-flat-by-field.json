@@ -1,0 +1,22 @@
+{
+  "byField": {
+    "violations": 1,
+    "conflicts": 0,
+    "final": {
+      "name": "Untitled",
+      "bpm": 100,
+      "status": "archived",
+      "endDate": null
+    }
+  },
+  "byGroup": {
+    "violations": 0,
+    "conflicts": 1,
+    "final": {
+      "name": "Untitled",
+      "bpm": 100,
+      "status": "archived",
+      "endDate": "2026-12-31"
+    }
+  }
+}
