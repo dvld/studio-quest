@@ -1,6 +1,6 @@
 # ADR-0023: Synchronize through AppSync GraphQL mutations and derive analytics from source records
 
-- Status: Accepted (the exact mutation shape is Proposed pending Spike 2; BR-ANA-004 was revised by approved PC-01)
+- Status: Accepted (the mutation shape is settled by ADR-0042 after Spike 2; BR-ANA-004 was revised by approved PC-01)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 03 plan approval, decisions D8 and D9
@@ -11,7 +11,7 @@ The offline outbox must deliver operations to the backend, and analytics need a 
 
 ## Decision
 
-- **Transport.** The browser synchronizes through AppSync GraphQL mutations (writes) and queries (delta reads), driven by a custom synchronization outbox. Amplify DataStore is not introduced. Whether writes use generated model mutations, custom mutations backed by Lambda or custom resolvers, or a mix, is Proposed and decided after Spike 2.
+- **Transport.** The browser synchronizes through AppSync GraphQL mutations (writes) and queries (delta reads), driven by a custom synchronization outbox. Amplify DataStore is not introduced. Since Spike 2, writes use custom mutations handled by a Lambda write gateway (ADR-0042).
 - **No real-time subscriptions** in the MVP. The client pulls changes on start, on reconnect, at an interval while active, and on request (ENG-BE-054).
 - **Analytics.** Analytics remain derived from source records (time events, task state, workflow configuration). They are calculated by the `analytics` library from source records, keyed by owner and bounded by a time window, with no table scans.
 - **Deferred.** DynamoDB Streams and analytics roll-up infrastructure are **deferred** until justified by measured performance or usage. The justification criteria and the rebuildable-cache rule are in `docs/architecture/offline-and-sync.md`. If roll-ups are added later, they are caches rebuildable from source records.

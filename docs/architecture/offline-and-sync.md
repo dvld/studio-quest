@@ -121,8 +121,13 @@ Online-only in the MVP (BR-SYN-010, approved PC-03): creating clients, projects 
 
 - Every operation carries an `operationId`. The backend records `(accountId, operationId)` with the result, in the same transaction as the write (EP-IDM). A repeated operation returns the stored result without applying again, which makes a lost response harmless (US-SYN-007).
 - Timer events, including adjustment events, are also idempotent by their event ID or adjustment ID as a conditional put, which does not expire.
-- Idempotency records need a retention time longer than any operation can wait in an outbox. A value of 90 days is **Proposed**. An operation older than a safety margin (**Proposed**: 60 days) is not sent automatically, and the engineer chooses to send it or export it. These values are validated in Spike 2.
-- **Gate:** a documented idempotency retention policy is required before the outbox is implemented. It states the retention period and its reasoning, how an operation older than the period is handled, how timer events (idempotent by event ID with no expiry) differ, and the Spike 2 evidence.
+- **Idempotency retention policy (approved after Spike 2, 2026-12-15).** This satisfies the gate below.
+  - **Retention:** operation markers expire after **90 days**, through DynamoDB time to live. Ninety days is well beyond a realistic offline period, and the refresh token (30 days) forces a sign-in before that anyway.
+  - **Older than 60 days:** the client warns, and the operation is not sent automatically. The engineer chooses to send it or export it.
+  - **Older than 90 days:** the marker may be gone, so a repeat could be refused as `STALE_VERSION` instead of `DUPLICATE_OPERATION`. Before sending such an operation, or when it is refused, the client reads the entity: if the entity's last operation ID is this operation's ID, the operation was applied. It is never applied blindly a second time.
+  - **Timer events and adjustments** are idempotent by their event or adjustment ID, which never expires.
+  - **Evidence:** in Spike 2, creations were idempotent by their client ID, updates by their version and marker, and timer events by their event ID. 2,000 replayed operations with lost responses and duplicate deliveries were each applied once. The marker expiry path itself was not exercised.
+- **Gate:** a documented idempotency retention policy is required before the outbox is implemented. It states the retention period and its reasoning, how an operation older than the period is handled, how timer events (idempotent by event ID with no expiry) differ, and the Spike 2 evidence. Met by the policy above.
 
 ## 7. Retries, backoff and failure handling
 

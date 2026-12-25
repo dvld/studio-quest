@@ -1,6 +1,6 @@
 # ADR-0019: Adopt provisional Cognito authentication settings
 
-- Status: Accepted (provisional: Cognito capabilities and costs are unverified)
+- Status: Accepted (provisional: settings verified in the Spike 2 sandbox, the feature plan, cost, lockout and production email remain unverified)
 - Date: 2026-11-09
 - Deciders: Project owner
 - Source: Phase 03 plan approval, decision D4
@@ -26,6 +26,7 @@ Before these settings are applied to any environment, the actual Cognito capabil
 - Strong passwords without forcing patterns that weaken them, and low friction for a productivity app.
 - Account recovery depends on access to the email account.
 - Cost and capability assumptions must be checked before anything is provisioned.
+- Spike 2 result (2026-12-15, [findings](../architecture/spikes/spike-2-findings.md)): the sandbox pool had email as the username, verified at sign-up; optional MFA with TOTP only; a 12-character minimum with no composition rules; recovery by verified email only; 60-minute ID tokens and 30-day refresh tokens; token revocation on. Not verified: the feature plan (not reported by the pool), account lockout and production email sending. The default Cognito sender is not enough for production, which needs SES. After a global sign-out, AppSync still accepted the old ID token until it expired (R-75).
 
 ## Alternatives considered
 
