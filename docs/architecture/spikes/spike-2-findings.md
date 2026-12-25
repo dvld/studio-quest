@@ -1,6 +1,6 @@
 # Spike 2 Findings: AppSync Synchronization
 
-Status: roadmap phase 05, milestone M4. **Recommendation: adjust** (approved by the project owner on 2026-12-15: a Lambda write gateway, [ADR-0042](../../adr/0042-lambda-write-gateway.md); the idempotency retention policy; risk R-75). The actual cost is added when billing shows it. Part of the [spike program](README.md). Plan: [spike-2-appsync-synchronization.md](spike-2-appsync-synchronization.md). Gate: [gate-g3-request.md](gate-g3-request.md). Terms are defined in the [glossary](../../product/glossary.md).
+Status: roadmap phase 05, milestone M4. **Recommendation: adjust** (approved by the project owner on 2026-12-15: a Lambda write gateway, [ADR-0042](../../adr/0042-lambda-write-gateway.md); the idempotency retention policy; risk R-75). Part of the [spike program](README.md). Plan: [spike-2-appsync-synchronization.md](spike-2-appsync-synchronization.md). Gate: [gate-g3-request.md](gate-g3-request.md). Terms are defined in the [glossary](../../product/glossary.md).
 
 The spike backend, client scenarios and raw results are on the branch `spike/phase-05-s2-appsync` (commit `5a41c2a`), which is never merged.
 
@@ -11,7 +11,7 @@ The spike backend, client scenarios and raw results are on the branch `spike/pha
 - **A Node 24 Lambda deploys and runs in us-east-2** (Node v24.24.0, arm64). R-03 is verified.
 - **A signed-out session keeps API access until its ID token expires.** After a global sign-out, AppSync still accepted the old ID token, while refresh was refused. ID tokens last 60 minutes.
 - **The Cognito settings match ADR-0019** wherever the pool reports them. The feature plan is not reported, so R-19 stays partly open.
-- **Measured traffic is cheap:** about 2,700 requests and 5,700 DynamoDB write units for the whole spike. The actual cost is read from Cost Explorer after billing catches up (pending).
+- **The whole spike cost about USD 0.024** on the bill (2,757 AppSync requests, 14,973 DynamoDB write units, S3 requests from the deployments), against an expected under USD 2 and a budget of USD 5. A typical two-hour working session costs about USD 0.0006.
 
 ## Environment and lifetime
 
@@ -30,7 +30,7 @@ The sandbox existed for **about one day** (2026-12-15), not the 10 days allowed.
 | A modified client that calls the API directly gets the same decisions | Met: generated create and update mutations return `Unauthorized`, another user's update returns `STALE_VERSION` and changes nothing, another user's read returns `Unauthorized`, an invalid timer type returns `VALIDATION_FAILED` |
 | A trivial Node 24 function deploys and runs | Met: `v24.24.0`, `arm64`, `AWS_Lambda_nodejs24.x` |
 | Cognito settings from ADR-0019 are tested and the findings recorded | Met for everything the pool reports. The feature plan is not reported |
-| A per-session cost estimate is documented | Estimate below. Actual cost pending |
+| A per-session cost estimate is documented | Met: about USD 0.0006 for a two-hour session, from the billed spike cost of about USD 0.024 (Q8) |
 
 ## Answers to the technical questions
 
@@ -76,9 +76,20 @@ After a marker expires, a retried update is refused as `STALE_VERSION` instead o
 
 ### Q8. Cost per session and delta pull
 
-**Estimated, actual pending.** The whole spike used about 2,700 GraphQL requests (client count) and about 5,700 DynamoDB write units, because a transaction costs two write units per item. At public us-east-2 list prices (AppSync about USD 4 per million requests, on-demand writes about USD 0.63 per million) that is about USD 0.02. CloudWatch showed no 4xx or 5xx errors.
+**Measured from the bill (Cost Explorer, 2026-12-15, read on 2026-12-25).** The whole spike cost **about USD 0.024**:
 
-A two-hour working session with 60 writes, a delta pull every 5 minutes and one sign-in is about 90 requests and 240 write units, roughly USD 0.0005. A pull every 5 minutes costs about USD 0.0001 per active hour, so the pull interval can be chosen for freshness rather than cost.
+| Service | Billed usage | Cost (USD) |
+|---|---|---|
+| AWS AppSync | 2,757 GraphQL requests | 0.0110 |
+| Amazon DynamoDB | 14,973 write request units, 92 read request units | 0.0094 |
+| Amazon S3 | 639 write-type and 1,037 read-type requests, from the deployments | 0.0036 |
+| Lambda, Cognito, CloudWatch, Step Functions, SSM | Within free tiers or below a cent | 0 |
+
+S3 is the day's total minus the usual daily charge of the account's other projects. The Amplify line for the day (about USD 0.08) is Amplify Hosting build time in the account. The sandbox creates no hosting resource, so it is not counted. CloudWatch showed no 4xx or 5xx errors.
+
+The billed DynamoDB write units (14,973) are about 2.6 times the 5,716 I read from CloudWatch before teardown. The cause is not established (the CloudWatch read used a three-hour window). The bill is used here. It works out to about 6 write units per write request, which includes retries and duplicates.
+
+A two-hour working session with 60 writes, a delta pull every 5 minutes and one sign-in is about 90 requests and 360 write units, roughly **USD 0.0006**. A pull every 5 minutes costs about USD 0.00005 per active hour, so the pull interval can be chosen for freshness rather than cost.
 
 The delta pull by owner and update time (a secondary index) returned all new notes in one page in 132 ms. Another user using this owner's value got `Unauthorized`.
 
@@ -139,7 +150,7 @@ Observed: the agent's shell shares the owner's terminal, so it inherited the rol
 - Eight empty log groups of Amplify's helper functions were left behind by the three deployments. The owner deleted them, and none remains.
 - The tag search still lists three deleted user pool IDs. AWS confirms they do not exist.
 - Kept on purpose: the `studioquest-sandbox-deployer` role and profile (for the Spike 4 window) and the StudioQuest budget.
-- **Actual cost:** pending (Cost Explorer lags by about a day).
+- **Actual cost:** about USD 0.024 (Q8). The `StudioQuest sandbox` budget tracked nothing, because the `project` cost allocation tag was still inactive when the sandbox ran. It cannot be activated before a tagged resource has been billed. Cost Explorer showed the spend, and the account-wide budgets were the alert that would have fired. The owner activates the tag before the Spike 4 window, so the budget tracks that window.
 
 ## Documents updated
 
