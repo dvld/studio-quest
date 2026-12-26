@@ -268,3 +268,12 @@ declare global {
   }
 }
 window.spike4 = api;
+
+// For a manual check: open /?scenario=note (or workflow, task, project) to start a fresh conflict and show its compare view.
+const requested = new URLSearchParams(window.location.search).get('scenario');
+if (requested && requested in scenarios) {
+  void reset().then(() => {
+    const entityId = scenarios[requested as keyof typeof scenarios]();
+    render(entityId);
+  });
+}
