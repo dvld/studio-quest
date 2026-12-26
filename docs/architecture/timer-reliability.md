@@ -159,7 +159,7 @@ flowchart TD
 | S8 | Duplicate events (double click, two tabs, retry) | Event ID already seen, or an invalid transition | Ignored with no effect | US-SYN-007, US-TMR-004 |
 | S9 | Events arriving out of order | Sort key (device ID, device sequence), never the device timestamp (ADR-0041) | Derived state is computed from the sorted events, not arrival order | US-SYN-005 |
 | S10 | Delayed synchronization | Events arrive hours or days later | Stored with their device timestamps, analytics recalculate after arrival, entitlements are decided at sync (timer events are not rejected) | US-TIER-006, US-ANA-008 |
-| S11 | Two devices each running a session | Backend returns `ACTIVE_TIMER_EXISTS` for the second `start` | Conflict preserving both sessions' events, resolved by the engineer | US-CNF-008 |
+| S11 | Two devices each running a session | Backend returns `ACTIVE_TIMER_EXISTS` for the second `start` | The second session's events are held on its device, none is deleted. The engineer settles it by new events: the held events appended with a stop if it was still running, then a replacement interval or an explicit confirmation for any overlap. Overlapping time is counted once without a confirmation (verified in Spike 4, ADR-0043) | US-CNF-008 |
 | S12 | Offline for days with a running session | Same as S1 on the next start | Gap exceeds the trigger, so "count through to now" is not preselected | US-REC-006, US-REC-007 |
 | S13 | Two tabs open | Timer owner lease and the single-session transaction | One tab owns heartbeats, the other displays state, and starting a second session fails locally | US-TMR-004 |
 | S14 | Heartbeat write failure | A write error | Warn, continue, recover from the last successful heartbeat | US-TMR-008 |
@@ -167,7 +167,7 @@ flowchart TD
 | S16 | Background tab throttling | Heartbeats less frequent than configured (measured: 60 s in Chrome, 15 s in Firefox, hours in Safari) | Recovery uses the last heartbeat, the prompt shows the gap and says when it is unusually long | US-TMR-008 |
 | S17 | Correction made offline | Adjustment recorded while offline | Stored locally and shown as pending. It is distinguishable from server-confirmed adjustments and synchronizes exactly once | US-TMR-011, US-TMR-012 |
 | S18 | Two devices correct the same entry from the same prior version | Two adjustments with the same target and prior version | Both preserved, the entry is held at its last server-confirmed duration, the engineer resolves it, and the result is the same in either synchronization order | US-TMR-014 |
-| S19 | Correction would overlap another entry | Overlap detected when the correction is saved, or after synchronization when two devices' corrections together overlap | The overlap and its effect are shown, the correction takes effect only after explicit confirmation (or the offered non-overlapping duration is used), and a later-synchronized correction is held until confirmed | US-TMR-013 |
+| S19 | Correction would overlap another entry | Overlap detected when the correction is saved, or after synchronization when two devices' corrections together overlap | The overlap and its effect are shown, the correction takes effect only after explicit confirmation (or the offered non-overlapping duration is used). An overlap that appears only after synchronization holds every adjustment involved until it is confirmed (13.5, ADR-0043) | US-TMR-013 |
 | S20 | Correction synchronized after a downgrade | Entitlement decided at sync | Accepted. Adjustments are never rejected because of entitlement limits | US-TMR-011 |
 
 ## 8. Timer ownership across tabs
@@ -316,7 +316,7 @@ flowchart TD
   H --> N["Nothing recorded, totals unchanged"]
 ```
 
-- **Overlap that appears only after synchronization.** If two devices each correct a different entry and the corrections together overlap, the later-synchronized correction is held at the last confirmed duration until the engineer sees the overlap and confirms. It is then treated like any other overlap confirmation. **Proposed details** are validated in Spike 4.
+- **Overlap that appears only after synchronization.** If two devices each correct a different entry and the corrections together overlap, **every adjustment involved** is held at its last confirmed duration until the engineer sees the overlap and confirms or corrects it. Which entries are held is derived from the whole set of adjustments the server has received, so it does not depend on which device synchronized first. It is then treated like any other overlap confirmation. Holding only the later arrival was tested and rejected: it gave a different result depending on the order and left unconfirmed overlaps (Spike 4, ADR-0043). An adjustment that the server already reported as confirmed can later show as held.
 - Confirmed overlaps stay visible: both entries are marked, and analytics identify the overlapping time instead of hiding it (US-ANA-009).
 
 ### 13.6 Concurrent adjustments
@@ -353,9 +353,9 @@ The history shows the original values, every adjustment in order with its prior 
 | Export and deletion | Adjustments are timer events owned by the engineer, so export and deletion cover them (BR-DAT-001, BR-DAT-004) |
 | Backend | Stored by conditional put on the adjustment ID (EP-IDM). Validation is repeated on the server (ENG-BE-012) |
 
-### 13.9 Details still Proposed
+### 13.9 Details still Proposed (and one decided)
 
 - The occupied-interval definition and the treatment of pauses (13.3). They behaved as expected in the Spike 3 tests (touching, one minute, containing and several overlaps), and stay Proposed until you approve them.
 - Allowing a zero duration (13.3). Accepted by the Spike 3 model, still Proposed.
-- Holding a later-synchronized correction that creates an overlap after synchronization (13.5). In Spike 3, holding every adjustment involved kept the result independent of synchronization order. Which one is held is decided in Spike 4.
+- Decided after Spike 4 and no longer Proposed: an overlap that appears after synchronization holds every adjustment involved (13.5, ADR-0043).
 - The wording and layout of the correction flow, decided in the design system roadmap phase.

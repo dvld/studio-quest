@@ -1,6 +1,6 @@
 # Spike 4: Conflict Detection and Resolution
 
-Status: **Proposed. Not started. The server half needs a separate AWS approval.** Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), section 12. Related decisions: [ADR-0014](../../adr/0014-conflict-policy-preserve-both-versions.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md). Related rule change: PC-02 in [proposed-rule-changes.md](../proposed-rule-changes.md), approved and applied.
+Status: **Done (roadmap phase 05, M5), client half only. Recommendation: adjust**, see [spike-4-findings.md](spike-4-findings.md). The server half was skipped by the owner on 2026-12-25. Part of the [spike program](README.md). Terms are defined in the [glossary](../../product/glossary.md). Design under test: [offline-and-sync.md](../offline-and-sync.md), section 12. Related decisions: [ADR-0014](../../adr/0014-conflict-policy-preserve-both-versions.md), [ADR-0022](../../adr/0022-sync-protocol-and-conflict-resolution.md). Related rule change: PC-02 in [proposed-rule-changes.md](../proposed-rule-changes.md), approved and applied.
 
 ## Objective
 

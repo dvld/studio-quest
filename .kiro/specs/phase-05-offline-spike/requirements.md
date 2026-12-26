@@ -61,3 +61,5 @@ Each spike's own acceptance and exit criteria apply unchanged. The roadmap phase
 ## Open items
 
 - Gate G3 details (M3).
+- Spike 4 server half skipped on 2026-12-25 (no sandbox window). Carried to the data modeling roadmap phase: R-76, R-77, R-78.
+- Manual VoiceOver and keyboard pass of the Spike 4 compare view, owner to run.

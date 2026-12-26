@@ -1,6 +1,6 @@
 # Changes to Approved Rules
 
-Status: Phase 03 (roadmap phase). PC-01, PC-02, PC-03 and PC-04 were approved by the project owner with refinements and have all been **applied**. No proposal remains open. Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
+Status: Phase 03 (roadmap phase), with PC-05 added in roadmap phase 05. PC-01 to PC-05 were approved by the project owner and have all been **applied**. No proposal remains open. Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
 
 | ID | Rule(s) | Cause | Status |
 |---|---|---|---|
@@ -8,6 +8,7 @@ Status: Phase 03 (roadmap phase). PC-01, PC-02, PC-03 and PC-04 were approved by
 | PC-02 | BR-CNF-003, BR-CNF-006, BR-CNF-007, US-CNF-005, US-CNF-006 | D7: explicit workflow and task-state resolution, safe automatic merging only | Approved with refinements, applied |
 | PC-03 | BR-SYN-010, US-SYN-013 | Offline scope of song and workflow creation | Approved with refinements, applied |
 | PC-04 | BR-TMR-013 to BR-TMR-016 (new), BR-ANA-007 (new), BR-CNF-008, BR-SYN-007, US-TMR-003, US-TMR-011 to US-TMR-014 (new), US-ANA-009 (new) | Time corrections must be possible without altering original events | Approved with decisions, applied |
+| PC-05 | BR-CNF-003, US-CNF-005 | Spike 4 evidence for the safe-merge classes, and the owner's approval | Approved, applied |
 
 No change adds, removes or renumbers an existing ID. PC-04 adds new IDs only.
 
@@ -108,6 +109,22 @@ Test category changed from `integration` to `unit, integration` (a contract test
 ### Details that remain Proposed
 
 The occupied interval and the treatment of pauses used for overlap checks, allowing a zero duration, holding a later-synchronized correction that creates an overlap after synchronization, and the wording and layout of the correction flow. They are validated in Spikes 3 and 4 and in the design system roadmap phase.
+
+## PC-05: Approved safe-merge classes (applied)
+
+PC-02 kept the candidate classes C1 to C3 disabled "until Spike 4 evidence and your explicit approval". Spike 4 gave the evidence ([findings](spikes/spike-4-findings.md), [ADR-0043](../adr/0043-conflict-policy-after-spike-4.md)) and the owner approved on 2026-12-25 enabling C1, C2, C3 and a new class C4, each behind its tests.
+
+**BR-CNF-003, was** (the last sentence): "No class is approved for the MVP."
+
+**BR-CNF-003, now** (the last sentences): "The approved classes are C1 (a review flag change against a state or checklist change on one task), C2 (time budget overrides on different tasks of one workflow), C3 (reorders in different workflow phases of one workflow) and C4 (a time budget override against a reorder in one workflow). A class is enabled only once its tests pass, and no other class is approved for the MVP."
+
+**US-CNF-005, changed:** criterion 5 now covers pairs outside the approved classes, and two criteria are added: 6 (C2, C3 and C4 changes both apply with no conflict) and 7 (C1 changes both apply with no conflict). Criteria 1 to 4 are unchanged.
+
+**Unchanged:** BR-CNF-006 and BR-CNF-007 (flat records), BR-CNF-002 (notes), and the rule that notes, same-target changes and everything outside the four classes conflict.
+
+**Other artifacts changed:** `offline-and-sync.md` (sections 3 and 12), ADR-0022, and the risk register (R-14).
+
+**Traceability impact:** no ID changes. BR-CNF-003 keeps owner `sync` and US-CNF-005 keeps its requirement, owner and dependencies. `traceability.md` was regenerated.
 
 ## Remaining assumptions
 
