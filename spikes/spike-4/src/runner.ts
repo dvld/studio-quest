@@ -54,6 +54,7 @@ export interface Metrics {
   staleResolutions: number;
   resolutions: number;
   preventedInvalid: number;
+  editsWhileConflict: number;
   maxChain: number;
   serverRequests: number;
   serverViolations: number;
@@ -220,6 +221,7 @@ export function check(server: FakeServer, devices: Device[], ledger: Ledger, pol
     staleResolutions: devices.reduce((n, x) => n + x.stats.staleResolutions, 0),
     resolutions: devices.reduce((n, x) => n + x.stats.resolutions, 0),
     preventedInvalid: devices.reduce((n, x) => n + x.stats.preventedInvalid, 0),
+    editsWhileConflict: devices.reduce((n, x) => n + x.stats.editsWhileConflict, 0),
     maxChain: records.reduce((m, c) => Math.max(m, chain(c)), 0),
     serverRequests: server.requests,
     serverViolations: server.violationLog.length,

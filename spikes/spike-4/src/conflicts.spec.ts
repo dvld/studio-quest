@@ -48,6 +48,7 @@ function many(options: Parameters<typeof runSequence>[1], seed: number, runs = R
     resolutions: sum((m) => m.resolutions),
     staleResolutions: sum((m) => m.staleResolutions),
     preventedInvalid: sum((m) => m.preventedInvalid),
+    editsWhileConflict: sum((m) => m.editsWhileConflict),
     maxChain: Math.max(...results.map((r) => r.metrics.maxChain)),
     sequencesWithConflict: results.filter((r) => r.metrics.conflictsTotal > 0).length,
     sequencesNotSettled: results.filter((r) => r.settledRounds < 0).length,

@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { open, record } from './support.js';
@@ -16,6 +17,9 @@ test.describe('Spike 4: the compare view (BR-CNF-004, ENG-A11Y-001, ENG-A11Y-004
       // Automated accessibility check, WCAG 2.2 AA rules.
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+
+      // A picture of the view for the design system roadmap phase.
+      if (browserName === 'chromium') await page.screenshot({ path: join(__dirname, '..', 'results', `compare-${kind}.png`), fullPage: true });
 
       // Focus starts on the heading, so a screen reader announces the conflict.
       await expect(page.locator('#conflict-heading')).toBeFocused();

@@ -97,6 +97,7 @@
   "resolutions": 16,
   "staleResolutions": 0,
   "preventedInvalid": 0,
+  "editsWhileConflict": 1,
   "maxChain": 1,
   "sequencesWithConflict": 15,
   "sequencesNotSettled": 0,

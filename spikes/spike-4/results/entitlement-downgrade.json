@@ -1,0 +1,24 @@
+{
+  "rejected": [
+    {
+      "type": "workflow.reorder",
+      "phase": "p1",
+      "order": [
+        "t3",
+        "t2",
+        "t1"
+      ],
+      "opId": "op-A1",
+      "editId": "A1",
+      "device": "A",
+      "entityId": "w1",
+      "baseVersion": 1
+    }
+  ],
+  "conflicts": 0,
+  "finalOrderP1": [
+    "t1",
+    "t2",
+    "t3"
+  ]
+}

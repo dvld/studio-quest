@@ -42,6 +42,8 @@ export interface Local {
   pending: Op[];
   conflicts: ConflictRecord[];
   seen: string[];
+  /** Operations the server refused for entitlement reasons. Kept, shown to the engineer, never deleted. */
+  rejected?: Op[];
 }
 
 export interface EditInfo {
@@ -72,7 +74,7 @@ export class Device {
   online = true;
   counter = 0;
   conflictCounter = 0;
-  stats = { rebased: 0, conflicts: 0, staleResolutions: 0, resolutions: 0, preventedInvalid: 0 };
+  stats = { rebased: 0, conflicts: 0, staleResolutions: 0, resolutions: 0, preventedInvalid: 0, editsWhileConflict: 0, rejected: 0 };
 
   constructor(
     readonly id: string,
@@ -130,6 +132,7 @@ export class Device {
     if (open) {
       open.localOps.push(op);
       open.localDoc = next;
+      this.stats.editsWhileConflict += 1;
     } else l.pending.push(op);
     l.seen.push(editId);
     return op;
@@ -174,6 +177,10 @@ export class Device {
         l.confirmed = { version: res.version, doc: applyOp(l.confirmed.doc, op), applied: [...l.confirmed.applied, op.editId] };
         l.pending.shift();
         this.markResolved(entityId, op);
+      } else if (res.status === 'CAPABILITY_NOT_ALLOWED') {
+        // Not a conflict: the operation is beyond the tier. It is kept, the rest of the chain continues.
+        l.rejected = [...(l.rejected ?? []), l.pending.shift() as Op];
+        this.stats.rejected += 1;
       } else if (res.status === 'DUPLICATE_OPERATION' || (res.status === 'STALE_VERSION' && res.current >= op.baseVersion)) {
         if (this.reconcile(entityId) === 'conflict') return;
       } else return; // an operation ahead of the server (out of order) or a failure: try again later

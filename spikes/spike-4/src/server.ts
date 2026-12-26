@@ -6,6 +6,7 @@ export type ApplyResult =
   | { status: 'APPLIED'; version: number }
   | { status: 'DUPLICATE_OPERATION'; version: number }
   | { status: 'STALE_VERSION'; current: number }
+  | { status: 'CAPABILITY_NOT_ALLOWED' }
   | { status: 'NOT_FOUND' };
 
 interface Entry {
@@ -27,6 +28,8 @@ export class FakeServer {
   readonly entries = new Map<string, Entry>();
   readonly violationLog: string[] = [];
   requests = 0;
+  /** Test hook standing in for the entitlements check: return false to refuse an operation. */
+  gate: ((op: Op) => boolean) | null = null;
 
   /** 'last-writer-wins' is the negative control: it applies stale operations. */
   constructor(readonly mode: ServerMode = 'versioned') {
@@ -39,6 +42,8 @@ export class FakeServer {
     if (!e) return { status: 'NOT_FOUND' };
     const done = e.appliedOps.get(op.opId);
     if (done !== undefined) return { status: 'DUPLICATE_OPERATION', version: done };
+    // The entitlement and capability check comes before the version check (backend-and-aws.md, section 3).
+    if (this.gate && !this.gate(op)) return { status: 'CAPABILITY_NOT_ALLOWED' };
     if (this.mode === 'versioned' && op.baseVersion !== e.version) return { status: 'STALE_VERSION', current: e.version };
     e.doc = applyOp(e.doc, op);
     e.version += 1;
