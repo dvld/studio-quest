@@ -1,0 +1,4 @@
+{
+  "kind": "note",
+  "tree": "- main:\n  - heading \"Conflict compare view (spike)\" [level=1]\n  - 'heading \"Conflict: Project note n1\" [level=2]'\n  - paragraph: This item was changed on this device and on another device. Both versions are kept. Compare them and choose what to keep.\n  - region \"This device\":\n    - heading \"This device\" [level=3]\n    - text: \"[A1]\"\n  - region \"Other device\":\n    - heading \"Other device\" [level=3]\n    - text: \"[B1]\"\n  - group \"What to keep\":\n    - text: What to keep\n    - radio \"Keep the text from this device\"\n    - text: Keep the text from this device\n    - radio \"Keep the text from the other device\"\n    - text: Keep the text from the other device\n    - radio \"Combine both texts (edit below)\"\n    - text: Combine both texts (edit below)\n  - text: Combined text\n  - textbox \"Combined text\": \"[B1][A1]\"\n  - button \"Resolve conflict\"\n  - status"
+}

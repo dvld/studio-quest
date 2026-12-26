@@ -1,0 +1,157 @@
+{
+  "A": {
+    "open": 0,
+    "records": [
+      {
+        "id": "A-c1",
+        "entity": "n1",
+        "status": "resolved",
+        "linkedTo": null,
+        "local": 1,
+        "server": 1
+      }
+    ],
+    "pending": 0
+  },
+  "B": {
+    "open": 0,
+    "records": [],
+    "pending": 0
+  },
+  "server": {
+    "n1": {
+      "version": 3,
+      "state": {
+        "text": "[A1]"
+      }
+    },
+    "n2": {
+      "version": 1,
+      "state": {
+        "text": ""
+      }
+    },
+    "w1": {
+      "version": 1,
+      "state": {
+        "order": {
+          "p1": [
+            "t1",
+            "t2",
+            "t3"
+          ],
+          "p2": [
+            "t4",
+            "t5",
+            "t6"
+          ]
+        },
+        "budgets": {
+          "t1": 30,
+          "t2": 30,
+          "t3": 30,
+          "t4": 30,
+          "t5": 30,
+          "t6": 30
+        }
+      }
+    },
+    "w2": {
+      "version": 1,
+      "state": {
+        "order": {
+          "p1": [
+            "t1",
+            "t2",
+            "t3"
+          ],
+          "p2": [
+            "t4",
+            "t5",
+            "t6"
+          ]
+        },
+        "budgets": {
+          "t1": 30,
+          "t2": 30,
+          "t3": 30,
+          "t4": 30,
+          "t5": 30,
+          "t6": 30
+        }
+      }
+    },
+    "k1": {
+      "version": 1,
+      "state": {
+        "completed": false,
+        "checklist": {
+          "c1": false,
+          "c2": false,
+          "c3": false
+        },
+        "revisions": 0,
+        "flagged": false,
+        "flagNote": ""
+      }
+    },
+    "k2": {
+      "version": 1,
+      "state": {
+        "completed": false,
+        "checklist": {
+          "c1": false,
+          "c2": false,
+          "c3": false
+        },
+        "revisions": 0,
+        "flagged": false,
+        "flagNote": ""
+      }
+    },
+    "k3": {
+      "version": 1,
+      "state": {
+        "completed": false,
+        "checklist": {
+          "c1": false,
+          "c2": false,
+          "c3": false
+        },
+        "revisions": 0,
+        "flagged": false,
+        "flagNote": ""
+      }
+    },
+    "j1": {
+      "version": 1,
+      "state": {
+        "name": "Untitled",
+        "bpm": 100,
+        "status": "active",
+        "endDate": null
+      }
+    },
+    "j2": {
+      "version": 1,
+      "state": {
+        "name": "Untitled",
+        "bpm": 100,
+        "status": "active",
+        "endDate": null
+      }
+    }
+  },
+  "serverRequests": 3,
+  "appliedOps": {
+    "n1": 2,
+    "n2": 0,
+    "w1": 0,
+    "w2": 0,
+    "k1": 0,
+    "k2": 0,
+    "k3": 0,
+    "j1": 0,
+    "j2": 0
+  }
+}

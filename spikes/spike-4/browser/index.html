@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spike 4 compare view</title>
+    <script type="importmap">
+      { "imports": { "idb": "/node_modules/idb/build/index.js" } }
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      body { font: 16px/1.5 system-ui, sans-serif; color: #111; background: #fff; margin: 0; }
+      main { max-width: 64rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+      h1 { font-size: 1.25rem; }
+      h2 { font-size: 1.125rem; }
+      h2:focus { outline: 3px solid #0b57d0; outline-offset: 2px; }
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+      table { border-collapse: collapse; width: 100%; }
+      caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+      th, td { border: 1px solid #595959; padding: 0.5rem; text-align: left; vertical-align: top; }
+      thead th { background: #eef1f5; }
+      fieldset { border: 1px solid #595959; margin: 0.5rem 0; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      pre { border: 1px solid #595959; padding: 0.5rem; white-space: pre-wrap; margin: 0; }
+      textarea { width: 100%; font: inherit; }
+      .row { margin: 0.75rem 0; }
+      button { font: inherit; padding: 0.5rem 1rem; border: 2px solid #0b57d0; background: #0b57d0; color: #fff; border-radius: 4px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      @media (max-width: 40rem) { .cols { grid-template-columns: 1fr; } }
+    </style>
+    <script type="module" src="/dist/page.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Conflict compare view (spike)</h1>
+      <div id="app"></div>
+    </main>
+  </body>
+</html>

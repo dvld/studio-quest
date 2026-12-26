@@ -256,7 +256,40 @@ export class Device {
 
     let resolved = strategy === 'mine' ? clone(c.localDoc) : clone(s.doc);
     if (strategy === 'merge') resolved = this.mergeDocs(c, s.doc, editId, rnd);
+    return this.submitResolution(entityId, c, s, resolved, editId);
+  }
+
+  /**
+   * The engineer's choices from the compare view: for each target, this device's value or the other device's.
+   * For a note, `noteText` is the merged text. Returns false when the result would break an invariant.
+   */
+  resolveWith(entityId: string, picks: Record<string, 'mine' | 'theirs'>, noteText?: string): boolean {
+    const c = this.openConflict(entityId);
+    if (!c || !this.online) return false;
+    const s = this.server.snapshot(entityId);
+    c.serverDoc = s.doc;
+    c.serverVersion = s.version;
+    c.serverOps = this.server.logSince(entityId, c.baseVersion);
+    this.counter += 1;
+    const editId = `${this.id}${String(this.counter)}`;
+    const resolved = clone(s.doc);
+    if (resolved.kind === 'note' && noteText !== undefined) {
+      resolved.state.text = noteText;
+      resolved.prov['text'] = editId;
+    } else {
+      for (const target of targetsOfDoc(resolved)) {
+        const pick = picks[target] ?? 'theirs';
+        if (pick === 'mine') setTarget(resolved, target, getTarget(c.localDoc, target), c.localDoc.prov[target] ?? '');
+      }
+    }
+    return this.submitResolution(entityId, c, s, resolved, editId, true);
+  }
+
+  private submitResolution(entityId: string, c: ConflictRecord, s: Snapshot, resolvedIn: Doc, editId: string, strict = false): boolean {
+    const l = this.local(entityId);
+    let resolved = resolvedIn;
     if (violations(resolved).length > 0) {
+      if (strict) return false;
       resolved = clone(s.doc); // the interface would not offer an invalid result
       this.stats.preventedInvalid += 1;
     }

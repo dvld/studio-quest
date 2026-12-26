@@ -49,6 +49,25 @@ export class FakeServer {
     return { status: 'APPLIED', version: e.version };
   }
 
+  /** A text form of the whole server, for the browser harness to keep it across a page reload. */
+  serialize(): string {
+    return JSON.stringify({
+      mode: this.mode,
+      violationLog: this.violationLog,
+      requests: this.requests,
+      entries: [...this.entries.entries()].map(([id, e]) => [id, { ...e, appliedOps: [...e.appliedOps.entries()] }]),
+    });
+  }
+
+  static restore(json: string): FakeServer {
+    const data = JSON.parse(json) as { mode: ServerMode; violationLog: string[]; requests: number; entries: [string, Omit<Entry, 'appliedOps'> & { appliedOps: [string, number][] }][] };
+    const s = new FakeServer(data.mode);
+    s.violationLog.push(...data.violationLog);
+    s.requests = data.requests;
+    for (const [id, e] of data.entries) s.entries.set(id, { ...e, appliedOps: new Map(e.appliedOps) });
+    return s;
+  }
+
   snapshot(entityId: string): Snapshot {
     const e = this.entries.get(entityId);
     if (!e) throw new Error(`unknown entity ${entityId}`);
