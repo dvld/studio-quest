@@ -60,7 +60,7 @@ function many(options: Parameters<typeof runSequence>[1], seed: number, runs = R
 
 const variants: Record<string, MergePolicy> = {
   'default (flat groups only, no class enabled)': DEFAULT_POLICY,
-  'flat groups and C1, C2, C3 enabled': ALL_CLASSES_POLICY,
+  'flat groups and C1, C2, C3, C4 enabled': ALL_CLASSES_POLICY,
   'no automatic merge at all': { flat: 'none', classes: new Set() },
 };
 

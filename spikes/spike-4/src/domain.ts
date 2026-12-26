@@ -262,7 +262,7 @@ export function seedDocs(): Map<string, Doc> {
 // ---------------------------------------------------------------------------------------------
 // Overlap: which pairs of concurrent operations may merge without a conflict (BR-CNF-002, -003, -006).
 
-export type SafeClass = 'C1' | 'C2' | 'C3';
+export type SafeClass = 'C1' | 'C2' | 'C3' | 'C4';
 export interface MergePolicy {
   /** Flat records: merge concurrent changes to different coupled groups ('groups'), to different fields ('fields', unsafe), or never. */
   flat: 'groups' | 'fields' | 'none';
@@ -270,12 +270,14 @@ export interface MergePolicy {
   classes: ReadonlySet<SafeClass>;
 }
 export const DEFAULT_POLICY: MergePolicy = { flat: 'groups', classes: new Set() };
-export const ALL_CLASSES_POLICY: MergePolicy = { flat: 'groups', classes: new Set<SafeClass>(['C1', 'C2', 'C3']) };
+export const ALL_CLASSES_POLICY: MergePolicy = { flat: 'groups', classes: new Set<SafeClass>(['C1', 'C2', 'C3', 'C4']) };
 
 export function classOf(a: Op, b: Op): SafeClass | 'flat' | null {
   if (a.type === 'conflict.resolve' || b.type === 'conflict.resolve') return null;
   if (a.type === 'workflow.budget.override' && b.type === 'workflow.budget.override' && a.task !== b.task) return 'C2';
   if (a.type === 'workflow.reorder' && b.type === 'workflow.reorder' && a.phase !== b.phase) return 'C3';
+  // C4 (added after Spike 4): a time budget override against a reorder, which touch different targets.
+  if ((a.type === 'workflow.budget.override' && b.type === 'workflow.reorder') || (a.type === 'workflow.reorder' && b.type === 'workflow.budget.override')) return 'C4';
   const isFlag = (o: Op) => o.type === 'task.flag.set' || o.type === 'task.flag.clear';
   const isState = (o: Op) => o.type === 'task.complete' || o.type === 'task.checklist.set';
   if ((isFlag(a) && isState(b)) || (isState(a) && isFlag(b))) return 'C1';
