@@ -30,6 +30,7 @@ This is the architecture of the StudioQuest MVP: a responsive Angular 22 single-
 | [compatibility-validation.md](compatibility-validation.md) | Evidence for R-01, R-04 and R-05 and the IndexedDB adapter proof | Evidence (roadmap phase 04) |
 | [evidence/phase-04-compatibility-results.md](evidence/phase-04-compatibility-results.md) | Generated results of the compatibility run, with the commit tested and the browser builds | Evidence (generated) |
 | [backend-and-aws.md](backend-and-aws.md) | AWS services, write path, enforcement points, access patterns | Draft |
+| [data-model.md](data-model.md) | Entities, ownership, versions and the queries each must serve (roadmap phase 06, M1) | Draft |
 | [environments-and-cost.md](environments-and-cost.md) | Environments, deployment boundaries, budgets | Draft |
 | [offline-and-sync.md](offline-and-sync.md) | Offline-first design and synchronization | Draft |
 | [timer-reliability.md](timer-reliability.md) | Timer model and recovery | Draft |
