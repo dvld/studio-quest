@@ -34,6 +34,7 @@ Items marked **Proposed** are design details that need validation or your approv
 | `timer_events` | Append-only timer events, including recovery decisions | `time-tracking` |
 | `timer_session` | Projection of the current session (one active session) | `time-tracking` |
 | `heartbeat` | The single "last known alive" record for the running timer | `time-tracking` |
+| `profiles` | The engineer profile (added in roadmap phase 06) | `identity` |
 | `projects`, `clients`, `songs`, `notes` | Project hierarchy records and notes | `projects` |
 | `workflows` | Workflow configuration documents | `workflow-engine` |
 | `task_states` | One record per task: state, checklist, review flag, revision count | `workflow-engine` |
@@ -42,7 +43,7 @@ Items marked **Proposed** are design details that need validation or your approv
 | `entitlements` | The last entitlement snapshot, used for display only | `entitlements` |
 | `settings` | Local settings | app |
 
-Entity records have the shape `{ id, ownerId, serverVersion, data, localRev, pending }`. `serverVersion` is the last version confirmed by the server, and it is the base version for the next operation. `pending` holds the entity's operations awaiting delivery, in order, and an indexed sequence field on the record orders the outbox across entities (ADR-0040). The record shapes, the sequence number and a cap on pending operations per entity are fixed in the data modeling roadmap phase.
+Entity records have the shape `{ id, ownerId, serverVersion, data, localRev, pending }`. `serverVersion` is the last version confirmed by the server, and it is the base version for the next operation. `pending` holds the entity's operations awaiting delivery, in order, and an indexed sequence field on the record orders the outbox across entities (ADR-0040). The record shapes, the sequence number, the merging of repeated edits and the caps on pending operations are proposed in [ADR-0044](../adr/0044-local-data-model-decisions.md) and set out in [data-model.md](data-model.md), section 6.
 
 ### 2.3 Transaction rules
 
@@ -87,7 +88,8 @@ The version unit decides what a conflict is. A smaller unit means fewer conflict
 | `operationType` | The command (section 4.2) |
 | `baseVersion` | The entity version the operation was made on (absent for appends) |
 | `payload`, `payloadSchemaVersion` | The command data, validated by its schema (ADR-0018) |
-| `clientSequence` | Per-entity increasing counter on this device, for ordering |
+| `sequence` | Local outbox sequence read inside the write (ADR-0044). Orders delivery across entities. It replaces the per-entity `clientSequence`, is never sent to the server and restarts when the outbox is empty |
+| `createdOffline` | True when connectivity was missing at creation or any delivery attempt failed. Used for the discrepancy check (ADR-0044) |
 | `createdAt` | UTC wall-clock timestamp |
 | `state`, `attemptCount`, `nextAttemptAt`, `lastError` | Delivery state |
 | `dependsOn` | Operation IDs that must be applied first (optional) |
@@ -111,7 +113,7 @@ Online-only in the MVP (BR-SYN-010, approved PC-03): creating clients, projects 
 
 ## 5. Ordering
 
-- Operations for one entity are delivered strictly in `clientSequence` order. A later operation is not sent until the earlier one is applied.
+- Operations for one entity are delivered strictly in `sequence` order. A later operation is not sent until the earlier one is applied.
 - When an earlier operation is applied and returns a new version, later operations on the same entity are rebased onto that version, because they were made on top of the earlier result.
 - Operations on different entities are delivered in parallel (concurrency **Proposed**: 4), unless `dependsOn` links them.
 - If an operation is `conflicted`, `rejected` or `failed`, later operations on the **same entity** wait, because they depend on it. Operations on other entities continue.
@@ -252,6 +254,7 @@ Delta reads use queries, not subscriptions (no real-time subscriptions in the MV
 ## 11. Local schema versioning and migration
 
 - The IndexedDB database version is the local schema version. Each version has an upgrade step. Steps are idempotent and run inside the single version-change transaction, so a failure aborts the upgrade and leaves the previous version readable.
+- **Record shapes change lazily** (ADR-0044): the version change creates stores and indexes only, records carry a `schemaVersion`, and a background job rewrites old records in batches of 500, one record per write.
 - **Migrations never drop outbox entries** (BR-SYN-006). Pending operations (held in entity records since ADR-0040) and the `conflicts` store are never deleted or cleared by a migration.
 - Operation payloads carry `payloadSchemaVersion`. The app contains decoders for every payload version that may still be queued: the current version and the previous two (**Proposed**). Older queued payloads are upgraded during the migration.
 - If an upgrade fails, the app keeps the old data, shows an error and offers an export of the raw outbox.

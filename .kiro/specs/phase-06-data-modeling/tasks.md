@@ -22,6 +22,8 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 - **Covers:** US-SYN-010, US-SYN-012, US-TMR-004, BR-SYN-001 to BR-SYN-010, BR-TMR-001 to BR-TMR-016
 - **Done when:** each value has a decision with its evidence, and open items 8 and 9 in `mvp.md` are closed.
 
+- **Result (2026-12-27):** proposed in ADR-0044 and `data-model.md` section 6: sequence read inside the write, merging of repeated edits with caps of 50 per entity and 2,000 per account, discrepancy limit 5 minutes, heartbeat as one replaced record, lazy record migration. Open items 8 and 9 in `mvp.md` updated, R-48 updated. Awaiting owner approval of ADR-0044.
+
 ## Task M3: Server model
 
 - **Branch:** `chore/phase-06-m3-server`

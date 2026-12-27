@@ -82,7 +82,7 @@ Worked example. A session starts at 09:00:00 (monotonic 1000 s), pauses at 09:10
 
 - While a session is running, the timer owner writes a local-only "last known alive" wall-clock timestamp to IndexedDB. No network call is made, so it works offline (BR-TMR-007, US-TMR-008).
 - The interval is configurable. The default is **15 seconds** (Spike 3, ADR-0041). The heartbeat is also written when the tab becomes hidden and when it becomes visible again.
-- A heartbeat write is a tiny single-record update, separate from the event log. The event log stays append-only.
+- A heartbeat write is a tiny single-record update, separate from the event log. The event log stays append-only. The heartbeat is one record that each write replaces, with no history. After the `stop` event is saved it is cleared in a second write. A heartbeat found for a session that the events show as stopped is ignored and cleared at startup. The server never receives heartbeats, and a `recover` event carries the last heartbeat it used (ADR-0044).
 - If a heartbeat write fails (for example a quota error), the app warns the engineer, keeps the session running, and uses the last successful heartbeat for recovery.
 - Background tabs are throttled by the browser, so heartbeats arrive less often than configured. Measured in Spike 3 on macOS: Chrome 159 wrote one every 60 seconds in a background tab, Firefox 162 kept 15 seconds, and Safari 18.6 stopped the tab's timers for 3.1 hours while the computer was awake. The recovery prompt therefore shows the gap relative to the last heartbeat and the engineer decides, and it says when the gap is unusually long (R-74). The error at an interruption is the heartbeat gap at that moment: 15 seconds in a visible tab, 60 seconds in a Chrome background tab, possibly hours in Safari.
 
@@ -179,7 +179,7 @@ flowchart TD
 ## 9. Server reconciliation
 
 - On synchronization, the backend stores the receipt timestamp separately and compares it with the device timestamps (BR-TMR-005, BR-TMR-009).
-- Events whose device time is later than the receipt time (a clock ahead), or earlier by more than the discrepancy limit for an event with no offline period, are flagged for review. The discrepancy limit is configurable and is fixed in the data modeling roadmap phase.
+- Events whose device time is later than the receipt time (a clock ahead), or earlier by more than the discrepancy limit for an event with no offline period, are flagged for review. The discrepancy limit is configurable (`timer.discrepancyLimitMs`) and is proposed as 5 minutes in [ADR-0044](../adr/0044-local-data-model-decisions.md). The earlier-than-receipt check applies only to operations whose `createdOffline` is false.
 - The server enforces one active session per user (EP-TMR) and idempotency by event ID (EP-IDM).
 
 ## 10. Display model

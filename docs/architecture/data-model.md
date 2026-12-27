@@ -1,6 +1,6 @@
 # Data Model
 
-Status: roadmap phase 06, milestone M1 (entities and queries). **Draft for approval.** Keys, indexes, counters and transaction shapes are not decided here. They come in milestones M2 to M4 of [the Phase 06 plan](../../.kiro/specs/phase-06-data-modeling/tasks.md). Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
+Status: roadmap phase 06, milestones M1 (entities and queries) and M2 (local model). **Draft for approval.** Server keys, indexes, counters and transaction shapes are not decided here. They come in milestones M2 to M4 of [the Phase 06 plan](../../.kiro/specs/phase-06-data-modeling/tasks.md). Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
 
 This document lists each entity, who owns it, how it is versioned and authorized, and the queries it must serve. Following ENG-BE-020, queries are listed before keys, so keys are chosen to serve them.
 
@@ -76,18 +76,84 @@ Pattern IDs are from the catalog in [backend-and-aws.md](backend-and-aws.md), se
 5. **A workflow is a bounded document.** Its size limit is set in M3, well below the 400 KB item limit. Task states are separate records so the document does not grow with task activity.
 6. **Gap check.** Every pattern AP-01 to AP-15 has at least one entity above. No pattern in the catalog lacks an entity, and no entity lacks a pattern. A profile lookup (get by owner) needs no new pattern because it is a key lookup.
 
-## 6. Open items for later milestones
+## 6. Local model, schema version 1
+
+Roadmap phase 06, milestone M2. Decisions are proposed in [ADR-0044](../adr/0044-local-data-model-decisions.md) and build on [ADR-0040](../adr/0040-single-record-atomic-local-writes.md) and [ADR-0041](../adr/0041-timer-ordering-takeover-and-heartbeat.md). The database layout is in [offline-and-sync.md](offline-and-sync.md), section 2.
+
+### 6.1 Stores
+
+The stores of section 2.2 of that document, plus one that was missing: `profiles` (owner `identity`), holding the engineer's profile as an entity record. Local schema version 1 is the first version, so there is no migration yet.
+
+| Store | Key | Indexes |
+|---|---|---|
+| Entity stores (`profiles`, `clients`, `projects`, `songs`, `notes`, `workflows`, `task_states`) | `id` | `firstSequence` and `lastSequence`, both present only while the record has pending operations. A parent index per child type (`projectId` on songs, notes and workflows, `workflowId` on task states) and `flagged` on task states |
+| `timer_events` | `id` | `session` plus device sequence, and `syncState` plus device sequence for delivery |
+| `timer_session`, `heartbeat`, `meta`, `coordination` | fixed keys | none |
+| `conflicts` | `id` | `entityId` |
+| `templates`, `knowledge`, `entitlements`, `settings` | `id` | none |
+
+The outbox is the union of the `firstSequence` indexes across entity stores and the `syncState` index on timer events.
+
+### 6.2 Entity record
+
+| Field | Purpose |
+|---|---|
+| `id`, `ownerId` | Identity and owner |
+| `schemaVersion` | Shape version of this record (lazy migration, ADR-0044) |
+| `serverVersion` | Last version confirmed by the server, and the base for the next operation |
+| `data` | The entity's fields, validated by its schema |
+| `localRev` | Counter increased by each local write, used to detect changes during a write |
+| `pending` | Pending operations in order, each with the envelope of [offline-and-sync.md](offline-and-sync.md), section 4.1 |
+| `firstSequence`, `lastSequence` | Sequence of the oldest and newest pending operation. Absent when `pending` is empty |
+
+A timer event is one record that holds its own delivery state, so it needs no separate operation. Its fields follow [timer-reliability.md](timer-reliability.md) and ADR-0041.
+
+### 6.3 Which operations merge
+
+An operation merges into an earlier pending operation only when the earlier one has not been sent. The merged operation keeps the earlier operation's ID and base version.
+
+| Operation | Merge key | Merges |
+|---|---|---|
+| `note.create`, `note.edit` | The note | Yes. An edit before the first send folds into the create |
+| `task.checklist.set` | The task | Yes |
+| `task.flag.set`, `task.flag.clear` | The task | Yes |
+| `workflow.reorder` | The workflow phase | Yes |
+| `workflow.budget.override` | The task | Yes |
+| Flat record edits (client, project, song, profile) | The record | Yes, field by field within the same pending operation |
+| `task.complete`, `task.reopen`, `task.skip`, `task.unskip` | none | No. Every step counts (BR-TSK-002, BR-TSK-004) |
+| `workflow.structure.edit`, `conflict.resolve` | none | No |
+
+### 6.4 Limits and configuration
+
+| Key | Default | Source |
+|---|---|---|
+| `outbox.maxPendingPerEntity` | 50 | ADR-0044 |
+| `outbox.maxPendingPerAccount` | 2,000 | ADR-0044 |
+| `outbox.warnAtFraction` | 0.8 | ADR-0044 |
+| `timer.heartbeatIntervalMs` | 15,000 | ADR-0041 |
+| `timer.discrepancyLimitMs` | 300,000 | ADR-0044 |
+| `migration.batchSize` | 500 | ADR-0044 |
+| `migration.versionChangeBudgetMs` | 1,000 (test threshold) | ADR-0044 |
+
+All values are configuration data (structure steering). They are provisional until production tests and real use confirm them.
+
+### 6.5 Open items from this section
+
+- Starting a timer on a `not started` task also moves the task to `in progress` (BR-TSK-007). The timer event and the task state are two records, so a crash between them can leave the event without the state change. The state is derivable from the events, and the design for repairing it at startup is settled when `workflow-engine` and `time-tracking` are specified.
+- The cap values are not measured against real use. A production test reaches each cap and checks that nothing is dropped.
+- Whether any browser breaks the one-at-a-time rule for readwrite transactions that the sequence relies on is checked by a production test in three browsers.
+
+## 7. Open items for later milestones
 
 | Item | Milestone |
 |---|---|
 | Keys and indexes for every query above | M3 |
-| Local record shapes, device sequence, pending operations cap | M2 |
 | Archived and deleted items and counters, history retention (hidden or purged) | M3 |
 | Reference data in tables or as versioned files | M3 |
 | Refused operations stored on the server (R-77) | M3 |
 | Mergeable field sets and coupled groups for client, song and profile | M4 |
 | Size limits for notes and workflow documents | M3 |
 
-## 7. Traceability
+## 8. Traceability
 
-Business rules: BR-DAT-004, BR-PRJ-001 to BR-PRJ-010, BR-TPL-001 to BR-TPL-003, BR-TSK-001 to BR-TSK-007, BR-ENT-001 to BR-ENT-012, BR-TMR-004. Engineering rules: ENG-BE-001, ENG-BE-020, ENG-BE-023. Roadmap phase 06 plan: `.kiro/specs/phase-06-data-modeling/`.
+Business rules: BR-SYN-001, BR-SYN-002, BR-SYN-006, BR-TMR-009, BR-DAT-004, BR-PRJ-001 to BR-PRJ-010, BR-TPL-001 to BR-TPL-003, BR-TSK-001 to BR-TSK-007, BR-ENT-001 to BR-ENT-012, BR-TMR-004. Engineering rules: ENG-BE-001, ENG-BE-020, ENG-BE-023. Roadmap phase 06 plan: `.kiro/specs/phase-06-data-modeling/`.
