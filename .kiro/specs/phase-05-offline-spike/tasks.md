@@ -52,6 +52,7 @@ Status: approved plan. Each milestone stops for review. Spike code stays on `spi
 - **Tests:** at least 200 randomized two-device edit sequences and 100 adjustment sequences against an oracle, an automated accessibility check and a manual keyboard pass of the compare view.
 - **Done when:** the findings, the conflict table, the resolution design, the safe-merge class recommendations (none enabled without approval) and updates to `offline-and-sync.md`, ADR-0022 and R-14 are merged.
 
+- **Result (2026-12-25):** client half only, recommendation adjust, approved by the owner: version units kept, resolution per coupled group, safe-merge classes C1 to C4 approved and enabled only once production tests pass, a hold rule for every adjustment involved in an overlap (ADR-0043, PC-05, BR-CNF-003, US-CNF-005). 1,200 randomized sequences (21,212 edits) and 300 adjustment sequences gave no failures; 21 compare and restart browser tests pass in three browsers. The server half was skipped by the owner, so gateway latency (R-78) and refused-operation storage (R-77) are unverified, and real conflict volume is unknown (R-76). The manual VoiceOver and keyboard pass of the compare view is an open item for the owner. Findings in `docs/architecture/spikes/spike-4-findings.md`. Spike code on `spike/phase-05-s4-conflicts` (`eb66a71`).
 ## Task M6: Close-out
 
 - **Branch:** `chore/phase-05-close-out`

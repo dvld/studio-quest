@@ -2,7 +2,7 @@
 
 Status: Phase 03 (roadmap phase), **proposed plans only**. Part of the [architecture set](../README.md). Terms are defined in the [glossary](../../product/glossary.md).
 
-**Spikes 1, 2 and 3 are done** (roadmap phase 05, all with the recommendation adjust: [Spike 1 findings](spike-1-findings.md), [Spike 2 findings](spike-2-findings.md), [Spike 3 findings](spike-3-findings.md)). Their code stays on `spike/phase-05-s1-indexeddb`, `spike/phase-05-s2-appsync` and `spike/phase-05-s3-timer`. The Spike 2 sandbox was approved at gate G3, existed for about one day and has been torn down. Spike 4 has not started.
+**Spikes 1, 2, 3 and 4 are done** (roadmap phase 05, all with the recommendation adjust: [Spike 1 findings](spike-1-findings.md), [Spike 2 findings](spike-2-findings.md), [Spike 3 findings](spike-3-findings.md), [Spike 4 findings](spike-4-findings.md)). Their code stays on `spike/phase-05-s1-indexeddb`, `spike/phase-05-s2-appsync`, `spike/phase-05-s3-timer` and `spike/phase-05-s4-conflicts`. The Spike 2 sandbox was approved at gate G3, existed for about one day and has been torn down. Spike 4 ran its client half only. The server half was skipped by the owner on 2026-12-25 (see the findings).
 
 ## The spikes
 

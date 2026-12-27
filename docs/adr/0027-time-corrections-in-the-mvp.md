@@ -17,7 +17,7 @@ Time corrections are **included in the MVP**.
 - Original timer events are immutable.
 - A correction is a separate, immutable, append-only **adjustment event**. It states a **replacement effective duration**, not an additive change. It identifies its target event, the prior version it builds on (recorded as the ID of its parent adjustment since Spike 3, ADR-0041), the proposed duration, a reason, the actor, a timestamp and an idempotency identifier.
 - Successive corrections keep a complete audit history. Nothing is removed. Restoring an earlier value is a new adjustment.
-- **Concurrent corrections** based on the same prior version are all preserved. The entry's effective duration is held at its last server-confirmed value until the engineer resolves the conflict. Latest-write-wins is not used.
+- **Concurrent corrections** based on the same prior version are all preserved. The entry's effective duration is held at its last server-confirmed value until the engineer resolves the conflict. Latest-write-wins is not used. An overlap between entries that appears only after synchronization holds every adjustment involved, derived from the whole set received, so the result does not depend on which device synchronizes first (Spike 4, ADR-0043).
 - **Overlapping corrections** need explicit user confirmation after the overlap and its effect are shown. Overlap is never accepted silently, so time is not double-counted without confirmation.
 - Adjustments work offline. **Pending** and **server-confirmed** adjustments are distinguishable.
 - Adjustments are **never rejected because of subscription entitlement limits**.

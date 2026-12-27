@@ -1461,7 +1461,9 @@ Foundation stories (US-SYN-005, 006, 007, 009, 010, 012) have no dependencies on
   2. Given the conflict record, When I compare, choose or merge, Then the workflow takes the result and the template is unchanged.
   3. Given two devices changed the state of different tasks while offline, When both synchronize, Then both changes are applied and no conflict is raised, because each task's state is a separate record.
   4. Given two devices changed the state of the same task while offline, When both synchronize, Then a conflict record holds both states and I must resolve it explicitly.
-  5. Given no class of automatic workflow merge has been approved, When two devices change different parts of the same workflow configuration, Then a conflict record is created and nothing is merged automatically.
+  5. Given two devices change parts of the same workflow configuration and the pair of changes is not in an approved class (for example, reordering the same workflow phase on both, or changing the same task's time budget on both), When both synchronize, Then a conflict record is created and nothing is merged automatically.
+  6. Given two devices change the time budgets of different tasks, reorder different workflow phases, or one changes a time budget and the other reorders (classes C2, C3 and C4), and the class's tests pass, When both synchronize, Then both changes are applied and no conflict is raised.
+  7. Given two devices change the review flag and the state or checklist of the same task (class C1), and the class's tests pass, When both synchronize, Then both changes are applied and no conflict is raised.
 
 ### US-CNF-006 Independent changes merge automatically
 - **Persona:** Intermediate / home-studio

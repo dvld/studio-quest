@@ -63,7 +63,7 @@ Entity records have the shape `{ id, ownerId, serverVersion, data, localRev, pen
 
 ## 3. Entities, versions and conflict granularity
 
-The version unit decides what a conflict is. A smaller unit means fewer conflicts but more complexity. The units below are **Proposed** and are validated in Spike 4.
+The version unit decides what a conflict is. A smaller unit means fewer conflicts but more complexity. The units below were validated in Spike 4 ([findings](spikes/spike-4-findings.md)) and are kept (ADR-0043).
 
 | Entity | Version unit | Notes |
 |---|---|---|
@@ -271,8 +271,8 @@ Every operation on a mutable entity carries its base version. The backend applie
 | Entity | Overlap rule | Automatic merge | What is preserved | Resolution |
 |---|---|---|---|---|
 | Project note | Any concurrent edit of the same note | None | Both complete texts | Compare side by side, choose one, or edit a merged text (BR-CNF-002) |
-| Workflow configuration | Any concurrent change to the same workflow | **None enabled**. Candidate classes are Proposed (12.3) | Both complete configurations | Compare differences, choose one, or build a merged configuration (BR-CNF-003) |
-| Task state | Any concurrent change to the same task | **None enabled**. Candidate C1 is Proposed | Both states | Choose one, or combine (for example keep the completion and the flag) |
+| Workflow configuration | Any concurrent change to the same workflow, except a pair in an approved class | C2, C3 and C4 (approved, 12.3), each enabled once its tests pass | Both complete configurations | Compare differences, choose one, or build a merged configuration (BR-CNF-003) |
+| Task state | Any concurrent change to the same task, except a flag change against a state or checklist change | C1 (approved, 12.3), enabled once its tests pass | Both states | Choose one, or combine (for example keep the completion and the flag) |
 | Client, project, song, profile fields | The same field changed on both sides, or a change to a field outside the record type's mergeable set | Only combinations in the record type's mergeable set that cannot violate relationships, ownership or invariants and have passing tests (BR-CNF-006). The sets start empty | Both values | Choose per field (BR-CNF-007) |
 | Timer event | None. Events are append-only and idempotent | Not applicable | All events | Not applicable (BR-CNF-008) |
 | Active timer | Two running sessions for one user | None | Both sessions' events | The engineer resolves (BR-REC-010) |
@@ -284,17 +284,22 @@ Notes on the policy:
 - **Workflow configuration and task state are different entities.** Completing task A on one device and task B on another never conflicts. This is a result of the entity granularity, not an automatic merge.
 - **Automatic merge scope (approved PC-02).** Automatic merging applies only to flat records (client, project, song, profile), and only to combinations of independent fields in the record type's **mergeable field set** that cannot violate relationships, ownership or business invariants and have passing tests (BR-CNF-006). The sets are defined in the data modeling roadmap phase and **start empty**, so until a combination has a passing test, a concurrent change to a flat record is a conflict. Notes, workflow configuration and task state are never merged automatically (BR-CNF-002, BR-CNF-003). Timer events stay append-only and idempotent. Templates stay immutable and versioned.
 
-### 12.3 Candidate safe-merge classes (Proposed, none enabled)
+### 12.3 Safe-merge classes (approved after Spike 4, enabled behind tests)
 
-Automatic workflow merges are permitted only when demonstrably safe. A class becomes enabled only after (1) a written argument that the operations commute, (2) validation against an oracle in Spike 4, (3) automated tests that cover the class, and (4) your explicit approval. The classes below stay **disabled** until all four exist. General element-level automatic merging is not approved.
+Automatic workflow merges are permitted only when demonstrably safe. A class becomes enabled only after (1) a written argument that the operations commute, (2) validation against an oracle in Spike 4, (3) automated tests that cover the class, and (4) your explicit approval. Spike 4 supplied (1) and (2), and you approved the four classes below on 2026-12-25 (ADR-0043, PC-05). Each class is **enabled only once its production tests exist and pass**. Until then its changes are conflicts. General element-level automatic merging is not approved.
+
+Evidence: in 7,984 generated pairs in the four classes, the operations commuted, kept both edits and broke no invariant. In 300 random two-device sequences with all four enabled, the oracle found no lost edit. On the same everyday-pace sequences, enabling them cut conflict records by 30% overall and by 63% for workflow configuration ([findings](spikes/spike-4-findings.md)).
 
 | Class | Description | Why it may be safe | Status |
 |---|---|---|---|
-| C1 | Review flag or flag note change versus a state or checklist change on the same task | Disjoint fields of one task state | Proposed |
-| C2 | Time budget overrides on different tasks of one workflow | Disjoint targets, no ordering effect | Proposed |
-| C3 | Reordering inside different workflow phases of one workflow | Disjoint lists | Proposed |
+| C1 | Review flag or flag note change versus a state or checklist change on the same task | Disjoint fields of one task (BR-TSK-005: the flag is independent of the state) | Approved, enabled once its tests pass |
+| C2 | Time budget overrides on different tasks of one workflow | Disjoint targets, no ordering effect | Approved, enabled once its tests pass |
+| C3 | Reordering inside different workflow phases of one workflow | Disjoint lists | Approved, enabled once its tests pass |
+| C4 | A time budget override against a reorder in one workflow (added in Spike 4) | Different targets: a budget and an order | Approved, enabled once its tests pass |
 
-Not candidates: adding or removing workflow phases or tasks, reordering within the same workflow phase, composition changes, and anything that changes which tasks exist.
+Not classes: adding or removing workflow phases or tasks, reordering within the same workflow phase, overriding the same task's budget twice, composition changes, anything that changes which tasks exist, and a state or checklist change against another state or checklist change (a checklist change against a completion broke a rule in all 48 pairs tested, because completion depends on the checklist, BR-TSK-001).
+
+**Flat records** merge across coupled groups only (ADR-0043). A project's groups are name, tempo, and status with end date: merging by field instead of by group broke the rule that an archived project has an end date. The sets for client, song and profile records are defined in the data modeling roadmap phase with the same method.
 
 ### 12.4 Resolution flow
 
@@ -316,14 +321,22 @@ flowchart TD
 - A resolution is a `conflict.resolve` operation based on the **current** server version, fetched at resolution time. If the entity changed again, the resolution is stale and creates a new conflict record linked to the earlier one. The earlier record stays, so both original versions are never lost (BR-CNF-010).
 - Unresolved conflicts do not block unrelated work. The status stays `conflict` until they are resolved (BR-CNF-009).
 - Conflict records are kept until the engineer resolves them. Resolving keeps the losing version recoverable from the record for a retention period (**Proposed**, to be decided with the data model).
+- **Verified in Spike 4** ([findings](spikes/spike-4-findings.md), ADR-0043):
+  - A record holds the base, both sides' operations and states, the server version and a link to an earlier record. It survived restarts and later synchronizations, and is never deleted.
+  - Edits made while a record is open are added to its local side. The engineer resolves per coupled group: one choice per group, a side that changed alone is preselected, and a group changed on both sides needs a choice.
+  - A resolution that is stale creates a linked record. In the busy test workload 14% of records were such stale resolutions and the longest chain was 3.
+  - An operation refused for entitlement reasons is decided before the version check. It never becomes a conflict, stays on the device and the rest of its queue continues.
+  - The record lives on the device that detected the conflict. The server holds the applied history only, so the refused version is lost if that device is lost first (R-77).
 
 ### 12.5 Two running timers
 
-If a device starts a timer offline while another device holds a running session, the backend rejects the `start` with `ACTIVE_TIMER_EXISTS`. The rejected device's events are not deleted. They stay in the outbox as `conflicted` and are preserved in a conflict record. The engineer chooses how to settle the overlap, and the resolution is recorded as new events (details in [timer-reliability.md](timer-reliability.md), Proposed and validated in Spikes 3 and 4).
+If a device starts a timer offline while another device holds a running session, the backend rejects the `start` with `ACTIVE_TIMER_EXISTS`. The rejected device's events are not deleted. They stay in the outbox as `conflicted` and are preserved in a conflict record. The engineer chooses how to settle the overlap, and the resolution is recorded as new events (details in [timer-reliability.md](timer-reliability.md)). **Verified in Spike 4** in 300 generated scenarios: the held events are appended to the history with a stop if the session was still running, then an overlap with another session is settled by a replacement interval or an explicit confirmation. No event was deleted, overlapping time was counted once without a confirmation, and the result was the same whichever device synchronized first (ADR-0043).
 
 ### 12.6 Concurrent time adjustments (approved, PC-04)
 
 Two or more adjustments to the same time entry that are based on the same prior version are both preserved as append-only events. The server stores them all and never rejects them as stale. The entry's effective duration is held at its last server-confirmed value until the engineer resolves the conflict with a resolving adjustment. Latest-write-wins is never used (BR-TMR-016, BR-CNF-008). The synchronization status shows `conflict` while it is unresolved. The full design is in [timer-reliability.md](timer-reliability.md), section 13.
+
+Spike 4 settled how an overlap that appears only after synchronization is held (ADR-0043). Every adjustment involved is held at its last confirmed duration, derived from the whole set the server has received, until the engineer confirms or corrects the overlap. Holding only the later arrival gave a different result depending on which device synchronized first, and left unconfirmed overlaps. An adjustment the server reported as confirmed can later show as held.
 
 ## 13. Multi-tab and multi-device coordination
 
