@@ -46,7 +46,7 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 
 - **Result (2026-12-27):** skipped by the owner, who asked to skip any spike data requirement that costs money. No sandbox was requested and nothing was deployed. R-78 moves to the first task of the backend build. The Windows sleep check (R-73) needs no AWS, stays with the owner and is due before launch.
 
-- **Precondition:** gate G4 approved by the owner (sandbox, time box, budget, deploy role).
+- **Precondition:** gate G5 approved by the owner (sandbox, time box, budget, deploy role).
 - **Branch:** `spike/phase-06-gateway-latency` (never merged), findings on `chore/phase-06-m5-findings`
 - **Objective:** measure write gateway latency and cold starts (W-9), and run the Windows sleep check (W-10).
 - **Done when:** R-78 and R-73 are updated with measured numbers, the sandbox is torn down with a recorded check, and the cost is recorded.

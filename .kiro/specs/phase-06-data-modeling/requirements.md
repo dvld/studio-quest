@@ -30,7 +30,7 @@ Work items:
 | W-6 | How per-step estimate detail is withheld from Free when estimation runs locally | `mvp.md` open item 12, R-17 |
 | W-7 | Whether refused operations are stored on the server for a limited time | R-77 |
 | W-8 | Batched local migration and the discrepancy handling in reconciliation | `offline-and-sync.md`, Spike 1 findings |
-| W-9 | Measure write gateway latency and cold starts | R-78, needs gate G4 |
+| W-9 | Measure write gateway latency and cold starts | R-78, needs a new sandbox gate (G5) |
 | W-10 | Windows sleep check of the timer heartbeat | R-73, run by the owner |
 
 ## Non-goals
@@ -50,6 +50,6 @@ Work items:
 
 ## Open items
 
-- Gate G4 for W-9: the owner decides whether to approve a measurement sandbox, and its time box and budget. Gate G3 ended on 2026-12-25 and does not cover it.
+- A new sandbox gate (G5) for W-9: the owner decides whether to approve a measurement sandbox, and its time box and budget. Gate G3 ended on 2026-12-25 and does not cover it.
 - Windows device access for W-10 (owner).
 - The Free core library content stays with the knowledge roadmap phase.
