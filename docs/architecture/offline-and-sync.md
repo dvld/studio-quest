@@ -302,7 +302,32 @@ Evidence: in 7,984 generated pairs in the four classes, the operations commuted,
 
 Not classes: adding or removing workflow phases or tasks, reordering within the same workflow phase, overriding the same task's budget twice, composition changes, anything that changes which tasks exist, and a state or checklist change against another state or checklist change (a checklist change against a completion broke a rule in all 48 pairs tested, because completion depends on the checklist, BR-TSK-001).
 
-**Flat records** merge across coupled groups only (ADR-0043). A project's groups are name, tempo, and status with end date: merging by field instead of by group broke the rule that an archived project has an end date. The sets for client, song and profile records are defined in the data modeling roadmap phase with the same method.
+**Flat records** merge across coupled groups only (ADR-0043). A project's groups are name, tempo, and status with end date: merging by field instead of by group broke the rule that an archived project has an end date. The groups for client, song and profile records are below.
+
+#### Flat record groups (roadmap phase 06, M4)
+
+Rule for building a group. Two fields are in the same group when a documented rule or an estimate input ties them together, so that merging one without the other could break the rule. Every other field is its own group. Merging is allowed only across different groups of one record, and two changes to the same group, or to the same field, are a conflict resolved per group (ADR-0043). A group is enabled for automatic merging only once the tests below pass for it, as for C1 to C4.
+
+The product documents name few fields for these records. The table lists the fields they name and the fields Spike 4 modelled. A field added later declares its group in the same pull request, and a test fails if a field of a flat record has no declared group. The groups are declared by the owning module through its `ConflictPolicy` (domain-modules.md), as code with tests, and not as configuration.
+
+| Record | Group | Fields | Why | Status |
+|---|---|---|---|---|
+| Project | name | name | Independent | Tested in Spike 4 |
+| Project | tempo | tempo | Independent | Tested in Spike 4 |
+| Project | status and end date | status, end date | An archived project has an end date. Merging by field broke it in 145 of 395 pairs (Spike 4) | Tested in Spike 4 |
+| Project | labels | project type, collection | Supported shapes tie them (BR-PRJ-003, BR-PRJ-007) | Production test needed |
+| Project | client | client link | Independent. A project type label does not require a client (BR-PRJ-002) | Production test needed |
+| Client | name | name | The only field the product documents name. With one group there is no automatic merge, and two edits of the name conflict | Production test needed |
+| Song | title | title | Independent | Production test needed |
+| Profile | engineer level | engineer level | Independent. One of `beginner`, `intermediate`, `pro` (BR-PRF-001). A level change affects estimates and knowledge depth from then on (BR-PRF-002) and never alters recorded data | Production test needed |
+
+Invariants each record type keeps after any merge: a project that is `archived` has an end date. An engineer level is one of the three values. A song belongs to exactly one project, and no field of a flat record moves it. Test cases, each citing BR-CNF-006:
+
+1. **Different groups, both applied.** For every pair of groups of one record type, changes on two devices merge, keep both changes and keep every invariant, in both arrival orders.
+2. **Same group, conflict.** Two changes to one group are a conflict with both versions kept.
+3. **Same field, conflict.** The same field changed on both sides is a conflict.
+4. **A field with no group.** A flat record field not declared in any group fails a test at build time.
+5. **Property run.** Random pairs of edits over each record type, compared with an oracle as in Spike 4, with no invariant break and the same result in both orders.
 
 ### 12.4 Resolution flow
 

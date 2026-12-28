@@ -40,6 +40,8 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 - **Covers:** BR-CNF-003, US-CNF-005
 - **Done when:** the sets are in `offline-and-sync.md` and ADR-0043 is updated.
 
+- **Result (2026-12-27):** the rule for building a group and the groups for project, client, song and profile are in `offline-and-sync.md` section 12.3, with five test cases. The product documents name few fields, so the sets are small and each new field declares its group. ADR-0043 updated.
+
 ## Task M5: Measurements (optional, gated)
 
 - **Precondition:** gate G4 approved by the owner (sandbox, time box, budget, deploy role).
