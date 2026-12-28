@@ -246,7 +246,7 @@ Accessibility: every transition is announced through a polite live region, and e
 
 Delta reads use queries, not subscriptions (no real-time subscriptions in the MVP).
 
-- The client keeps a cursor per entity type in `meta`, and asks the backend for records changed since the cursor, using an owner-keyed, update-ordered access pattern (defined in the data modeling roadmap phase). Deleted records arrive as tombstones.
+- The client keeps a cursor per entity type in `meta`, and asks the backend for records changed since the cursor, using the owner-keyed `byOwnerUpdated` index of each model ([data-model.md](data-model.md), section 7.4). The client asks from the cursor minus an overlap of 60 seconds and ignores records it already has by ID and version. Deleted records arrive as tombstones.
 - Pull runs at application start, on reconnect, after a successful push, at an interval while the app is active and visible (**Proposed**: 60 seconds with backoff when nothing changes), and on request.
 - A pulled record is applied to a local entity only if the entity is not `dirty`. For a dirty entity, the pulled version is held until the local operations are delivered, and the stale check on the server produces any conflict.
 - Cost: every pull is a query. The interval and backoff are tuned in Spike 2 against measured cost.

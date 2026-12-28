@@ -31,6 +31,8 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 - **Covers:** AP-01 to AP-15, US-TIER-002, US-TIER-003, US-TIER-007, US-EST-004, US-SYN-007, EP-ENT, EP-CNT, EP-VER, EP-IDM, EP-EST, EP-ANA
 - **Done when:** every access pattern has a key design with no table scan, open items 10 and 12 are closed, R-77 has a decision, and the ADRs for the significant choices are merged.
 
+- **Result (2026-12-27):** proposed in ADR-0045 and `data-model.md` section 7: owner-keyed tables with one update-ordered index, a reader function for tier-limited reads, counters, one transaction per operation, history hidden not purged, bundled templates, Free totals computed by the gateway, refused operations not stored (R-77 Accepted), AP-12 dropped. ADR-0044 accepted. Open: the wording of "active project" and the project statuses.
+
 ## Task M4: Mergeable sets
 
 - **Branch:** `chore/phase-06-m4-mergeable`

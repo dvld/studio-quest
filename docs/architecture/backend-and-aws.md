@@ -2,7 +2,7 @@
 
 Status: Phase 03 (roadmap phase), draft for approval. Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md). Engineering rules: [backend-standards.md](../development/backend-standards.md). Enforcement points are defined in [tiers.md](../product/tiers.md). Decisions: [ADR-0023](../adr/0023-appsync-mutations-and-derived-analytics.md), [ADR-0024](../adr/0024-ownership-model.md), [ADR-0025](../adr/0025-aws-account-and-environments.md).
 
-The backend is AWS Amplify Gen 2 in `amplify/`, deployed with AWS CDK through Amplify, in region **us-east-2**. Nothing is provisioned until the relevant roadmap phase is approved. Exact DynamoDB keys and the Amplify Data schema are decided in the data modeling roadmap phase (06). Items marked **Proposed** or **Unverified** are open.
+The backend is AWS Amplify Gen 2 in `amplify/`, deployed with AWS CDK through Amplify, in region **us-east-2**. Nothing is provisioned until the relevant roadmap phase is approved. The DynamoDB keys are in [data-model.md](data-model.md), section 7 (ADR-0045). The Amplify Data schema is written when the backend is built. Items marked **Proposed** or **Unverified** are open.
 
 ## 1. AWS services for the MVP
 
@@ -77,13 +77,13 @@ flowchart TD
 | EP-VER | A condition expression on the `version` attribute, with a `STALE_VERSION` result | US-CNF-010, US-CNF-001 |
 | EP-IDM | Client IDs for creations and events, plus a conditional put of an operation marker in the same transaction, with a 90-day time to live (retention policy in [offline-and-sync.md](offline-and-sync.md), section 6). Verified in Spike 2 | US-SYN-007 |
 | EP-TMR | A conditional write that fails if an active timer exists, using a per-user active-session item | US-TMR-004, US-CNF-008 |
-| EP-EST | Per-step estimate detail and the full ruleset delivered only to entitled tiers. The mechanism for local estimation is decided in the data modeling roadmap phase (R-17) | US-EST-004 |
-| EP-KNW | Only the core library is delivered to Free | US-KNW-005 |
+| EP-EST | The gateway computes the total estimate for Free. Only entitled tiers receive the full ruleset through the reader function (ADR-0045) | US-EST-004 |
+| EP-KNW | The reader function returns only the core library to Free (ADR-0045) | US-KNW-005 |
 | EP-ANA | Analytics queries and history views are limited to the tier's window | US-ANA-006 |
 
 ## 5. Access pattern catalog (architecture level)
 
-These are the questions the system must answer without a table scan. Exact keys and indexes are decided in roadmap phase 06.
+These are the questions the system must answer without a table scan. Keys and indexes are in [data-model.md](data-model.md), section 7 (ADR-0045).
 
 | ID | Question | Serves |
 |---|---|---|
@@ -98,7 +98,7 @@ These are the questions the system must answer without a table scan. Exact keys 
 | AP-09 | Timer events and time entries of an owner within a date window, paginated | US-ANA-001, US-ANA-006 |
 | AP-10 | Changes since a cursor for each entity type, per owner, ordered by server update time | Delta pull, US-SYN-005 |
 | AP-11 | Idempotency lookup by owner and operation ID | US-SYN-007 |
-| AP-12 | Open conflict metadata for an owner (the full conflict records are local) | US-CNF-009 |
+| AP-12 | Open conflict metadata for an owner. **Not served by the server in the MVP** (conflicts are local, ADR-0045). `US-CNF-009` needs only the local status | US-CNF-009 |
 | AP-13 | Built-in template versions and content by ID and version | US-TPL-001, US-KNW-001 |
 | AP-14 | Entitlement record and counters of an owner | US-TIER-002, US-TIER-004 |
 | AP-15 | All records of an owner by type, for export and deletion | US-DAT-001, US-DAT-002 |
@@ -122,6 +122,7 @@ No pattern depends on scanning a table. Analytics (AP-09) read source events sco
 | Function | Purpose | Environments |
 |---|---|---|
 | Write gateway | Applies every client write as in section 3 by calling libraries, as one DynamoDB transaction (ADR-0042). Its latency and cold starts are measured in the Spike 4 sandbox window | All |
+| Reader | Serves timer event history (windowed by tier), knowledge content and rulesets through the `entitlements` library. Shares code with the write gateway (ADR-0045). Latency and cold starts are measured with the gateway (R-78) | All |
 | Tier administration | Sets an engineer's tier through a backend entitlement (BR-ENT-007) | Development and staging only |
 | Cognito triggers (for example post-confirmation to create a profile) | Only if the design needs them | All, **Proposed** |
 
