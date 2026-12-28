@@ -18,7 +18,7 @@ Spike 1 interrupted these writes at random moments. When a tab closed while a tr
 3. **Transactions that do write several records** (for example a lease renewal and an audit entry) do all reads first, then issue every write in one synchronous step, and their data must tolerate a partial commit after a tab closes.
 4. **Asynchronous work such as a codec runs before the transaction opens.**
 
-The record shapes, the sequence number, the cap on pending operations per entity and any merging of operations while offline are designed in the data modeling roadmap phase within these rules.
+The record shapes, the sequence number, the cap on pending operations per entity and any merging of operations while offline are designed in the data modeling roadmap phase within these rules. They are proposed in [ADR-0044](0044-local-data-model-decisions.md).
 
 ## Consequences
 

@@ -269,8 +269,8 @@ These need your decision, or are deliberately left for later roadmap phases.
 
 | # | Item | Roadmap phase |
 |---|---|---|
-| 8 | Exact heartbeat interval (default between 15 and 30 seconds) | Data modeling |
-| 9 | Value of the timestamp discrepancy limit used in reconciliation | Data modeling |
+| 8 | Exact heartbeat interval (default between 15 and 30 seconds). Closed: 15 seconds, and the heartbeat is one replaced record (ADR-0041, ADR-0044) | Data modeling |
+| 9 | Value of the timestamp discrepancy limit used in reconciliation. Proposed: 5 minutes, configurable (ADR-0044) | Data modeling |
 | 10 | Whether history older than the retention window is hidden or purged, and how archived or deleted items count toward quantity limits | Data modeling |
 | 11 | The minimum Free core knowledge library must be defined before launch. A minimum is Proposed: for every task of the four built-in templates, the objective, the completion criteria (the checklist depends on them, BR-KNW-005), the common mistakes and beginner-level step-by-step guidance | Engineering knowledge |
 | 12 | How per-step estimate detail is withheld from Free when estimation runs locally for offline use (EP-EST) | Data modeling |
