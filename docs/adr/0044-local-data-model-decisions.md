@@ -1,6 +1,6 @@
 # ADR-0044: Order the outbox by a sequence read inside the write, merge repeated edits and cap pending operations, set the discrepancy limit at five minutes, keep the heartbeat as one record and migrate record shapes lazily
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-27
 - Deciders: Project owner
 - Source: Roadmap phase 06, milestone M2, using the findings of Spikes 1 and 3 ([Spike 1](../architecture/spikes/spike-1-findings.md), [Spike 3](../architecture/spikes/spike-3-findings.md))

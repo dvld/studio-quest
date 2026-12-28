@@ -20,6 +20,7 @@ ADR-0023 left open whether writes use Amplify's generated model mutations, custo
 2. The gateway validates the input, calls the domain libraries for every decision (entitlements and capabilities, workflow structure, timer transitions), and applies the result as **one DynamoDB transaction** with the conditions the spike proved: client IDs and operation markers for idempotency (EP-IDM), a version condition (EP-VER), a conditional per-user counter (EP-CNT) and a per-user active timer lock (EP-TMR).
 3. A cancelled transaction is mapped to the typed error codes from the reasons DynamoDB reports per item. The receipt timestamp comes from the server clock.
 4. Table names reach the function through its environment, not through the API.
+   (Reads of timer event history, knowledge content and rulesets go through a reader function that applies the tier, so those models have no client read rule: [ADR-0045](0045-server-data-model.md).)
 5. The gateway's latency and cold starts are measured in the data modeling roadmap phase, before it relies on the gateway for frequent writes (the Spike 4 sandbox window that was planned for this was skipped).
 
 ## Consequences
