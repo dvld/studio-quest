@@ -114,6 +114,6 @@ The event or date that should make us revisit this decision.
 | [0040](0040-single-record-atomic-local-writes.md) | Save each atomic local change as one IndexedDB record | Accepted |
 | [0041](0041-timer-ordering-takeover-and-heartbeat.md) | Order timer events by device sequence, link corrections to their parent, and size heartbeats, takeover and leases for throttled tabs | Accepted |
 | [0042](0042-lambda-write-gateway.md) | Write through a Lambda write gateway that calls the domain libraries and applies one DynamoDB transaction per operation | Accepted |
-| [0045](0045-server-data-model.md) | Key every user-owned table by owner, read tier-limited data through a reader function, hide old history instead of purging it, and keep refused operations off the server | Proposed |
+| [0045](0045-server-data-model.md) | Key every user-owned table by owner, read tier-limited data through a reader function, hide old history instead of purging it, and keep refused operations off the server | Accepted |
 | [0044](0044-local-data-model-decisions.md) | Order the outbox by a sequence read inside the write, merge repeated edits and cap pending operations, set the discrepancy limit at five minutes, keep the heartbeat as one record and migrate record shapes lazily | Accepted |
 | [0043](0043-conflict-policy-after-spike-4.md) | Keep the conflict units, enable four safe-merge classes behind tests, resolve per coupled group, and settle overlaps by holding every adjustment involved | Accepted |

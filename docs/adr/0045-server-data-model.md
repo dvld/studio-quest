@@ -1,6 +1,6 @@
 # ADR-0045: Key every user-owned table by owner, read tier-limited data through a reader function, hide old history instead of purging it, and keep refused operations off the server
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-27
 - Deciders: Project owner
 - Source: Roadmap phase 06, milestone M3 ([data-model.md](../architecture/data-model.md), section 7)

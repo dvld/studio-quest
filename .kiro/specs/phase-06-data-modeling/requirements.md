@@ -1,6 +1,6 @@
 # Phase 06 Data Modeling Requirements
 
-Status: draft for approval by the project owner. Nothing here is started.
+Status: approved on 2026-12-27 (merged) and **complete**. M5 (measurement sandbox) was skipped by the owner on 2026-12-27, see the close-out in `tasks.md`.
 Roadmap phase: 06, data modeling
 Owning module: none. This roadmap phase produces design documents and decisions. It implements no product behavior and provisions nothing, except an optional measurement sandbox that needs its own approval (gate G4). The results feed `sync`, `projects`, `time-tracking`, `entitlements` and `workflow-engine`.
 

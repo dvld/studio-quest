@@ -42,4 +42,4 @@ ADR-0003, ADR-0013, ADR-0022, ADR-0023, ADR-0040, ENG-BE-040 to ENG-BE-043, EP-A
 
 ## Review trigger
 
-The gateway latency and cold start measurement. It was planned for a short Spike 4 sandbox window, which the owner skipped on 2026-12-25, so it is done in the data modeling roadmap phase (R-78).
+The gateway latency and cold start measurement. It was planned for a short Spike 4 sandbox window, which the owner skipped on 2026-12-25. The owner also skipped a measurement sandbox in roadmap phase 06 on 2026-12-27, so it is the first task of the backend build, against the real schema (R-78).
