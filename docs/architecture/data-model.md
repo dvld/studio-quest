@@ -1,6 +1,6 @@
 # Data Model
 
-Status: roadmap phase 06, milestones M1 (entities and queries), M2 (local model) and M3 (server model). **Draft for approval.** The mergeable field sets come in milestone M4 of [the Phase 06 plan](../../.kiro/specs/phase-06-data-modeling/tasks.md). Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
+Status: roadmap phase 06, milestones M1 to M4. The decisions behind it are accepted in [ADR-0044](../adr/0044-local-data-model-decisions.md) and [ADR-0045](../adr/0045-server-data-model.md). Roadmap phase 06 is closed (the merge groups are in [offline-and-sync.md](offline-and-sync.md), section 12.3, and the plan is in [the Phase 06 tasks](../../.kiro/specs/phase-06-data-modeling/tasks.md)). Part of the [architecture set](README.md). Terms are defined in the [glossary](../product/glossary.md).
 
 This document lists each entity, who owns it, how it is versioned and authorized, and the queries it must serve. Following ENG-BE-020, queries (sections 2 to 5) come before keys (section 7), so keys are chosen to serve them.
 
@@ -271,13 +271,12 @@ A refused operation is not stored on the server in the MVP. The losing version s
 - The reader's and gateway's latency and cold starts are unmeasured (R-78).
 - Counter repair needs a test against concurrent creations.
 
-## 8. Open items for later milestones
+## 8. Open items for later roadmap phases
 
 | Item | Milestone |
 |---|---|
-| Mergeable field sets and coupled groups for client, song and profile | M4 |
-| Latency and cold starts of the gateway and the reader (R-78) | M5, gated |
-| Windows sleep check (R-73) | M5 |
+| Latency and cold starts of the gateway and the reader (R-78) | First backend implementation roadmap phase |
+| Windows sleep check (R-73) | Roadmap phase 15, or earlier if the owner runs it |
 | Wording of "active project" and the project statuses (section 7.12) | Owner decision, then product documents |
 
 ## 9. Traceability

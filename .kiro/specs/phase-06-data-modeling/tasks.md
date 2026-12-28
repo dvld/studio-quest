@@ -42,7 +42,9 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 
 - **Result (2026-12-27):** the rule for building a group and the groups for project, client, song and profile are in `offline-and-sync.md` section 12.3, with five test cases. The product documents name few fields, so the sets are small and each new field declares its group. ADR-0043 updated.
 
-## Task M5: Measurements (optional, gated)
+## Task M5: Measurements (optional, gated, skipped)
+
+- **Result (2026-12-27):** skipped by the owner, who asked to skip any spike data requirement that costs money. No sandbox was requested and nothing was deployed. R-78 moves to the first task of the backend build. The Windows sleep check (R-73) needs no AWS, stays with the owner and is due before launch.
 
 - **Precondition:** gate G4 approved by the owner (sandbox, time box, budget, deploy role).
 - **Branch:** `spike/phase-06-gateway-latency` (never merged), findings on `chore/phase-06-m5-findings`
@@ -54,3 +56,6 @@ Each milestone is its own branch and pull request, merged into `staging` by the 
 - **Branch:** `chore/phase-06-close-out`
 - **Objective:** record decisions, update the risk register, `mvp.md` open items, the architecture index and `traceability.md`, and list what carries to the next roadmap phase.
 - **Done when:** acceptance criteria 1 to 6 in `requirements.md` are met.
+- **Result (2026-12-27):** acceptance criteria 1 to 6 are met except where noted. (1) Every pattern AP-01 to AP-15 has a key design, except AP-12, which is dropped for the MVP (ADR-0045). (2) Every model has an owner key, a version attribute and an authorization rule (data-model.md, sections 7.2 and 7.10). (3) Open items 8, 9, 10 and 12 in `mvp.md` are closed or decided. Item 9 (discrepancy limit) is provisional. (4) The merge groups for client, song and profile are in `offline-and-sync.md`. (5) R-76, R-77, R-78 and R-73 each have a decision or a plan: R-77 Accepted, R-78 moved to the backend build, R-76 after the first release, R-73 before launch. (6) The documentation checker and CI pass.
+- **Decisions:** ADR-0044 (local model) and ADR-0045 (server model), both accepted.
+- **Carried to later roadmap phases:** the wording of "active project" and the project statuses (owner decision, product documents); the Amplify schema syntax check for the keys; gateway and reader latency (R-78); counter repair test; the repair of the task state when a timer start is interrupted (BR-TSK-007); the cap and discrepancy values against real use; the Windows sleep check (R-73); the manual VoiceOver and keyboard pass of the Spike 4 compare view; activating the `project` cost allocation tag.

@@ -270,10 +270,10 @@ These need your decision, or are deliberately left for later roadmap phases.
 | # | Item | Roadmap phase |
 |---|---|---|
 | 8 | Exact heartbeat interval (default between 15 and 30 seconds). Closed: 15 seconds, and the heartbeat is one replaced record (ADR-0041, ADR-0044) | Data modeling |
-| 9 | Value of the timestamp discrepancy limit used in reconciliation. Proposed: 5 minutes, configurable (ADR-0044) | Data modeling |
-| 10 | Whether history older than the retention window is hidden or purged, and how archived or deleted items count toward quantity limits. Proposed: hidden, not purged. Archived projects and deleted records do not count (ADR-0045) | Data modeling |
+| 9 | Value of the timestamp discrepancy limit used in reconciliation. Decided: 5 minutes, configurable, provisional until real flag counts exist (ADR-0044) | Data modeling |
+| 10 | Whether history older than the retention window is hidden or purged, and how archived or deleted items count toward quantity limits. Closed: hidden, not purged. Archived projects and deleted records do not count. The wording of "active project" waits for the owner (ADR-0045) | Data modeling |
 | 11 | The minimum Free core knowledge library must be defined before launch. A minimum is Proposed: for every task of the four built-in templates, the objective, the completion criteria (the checklist depends on them, BR-KNW-005), the common mistakes and beginner-level step-by-step guidance | Engineering knowledge |
-| 12 | How per-step estimate detail is withheld from Free when estimation runs locally for offline use (EP-EST). Proposed: the gateway computes the Free total, and only entitled tiers receive the ruleset (ADR-0045) | Data modeling |
+| 12 | How per-step estimate detail is withheld from Free when estimation runs locally for offline use (EP-EST). Closed: the gateway computes the Free total, and only entitled tiers receive the ruleset (ADR-0045) | Data modeling |
 | 13 | What happens to a running timer when its task is completed | Time management |
 | 14 | Final tier limits (all values are provisional) | Subscription infrastructure |
 | 15 | Seat count for Studio (provisional, deferred) | Studio collaboration, deferred |
