@@ -131,7 +131,7 @@ The state machine in `timer-reliability.md` section 3 holds as written. Updates 
 | Recovery trigger | 12 hours, gaps at or past it count as exceeding it |
 | Discrepancy limit | Unverified, from Spike 2 |
 
-### Scenario catalog for roadmap phase 09
+### Scenario catalog for roadmap phase 12
 
 The unit cases in `spikes/spike-3/src/model.spec.ts` and `adjust.spec.ts`, and the generator in `sim.ts` and `property.spec.ts` (actions: start, pause, resume, stop, wait, crash between heartbeats, restart, sleep, clock jump, second tab, owner close, engineer decision, double click), are the catalog. Roadmap phase 09 rewrites them against the real `time-tracking` library with the fake `Clock` port.
 

@@ -1,6 +1,6 @@
 # Implementation Plan
 
-Status: **Proposed**, written on 2026-12-27 after roadmap phase 06. It needs the project owner's approval. Part of the [engineering constitution](constitution.md). Terms are defined in the [glossary](../product/glossary.md).
+Status: **Approved** by the project owner on 2026-12-27, including the renumbering below, which is applied. Part of the [engineering constitution](constitution.md). Terms are defined in the [glossary](../product/glossary.md).
 
 This document states where the project stands, what is missing before the application works end to end, and a proposed order of roadmap phases 07 to 15. The repository holds no earlier roadmap list, so the numbering here is a proposal. Where an existing document names a later roadmap phase, the proposal says whether the reference moves.
 
@@ -58,7 +58,7 @@ Order follows the story dependencies in `mvp.md`: profile, then projects, then w
 
 The story assignments are approximate and each roadmap phase spec fixes its own list.
 
-**Existing references that move if this order is approved.** The risk register and the Spike 3 findings name roadmap phase 09 for time management and roadmap phase 10 for knowledge (R-44, R-52, R-55, Spike 3 scenario catalog). They would become 12 and 11. R-46 (roadmap phase 07), R-53 (roadmap phase 14) and the roadmap phase 15 gates stay. This is a small documentation change made with the approval.
+**Existing references that moved with the approval.** The risk register and the Spike 3 findings name roadmap phase 09 for time management and roadmap phase 10 for knowledge (R-44, R-52, R-55, Spike 3 scenario catalog). They are now 12 and 11. R-46 (roadmap phase 07), R-53 (roadmap phase 14) and the roadmap phase 15 gates stay. This is a small documentation change made with the approval.
 
 **A working end-to-end slice arrives at the end of roadmap phase 09:** sign in on staging, create a profile and a project, see it offline, edit a note offline, synchronize and see the status. It exercises auth, the gateway, the outbox and the pull before the larger domains are built on top.
 

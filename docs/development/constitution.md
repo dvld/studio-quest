@@ -119,6 +119,7 @@ Tier limits and entitlement values are product decisions recorded in [tiers.md](
 | [backend-standards.md](backend-standards.md) | Amplify backend, DynamoDB, enforcement points, environments, Lambda runtime, cost, checklist |
 | [environments.md](environments.md) | Developer sandbox, staging and production: conventions, secrets, generated files, gates |
 | [enforcement-status.md](enforcement-status.md) | How each automated rule is enforced at the end of roadmap phase 04: Active, Validation, Harness, Convention or Later |
+| [gate-g5-request.md](gate-g5-request.md) | Gate G5 request: the sandbox and staging backend for roadmap phase 08 |
 | [implementation-plan.md](implementation-plan.md) | Where the project stands, what is left and the proposed order of roadmap phases 07 to 15 |
 | [repository-settings.md](repository-settings.md) | GitHub settings for gate G4: required checks, merge, Actions and security settings, with commands |
 | [testing-standards.md](testing-standards.md) | Test categories, tools, required scenarios for the six priority areas, journeys |
