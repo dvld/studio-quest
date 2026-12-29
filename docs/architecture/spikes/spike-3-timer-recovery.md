@@ -57,7 +57,7 @@ Out of scope: real AppSync, the final UI, and the design system.
 - Findings document.
 - The final timer state machine and failure table.
 - Recommended heartbeat interval and discrepancy limit, and the confirmed boundary semantics at the trigger.
-- A reusable scenario catalog for roadmap phase 09.
+- A reusable scenario catalog for roadmap phase 12.
 - Updates to `timer-reliability.md`, ADR-0009, ADR-0010 and the risk register (R-13, R-20).
 
 ## Risks
