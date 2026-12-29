@@ -43,6 +43,7 @@ npm test               library, application and tool tests
 npm run lint           ESLint
 npm run typecheck      TypeScript for every project
 npm run build:validation  the compatibility validation build
+npm run build:catalog     the design system catalog (not deployed)
 npm run e2e            browser tests (build first; needs the PrimeNG key and npx playwright install chromium)
 npm run verify         every check, in the order CI runs them
 ```

@@ -1,0 +1,9 @@
+/* Compiles the design system catalog only (roadmap phase 07). It is not part of the product build. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["src/catalog/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

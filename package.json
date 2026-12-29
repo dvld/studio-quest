@@ -20,6 +20,7 @@
     "start": "npm run start -w @studioquest/web",
     "build": "npm run build -w @studioquest/web",
     "build:validation": "npm run build:validation -w @studioquest/web",
+    "build:catalog": "npm run build:catalog -w @studioquest/web",
     "lint": "eslint .",
     "typecheck": "tsc -b && tsc -p tsconfig.node.json && tsc -p tests/e2e/tsconfig.json && tsc -p amplify/tsconfig.json",
     "arch": "node tools/arch-check/check-architecture.mjs",

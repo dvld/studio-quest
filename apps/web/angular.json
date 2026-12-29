@@ -68,6 +68,19 @@
                 "styles": { "minify": true, "inlineCritical": false },
                 "fonts": true
               }
+            },
+            "catalog": {
+              "browser": "src/catalog/main.ts",
+              "index": "src/catalog/index.html",
+              "tsConfig": "tsconfig.catalog.json",
+              "styles": ["src/catalog/catalog.css"],
+              "outputPath": "dist/catalog",
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": { "minify": true, "inlineCritical": false },
+                "fonts": true
+              }
             }
           },
           "defaultConfiguration": "production"

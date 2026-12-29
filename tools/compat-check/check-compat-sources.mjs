@@ -35,6 +35,7 @@ export const REQUIRED_FLAGS = [
 export const ANGULAR_PROJECTS = [
   'apps/web/tsconfig.app.json',
   'apps/web/tsconfig.validation.json',
+  'apps/web/tsconfig.catalog.json',
   'apps/web/tsconfig.spec.json',
 ];
 

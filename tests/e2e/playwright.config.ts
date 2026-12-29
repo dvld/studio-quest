@@ -19,6 +19,9 @@ const browsers = requested.filter((name): name is keyof typeof available => name
 const suite = process.env['E2E_SUITE'] ?? 'all';
 const shouldRunApp = suite === 'all' || suite === 'app';
 const shouldRunValidation = suite === 'all' || suite === 'validation';
+// E2E_SUITE=catalog runs the design system catalog tests only (roadmap phase 07).
+const shouldRunCatalog = suite === 'all' || suite === 'catalog';
+const CATALOG_PORT = Number(process.env['E2E_CATALOG_PORT'] ?? 4305);
 
 // The validation build is served with each profile on its own port.
 const APP_PORT = Number(process.env['E2E_PORT'] ?? 4300);
@@ -52,13 +55,25 @@ if (shouldRunApp) {
   for (const name of browsers) {
     projects.push({
       name,
-      testIgnore: 'validation/**',
+      testIgnore: ['validation/**', 'catalog/**'],
       use: { ...available[name], baseURL: url(APP_PORT) },
       metadata: { cspProfile: APP_PROFILE },
     });
   }
 }
 
+if (shouldRunCatalog) {
+  // The catalog is served with the deployment headers, like the product.
+  webServer.push(server(CATALOG_PORT, 'catalog/browser', APP_PROFILE));
+  for (const name of browsers) {
+    projects.push({
+      name: `${name}-catalog`,
+      testMatch: 'catalog/**/*.spec.ts',
+      use: { ...available[name], baseURL: url(CATALOG_PORT) },
+      metadata: { cspProfile: APP_PROFILE },
+    });
+  }
+}
 if (shouldRunValidation) {
   for (const profile of ['P0', 'P1', 'P2', 'P3'] as const) {
     webServer.push(server(VALIDATION_PORTS[profile], 'validation/browser', profile));

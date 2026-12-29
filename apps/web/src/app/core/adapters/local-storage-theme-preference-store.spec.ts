@@ -1,4 +1,5 @@
 import {
+  BRAND_STORAGE_KEY,
   LocalStorageThemePreferenceStore,
   THEME_STORAGE_KEY,
   browserLocalStorage,
@@ -69,5 +70,40 @@ describe('D-09: local storage theme preference', () => {
 
   it('finds the browser localStorage', () => {
     expect(browserLocalStorage()).toBeDefined();
+  });
+});
+
+describe('ENG-NG-055: local storage brand preference', () => {
+  it('uses its own device-level key', () => {
+    expect(BRAND_STORAGE_KEY).toBe('studioquest.brand');
+  });
+
+  it('reads and writes the two brands and ignores other values', () => {
+    const storage = memoryStorage();
+    const store = new LocalStorageThemePreferenceStore(storage);
+    expect(store.readBrand()).toBeUndefined();
+    store.writeBrand('themed');
+    expect(storage.values[BRAND_STORAGE_KEY]).toBe('themed');
+    expect(store.readBrand()).toBe('themed');
+    storage.values[BRAND_STORAGE_KEY] = 'neon';
+    expect(store.readBrand()).toBeUndefined();
+  });
+
+  it('survives missing and throwing storage', () => {
+    const throwing: StorageLike = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    };
+    for (const storage of [undefined, throwing]) {
+      const store = new LocalStorageThemePreferenceStore(storage);
+      expect(store.readBrand()).toBeUndefined();
+      expect(() => {
+        store.writeBrand('themed');
+      }).not.toThrow();
+    }
   });
 });

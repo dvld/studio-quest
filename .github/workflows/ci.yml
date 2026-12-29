@@ -262,6 +262,10 @@ jobs:
         run: npm run build:validation
         env:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Build the design system catalog
+        run: npm run build:catalog
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
       - name: Check strict flags, type escapes and zoneless discipline (R-01, R-04)
         run: npm run check:compat
       # Reads the backend sources only. No ampx command, no AWS credentials.
@@ -301,6 +305,10 @@ jobs:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
       - name: Build the compatibility validation build
         run: npm run build:validation
+        env:
+          PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
+      - name: Build the design system catalog
+        run: npm run build:catalog
         env:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
       - name: Run end-to-end, accessibility and compatibility tests
@@ -346,10 +354,11 @@ jobs:
           fi
       - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: Build the application and the validation build
+      - name: Build the application, the validation build and the catalog
         run: |
           npm run build
           npm run build:validation
+          npm run build:catalog
         env:
           PRIMENG_LICENSE_KEY: ${{ vars.PRIMENG_LICENSE_KEY }}
       - name: Source checks

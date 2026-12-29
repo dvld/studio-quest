@@ -67,3 +67,40 @@ describe('ENG-NG-054: theme options', () => {
     expect(layers.indexOf('primeui')).toBeLessThan(layers.indexOf('utilities'));
   });
 });
+
+describe('ENG-NG-055: theme brand', () => {
+  beforeEach(() => {
+    TestBed.resetTestingModule();
+    document.documentElement.removeAttribute('data-brand');
+  });
+
+  it('starts in the standard brand and marks the document', () => {
+    const ports = configure();
+    const theme = TestBed.inject(ThemeService);
+    expect(theme.brand()).toBe('standard');
+    expect(document.documentElement.getAttribute('data-brand')).toBe('standard');
+    expect(ports.themeStore.brandWrites).toBe(0);
+  });
+
+  it('switches brand, marks the document and remembers the choice', () => {
+    const ports = configure();
+    const theme = TestBed.inject(ThemeService);
+    theme.setBrand('themed');
+    expect(theme.brand()).toBe('themed');
+    expect(document.documentElement.getAttribute('data-brand')).toBe('themed');
+    expect(ports.themeStore.storedBrand).toBe('themed');
+    theme.setBrand('standard');
+    expect(document.documentElement.getAttribute('data-brand')).toBe('standard');
+    expect(ports.themeStore.brandWrites).toBe(2);
+  });
+
+  it('restores a stored brand and keeps the mode independent of it', () => {
+    const ports = configure('light');
+    ports.themeStore.storedBrand = 'themed';
+    const theme = TestBed.inject(ThemeService);
+    expect(theme.brand()).toBe('themed');
+    expect(theme.mode()).toBe('light');
+    theme.toggle();
+    expect(theme.brand()).toBe('themed');
+  });
+});
