@@ -1,0 +1,7 @@
+/*
+ * Stylesheet of the design system catalog (roadmap phase 07). It is the application stylesheet
+ * plus the catalog sources, so the utilities the catalog uses are generated. The product build
+ * never reads this file.
+ */
+@import '../styles.css';
+@source './';

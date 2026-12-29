@@ -19,6 +19,7 @@
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.validation.json" },
+    { "path": "./tsconfig.catalog.json" },
     { "path": "./tsconfig.spec.json" }
   ]
 }

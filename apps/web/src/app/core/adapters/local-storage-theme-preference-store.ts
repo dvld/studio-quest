@@ -1,8 +1,11 @@
+import { isThemeBrand, type ThemeBrand } from '../theme/theme-brand';
 import { isThemeMode, type ThemeMode } from '../theme/theme-mode';
 import type { ThemePreferenceStore } from '../theme/theme-preference-store';
 
 /** The one device-level key for the theme preference (ADR-0034). It holds `dark` or `light`. */
 export const THEME_STORAGE_KEY = 'studioquest.theme';
+/** The device-level key for the brand preference. It holds `standard` or `themed`. */
+export const BRAND_STORAGE_KEY = 'studioquest.brand';
 
 export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -24,6 +27,23 @@ export class LocalStorageThemePreferenceStore implements ThemePreferenceStore {
       return isThemeMode(value) ? value : undefined;
     } catch {
       return undefined;
+    }
+  }
+
+  public readBrand(): ThemeBrand | undefined {
+    try {
+      const value = this.storage?.getItem(BRAND_STORAGE_KEY);
+      return isThemeBrand(value) ? value : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
+  public writeBrand(brand: ThemeBrand): void {
+    try {
+      this.storage?.setItem(BRAND_STORAGE_KEY, brand);
+    } catch {
+      // Storing the preference is best effort. The brand still applies for this session.
     }
   }
 

@@ -10,6 +10,7 @@ import { SwUpdate, type UnrecoverableStateEvent, type VersionEvent } from '@angu
 import { Subject } from 'rxjs';
 
 import { ID_GENERATOR, LOGGER, RELOAD_PAGE } from '../ports/app-ports';
+import type { ThemeBrand } from '../theme/theme-brand';
 import type { ThemeMode } from '../theme/theme-mode';
 import { THEME_PREFERENCE_STORE, type ThemePreferenceStore } from '../theme/theme-preference-store';
 
@@ -17,6 +18,8 @@ import { THEME_PREFERENCE_STORE, type ThemePreferenceStore } from '../theme/them
 export class MemoryThemePreferenceStore implements ThemePreferenceStore {
   public stored: ThemeMode | undefined;
   public writes = 0;
+  public storedBrand: ThemeBrand | undefined;
+  public brandWrites = 0;
 
   public constructor(initial?: ThemeMode) {
     this.stored = initial;
@@ -29,6 +32,13 @@ export class MemoryThemePreferenceStore implements ThemePreferenceStore {
   public write(mode: ThemeMode): void {
     this.stored = mode;
     this.writes += 1;
+  }
+  public readBrand(): ThemeBrand | undefined {
+    return this.storedBrand;
+  }
+  public writeBrand(brand: ThemeBrand): void {
+    this.storedBrand = brand;
+    this.brandWrites += 1;
   }
 }
 

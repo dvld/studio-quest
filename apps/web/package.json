@@ -13,6 +13,8 @@
     "prestart": "node ../../tools/write-runtime-config.mjs",
     "prebuild": "node ../../tools/write-runtime-config.mjs",
     "build:validation": "ng build --configuration validation",
+    "build:catalog": "ng build --configuration catalog",
+    "prebuild:catalog": "node ../../tools/write-runtime-config.mjs",
     "prebuild:validation": "node ../../tools/write-runtime-config.mjs",
     "prewatch": "node ../../tools/write-runtime-config.mjs",
     "pretest": "node ../../tools/write-runtime-config.mjs"

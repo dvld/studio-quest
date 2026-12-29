@@ -10,6 +10,8 @@ E2E_BROWSERS=chromium,firefox,webkit npm run e2e   # other browsers, on demand
 CI=1 npm run e2e                  # also writes playwright-report/ at the repository root
 ```
 
+The design system catalog (roadmap phase 07) has its own tests in `catalog/`. They serve `apps/web/dist/catalog`, so run `npm run build:catalog` first. `E2E_SUITE=catalog npm run e2e` runs only them.
+
 The suite needs the PrimeNG license key in the build, in `apps/web/.env.local` locally and in the `PRIMENG_LICENSE_KEY` repository variable in CI. Without it PrimeNG adds a banner whose inline styles the content security policy blocks, so the run stops early with a message (ADR-0037).
 
 Rules for new tests:
